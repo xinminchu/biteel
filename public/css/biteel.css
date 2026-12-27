@@ -119,10 +119,10 @@ summary{min-height:48px;display:flex;align-items:center}
 @media(max-width:759px){
  .top-nav{display:none}
  .header-in{padding:8px 14px}
- body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
  .site-footer{margin-bottom:0}
- .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e3e3de;padding-bottom:env(safe-area-inset-bottom)}
- .bottom-nav a{display:flex;align-items:center;justify-content:center;min-height:50px;font-size:14px;color:#333;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e3e3de;padding-bottom:env(safe-area-inset-bottom)}
+ .bottom-nav a{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:14px;white-space:nowrap;color:#333;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
  .bottom-nav a.on,.bottom-nav button.on{color:#1a7f4b;font-weight:800;box-shadow:inset 0 3px 0 #1a7f4b}
  .wrap{padding:14px 12px 32px}
  .page-head h1{font-size:21px}
