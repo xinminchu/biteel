@@ -8,46 +8,65 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="执行闭环 · Biteel">
+<meta property="og:description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
+<meta property="og:url" content="https://biteel.com/ops">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="执行闭环 · Biteel">
+<meta name="twitter:description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>执行闭环 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="ops">
+<body data-page="ops" data-title-en="Execution Loop · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>执行闭环与每日行动</h1><p class="sub">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。确认闭环加 fail-safe 默认降载，就是兜底机制。</p></div><div class="card" id="ops-card">
-<h2>执行确认闭环（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
+<div class="page-head"><h1 data-en="Execution Loop &amp; Daily Actions">执行闭环与每日行动</h1><p class="sub" data-en="A forecast is a probability system; it cannot guarantee zero misses. What can be pushed close to zero is “nobody confirmed.” The confirmation loop plus fail-safe default curtailment is the backstop.">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。确认闭环加 fail-safe 默认降载，就是兜底机制。</p></div><div class="card" id="ops-card">
+<h2 data-en="Confirmation loop (alert → confirm → escalate if unconfirmed → review)">执行确认闭环（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
 <div id="ops-status" style="font-size:14px"></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
-<button class="ops-btn" id="ops-confirm-curtail">确认：按计划降载</button>
-<button class="ops-btn" id="ops-confirm-run">确认：不降载（知情）</button>
-<button class="ops-btn" id="ops-done">执行完成并记录</button>
-<button class="ops-btn" id="ops-sound">开启声音报警</button>
-<button class="ops-btn" id="ops-demo">演练：模拟未确认</button>
+<button class="ops-btn" id="ops-confirm-curtail" data-en="Confirm: curtail as planned">确认：按计划降载</button>
+<button class="ops-btn" id="ops-confirm-run" data-en="Confirm: no curtailment (informed)">确认：不降载（知情）</button>
+<button class="ops-btn" id="ops-done" data-en="Execution complete — log it">执行完成并记录</button>
+<button class="ops-btn" id="ops-sound" data-en="Turn on sound alerts">开启声音报警</button>
+<button class="ops-btn" id="ops-demo" data-en="Drill: simulate no confirmation">演练：模拟未确认</button>
 </div>
 <div id="ops-alarm" style="display:none;background:#fde8e5;border:1px solid #e6b0aa;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#a93226"></div>
-<table class="rhythm"><thead><tr><th style="text-align:left">时点</th><th style="text-align:left">动作与升级规则</th></tr></thead><tbody>
-<tr><td>T−24h（前一日 07:00）</td><td>系统判定明日是否候选日（概率 ≥ 阈值），发出提示，运维须在当日 18:00 前确认。</td></tr>
-<tr><td>T−2h（窗口前 2 小时）</td><td>未确认 → 一级升级：页面闹铃 + 浏览器通知 + 震动，每 10 分钟重复，直到有人确认。</td></tr>
-<tr><td>T−30min</td><td>仍未确认 → 二级升级：通知值班负责人（真实推送渠道见下方说明），默认执行降载预案（fail-safe：宁可误降，不可漏躲）。</td></tr>
-<tr><td>窗口后</td><td>记录实际降载起止、深度、当时负荷；次日实际峰值公布后自动判定躲对/误报/漏躲，进台账复盘。</td></tr>
+<table class="rhythm"><thead><tr><th style="text-align:left" data-en="When">时点</th><th style="text-align:left" data-en="Action and escalation rule">动作与升级规则</th></tr></thead><tbody>
+<tr><td data-en="T−24h (07:00 the day before)">T−24h（前一日 07:00）</td><td data-en="The system decides whether tomorrow is a candidate day (probability ≥ threshold) and sends an alert; operations must confirm by 18:00 that day.">系统判定明日是否候选日（概率 ≥ 阈值），发出提示，运维须在当日 18:00 前确认。</td></tr>
+<tr><td data-en="T−2h (2 hours before the window)">T−2h（窗口前 2 小时）</td><td data-en="No confirmation → level-1 escalation: page alarm + browser notification + vibration, repeating every 10 minutes until someone confirms.">未确认 → 一级升级：页面闹铃 + 浏览器通知 + 震动，每 10 分钟重复，直到有人确认。</td></tr>
+<tr><td data-en="T−30min">T−30min</td><td data-en="Still unconfirmed → level-2 escalation: notify the duty lead (real push channels below) and run the default curtailment plan (fail-safe: better a false curtailment than a missed dodge).">仍未确认 → 二级升级：通知值班负责人（真实推送渠道见下方说明），默认执行降载预案（fail-safe：宁可误降，不可漏躲）。</td></tr>
+<tr><td data-en="After the window">窗口后</td><td data-en="Log actual curtailment start, end, depth, and load at the time; once the next day's actual peak is published, the outcome — clean dodge / false alarm / missed peak — is judged automatically and entered in the ledger for review.">记录实际降载起止、深度、当时负荷；次日实际峰值公布后自动判定躲对/误报/漏躲，进台账复盘。</td></tr>
 </tbody></table>
-<p class="note">真实推送渠道评估：邮件（成本低、需域名验证，适合 T−24h 提示）；短信（约 $0.01–0.05/条，需号码与合规登记，适合 T−2h 升级）；微信（企业微信/公众号模板消息需主体资质与审核，周期以周计）；电话语音（最强打扰，适合 T−30min 二级升级）。本页先落地可运行的确认台账与升级状态机（保存在本机浏览器），接后端推送时状态机不变、只换通知出口。多人确认与防篡改台账需要后端账号体系，是下一期。</p>
-<h3 style="font-size:14px;margin:12px 0 6px">确认台账（本机）</h3>
+<p class="note" data-en="Real push channels, assessed: email (cheap, needs domain verification, fits the T−24h alert); SMS (about $0.01–0.05 per message, needs numbers and compliance registration, fits T−2h escalation); WeChat (WeCom / Official Account template messages need an eligible entity and review, measured in weeks); voice calls (the strongest interruption, fits T−30min level-2 escalation). This page first ships a working confirmation ledger and escalation state machine (stored in this browser); when backend push arrives, the state machine stays and only the notification outlet changes. Multi-person confirmation and a tamper-evident ledger need a backend account system — that is the next phase.">真实推送渠道评估：邮件（成本低、需域名验证，适合 T−24h 提示）；短信（约 $0.01–0.05/条，需号码与合规登记，适合 T−2h 升级）；微信（企业微信/公众号模板消息需主体资质与审核，周期以周计）；电话语音（最强打扰，适合 T−30min 二级升级）。本页先落地可运行的确认台账与升级状态机（保存在本机浏览器），接后端推送时状态机不变、只换通知出口。多人确认与防篡改台账需要后端账号体系，是下一期。</p>
+<h3 style="font-size:14px;margin:12px 0 6px" data-en="Confirmation ledger (this device)">确认台账（本机）</h3>
 <div id="ops-ledger" style="font-size:13px"></div>
-<button class="ops-btn" id="ops-export" style="margin-top:8px">导出台账 JSON</button>
+<button class="ops-btn" id="ops-export" style="margin-top:8px" data-en="Export ledger JSON">导出台账 JSON</button>
 </div>
 <div class="card" id="sec-daily">
-<h2>接下来每天能干什么</h2>
-<p style="font-size:13px;margin:0"><b>今日行动</b>（按今日风险等级自动生成，勾选保存在本机）：</p>
+<h2 data-en="What to do each day from here">接下来每天能干什么</h2>
+<p style="font-size:13px;margin:0" data-en="<b>Today's actions</b> (generated from today's risk level; checkmarks are saved on this device):"><b>今日行动</b>（按今日风险等级自动生成，勾选保存在本机）：</p>
 <ul class="check" id="today-check"></ul>
-<table class="rhythm"><thead><tr><th style="text-align:left">节奏</th><th style="text-align:left">动作</th></tr></thead><tbody>
-<tr><td>每天 07:00</td><td>看<a href="/forecast">峰值预测</a> 7 天风险表：今天/明天是否候选日；是则通知执行方，确认降载预案与响应人。</td></tr>
-<tr><td>候选日当天</td><td>窗口前 1 小时降载到目标深度，窗口后 30 分钟恢复；记录起止时间、降载深度、当时负荷，拍照/截图存档。</td></tr>
-<tr><td>每天 15:00</td><td>复查天气与 ERCOT 负荷：下午峰值型日子（夏季）此时决定是否追加降载；冬季寒潮型看次日清晨。</td></tr>
-<tr><td>每月 1 日</td><td>月度复盘：上月峰值半小时是哪天、躲对没有、本月至今最高负荷清零重记；更新成功率估计。</td></tr>
-<tr><td>每月中旬</td><td>对账：输电费账单 TCRF 行与模型对比，费率真数替换估计；分成基数与 uptime 豁免条款跟进。</td></tr>
-<tr><td>每季度</td><td>需求响应聚合商询价更新；hashprice 与电价参数刷新；合同条款（change-in-law/转嫁上限）谈判窗口检查。</td></tr>
-<tr><td>10 月（周期开始）</td><td>新计费周期启动：12 个月峰值重新累计，全年躲峰日历排定，执行方与收益共享规则确认。</td></tr>
+<table class="rhythm"><thead><tr><th style="text-align:left" data-en="Cadence">节奏</th><th style="text-align:left" data-en="Action">动作</th></tr></thead><tbody>
+<tr><td data-en="Every day 07:00">每天 07:00</td><td data-en="Check the <a href=&quot;/forecast&quot;>Peak Forecast</a> 7-day risk table: is today or tomorrow a candidate day? If so, notify the executing party and confirm the curtailment plan and responder.">看<a href="/forecast">峰值预测</a> 7 天风险表：今天/明天是否候选日；是则通知执行方，确认降载预案与响应人。</td></tr>
+<tr><td data-en="On a candidate day">候选日当天</td><td data-en="Curtail to target depth 1 hour before the window; restore 30 minutes after. Log start and end times, curtailment depth, and load at the time; archive a photo or screenshot.">窗口前 1 小时降载到目标深度，窗口后 30 分钟恢复；记录起止时间、降载深度、当时负荷，拍照/截图存档。</td></tr>
+<tr><td data-en="Every day 15:00">每天 15:00</td><td data-en="Recheck weather and ERCOT load: on afternoon-peak days (summer) this is when added curtailment is decided; on winter cold-snap days, watch the next morning.">复查天气与 ERCOT 负荷：下午峰值型日子（夏季）此时决定是否追加降载；冬季寒潮型看次日清晨。</td></tr>
+<tr><td data-en="1st of each month">每月 1 日</td><td data-en="Monthly review: which day held last month's peak half-hour, whether it was dodged, reset the month-to-date highest load, and update the success-rate estimate.">月度复盘：上月峰值半小时是哪天、躲对没有、本月至今最高负荷清零重记；更新成功率估计。</td></tr>
+<tr><td data-en="Mid-month">每月中旬</td><td data-en="Reconcile: compare the TCRF line on the transmission bill against the model, replace estimated rates with real ones, and follow up on the revenue-share base and uptime exemption clauses.">对账：输电费账单 TCRF 行与模型对比，费率真数替换估计；分成基数与 uptime 豁免条款跟进。</td></tr>
+<tr><td data-en="Quarterly">每季度</td><td data-en="Refresh demand-response aggregator quotes; update hashprice and power-price parameters; check the negotiation window for contract clauses (change-in-law / pass-through caps).">需求响应聚合商询价更新；hashprice 与电价参数刷新；合同条款（change-in-law/转嫁上限）谈判窗口检查。</td></tr>
+<tr><td data-en="October (cycle start)">10 月（周期开始）</td><td data-en="New billing cycle begins: 12 monthly peaks start accumulating again, the full-year peak-avoidance calendar is set, and the executing party and revenue-sharing rules are confirmed.">新计费周期启动：12 个月峰值重新累计，全年躲峰日历排定，执行方与收益共享规则确认。</td></tr>
 </tbody></table>
 </div>
 </div>

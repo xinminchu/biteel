@@ -2,6 +2,20 @@
 (function(){
  var fcData=null, soundOn=false, demoMiss=false, alarmTimer=null;
  function $(id){return document.getElementById(id)}
+ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var WD_ZH=['周日','周一','周二','周三','周四','周五','周六'];
+ var WD_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ function dateParts(iso){var p=iso.split('-');return{y:+p[0],m:+p[1],d:+p[2]}}
+ function weekday(iso){var p=dateParts(iso);var i=new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();return BT.t(WD_ZH[i],WD_EN[i])}
+ function dateLabel(iso){var p=dateParts(iso);return BT.t(iso.slice(5),MON[p.m-1]+' '+p.d)}
+ function dateLabelFull(iso){var p=dateParts(iso);return BT.t(iso+'（'+weekday(iso)+'）',weekday(iso)+', '+MON[p.m-1]+' '+p.d+', '+p.y)}
+ // Ledger state values stay in Chinese in storage (logic compares them);
+ // only the display layer is translated.
+ function stateLabel(s){
+  var m={'未确认':'Not confirmed','已确认降载':'Curtailment confirmed',
+   '已确认不降载':'Confirmed: no curtailment','执行完成':'Done'};
+  return m[s]?BT.t(s,m[s]):s;
+ }
  function pct(p){return p===null||p===undefined?'—':(p*100<0.1&&p>0?'<0.1%':(p*100).toFixed(p*100<10?1:0)+'%')}
  function economics(){
   var depth=state.depth/100;
@@ -13,7 +27,10 @@
  function renderThreshold(){
   var e=economics();
   if(!$('threshold-note'))return;
-  $('threshold-note').innerHTML='<b>阈值策略（宁可多报，不可漏报）</b>：漏躲一个月峰值的损失约 <b>'+fmt$(e.miss)+'</b>（输电费率 × 全场负荷 × 降载深度）；误报一次限电 4 小时的毛利损失约 <b>'+fmt$(e.falseCost)+'</b>。两者比约 '+Math.round(e.miss/Math.max(1,e.falseCost))+' : 1，所以只要成为本月峰值的概率超过约 <b>'+pct(e.breakeven)+'</b>，期望上就值得降载。报警阈值据此设在 1%（留安全边际），不是 50%。';
+  var ratio=Math.round(e.miss/Math.max(1,e.falseCost));
+  $('threshold-note').innerHTML=BT.t(
+   '<b>阈值策略（宁可多报，不可漏报）</b>：漏躲一个月峰值的损失约 <b>'+fmt$(e.miss)+'</b>（输电费率 × 全场负荷 × 降载深度）；误报一次限电 4 小时的毛利损失约 <b>'+fmt$(e.falseCost)+'</b>。两者比约 '+ratio+' : 1，所以只要成为本月峰值的概率超过约 <b>'+pct(e.breakeven)+'</b>，期望上就值得降载。报警阈值据此设在 1%（留安全边际），不是 50%。',
+   '<b>Threshold policy (better to over-alert than to miss)</b>: a missed monthly peak costs about <b>'+fmt$(e.miss)+'</b> (transmission rate × site load × curtailment depth); a false alarm — 4 hours of curtailment — costs about <b>'+fmt$(e.falseCost)+'</b> in lost margin. That is roughly '+ratio+' : 1, so once the chance of setting this month\'s peak passes about <b>'+pct(e.breakeven)+'</b>, curtailing wins in expectation. The alert threshold is therefore set at 1% (with a safety margin), not 50%.');
  }
  function curveSvg(days,mtd){
   var pts=[];days.forEach(function(d){d.hourly.forEach(function(h){pts.push({x:pts.length,y:h.gw,lo:h.gw+0.85-1.65*d.sigmaGw,hi:h.gw+0.85+1.65*d.sigmaGw})})});
@@ -27,12 +44,23 @@
   var band='M'+pts.map(function(p,i){return X(i).toFixed(1)+' '+Y(p.hi).toFixed(1)}).join(' L')
     +' L'+pts.slice().reverse().map(function(p,i){return X(pts.length-1-i).toFixed(1)+' '+Y(p.lo).toFixed(1)}).join(' L')+' Z';
   var line='M'+pts.map(function(p,i){return X(i).toFixed(1)+' '+Y(p.y+0.85).toFixed(1)}).join(' L');
-  var mtdLine=mtd?'<line x1="'+pad+'" x2="'+(W-8)+'" y1="'+Y(mtd.peakGw)+'" y2="'+Y(mtd.peakGw)+'" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(pad+4)+'" y="'+(Y(mtd.peakGw)-5)+'" font-size="12" fill="#c0392b">本月至今峰值 '+mtd.peakGw.toFixed(1)+' GW（'+mtd.date.slice(5)+'）</text>':'';
-  var labels=days.map(function(d,i){return '<text x="'+X(i*24+12)+'" y="'+(H-6)+'" font-size="11" fill="#666" text-anchor="middle">'+d.date.slice(5)+'</text>'}).join('');
-  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="7天负荷预测曲线与概率带">'
+  var mtdLine=mtd?'<line x1="'+pad+'" x2="'+(W-8)+'" y1="'+Y(mtd.peakGw)+'" y2="'+Y(mtd.peakGw)+'" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(pad+4)+'" y="'+(Y(mtd.peakGw)-5)+'" font-size="12" fill="#c0392b">'
+   +BT.t('本月至今峰值 '+mtd.peakGw.toFixed(1)+' GW（'+dateLabel(mtd.date)+'）',
+         'Month-to-date peak '+mtd.peakGw.toFixed(1)+' GW ('+dateLabel(mtd.date)+')')+'</text>':'';
+  var labels=days.map(function(d,i){return '<text x="'+X(i*24+12)+'" y="'+(H-6)+'" font-size="11" fill="#666" text-anchor="middle">'+dateLabel(d.date)+'</text>'}).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="'
+   +BT.t('7天负荷预测曲线与概率带','7-day load forecast curve with probability band')+'">'
    +'<path d="'+band+'" fill="#dcefe3"/><path d="'+line+'" fill="none" stroke="#1a7f4b" stroke-width="2"/>'+mtdLine+labels
-   +'<text x="'+pad+'" y="14" font-size="12" fill="#555">校正预测负荷（GW），阴影为约 90% 概率带</text></svg>';
+   +'<text x="'+pad+'" y="14" font-size="12" fill="#555">'
+   +BT.t('校正预测负荷（GW），阴影为约 90% 概率带','Bias-corrected forecast load (GW); shading is the ~90% probability band')
+   +'</text></svg>';
  }
+ // The API returns source/calibration note in English. Translate the known
+ // strings for Chinese mode; pass anything new through unchanged.
+ var SRC_ZH={'ERCOT public MIS: Seven-Day Load Forecast NP3-560-CD (12311); Actual System Load NP6-345-CD (13101)':
+  'ERCOT 公开 MIS：七日负荷预测 NP3-560-CD（12311）；实际系统负荷 NP6-345-CD（13101）'};
+ var NOTE_ZH={'Hourly-average load; the 12CP settlement interval is 30 minutes, so the true CP peak is slightly above the hourly peak. Treat probabilities as estimates.':
+  '小时平均负荷；12CP 结算区间为 30 分钟，真实 CP 峰值略高于小时峰值。概率仅为估计值。'};
  function renderProb(d){
   fcData=d;
   var e=economics();
@@ -40,14 +68,21 @@
   html+=d.days.map(function(day){
    var p=day.probBeatMtd;
    var lvl=p===null?'lo':(p>=0.2?'hi':(p>=e.breakeven?'mid':'lo'));
-   var tag=p===null?'新月份重置':(p>=e.breakeven?'候选日：降载':'不降载');
+   var tag=p===null?BT.t('新月份重置','New month — reset')
+    :(p>=e.breakeven?BT.t('候选日：降载','Candidate day: curtail'):BT.t('不降载','No curtailment'));
    var w=p===null?0:Math.max(2,Math.min(100,p*100));
-   return '<div class="prob-row"><span><b>'+day.date.slice(5)+'</b></span>'
+   var win=day.windowHoursEnding.map(function(h){return (h-1)+':00'}).join('/');
+   return '<div class="prob-row"><span><b>'+dateLabel(day.date)+'</b></span>'
     +'<div class="bar-track"><div class="bar-fill'+(lvl==='hi'?' neg':'')+'" style="width:'+w+'%"></div></div>'
-    +'<span>超本月峰值 '+pct(p)+'</span></div>'
-    +'<div style="font-size:12px;color:#555;margin:0 0 6px 94px">校正峰值 ≈ '+day.correctedPeakGw.toFixed(1)+' GW（官方 '+day.forecastPeakGw.toFixed(1)+'），峰值约 '+(day.peakHourEnding-1)+':00–'+day.peakHourEnding+':00，候选窗口 '+day.windowHoursEnding.map(function(h){return (h-1)+':00'}).join('/')+' <span class="risk '+lvl+'">'+tag+'</span></div>';
+    +'<span>'+BT.t('超本月峰值 '+pct(p),'Beat MTD '+pct(p))+'</span></div>'
+    +'<div style="font-size:12px;color:#555;margin:0 0 6px 94px">'
+    +BT.t('校正峰值 ≈ '+day.correctedPeakGw.toFixed(1)+' GW（官方 '+day.forecastPeakGw.toFixed(1)+'），峰值约 '+(day.peakHourEnding-1)+':00–'+day.peakHourEnding+':00，候选窗口 '+win+' ',
+          'Corrected peak ≈ '+day.correctedPeakGw.toFixed(1)+' GW (official '+day.forecastPeakGw.toFixed(1)+'), peaking around '+(day.peakHourEnding-1)+':00–'+day.peakHourEnding+':00; candidate window '+win+' ')
+    +'<span class="risk '+lvl+'">'+tag+'</span></div>';
   }).join('');
-  html+='<p class="note">预测发布：'+d.forecastIssued+'；来源：'+d.source+'。'+d.calibration.note+'</p>';
+  html+='<p class="note">'+BT.t(
+   '预测发布：'+d.forecastIssued+'；来源：'+(SRC_ZH[d.source]||d.source)+'。'+(NOTE_ZH[d.calibration.note]||d.calibration.note),
+   'Forecast issued: '+d.forecastIssued+'; source: '+d.source+'. '+d.calibration.note)+'</p>';
   if($('prob'))$('prob').innerHTML=html;
   var maxP=Math.max.apply(null,d.days.map(function(x){return x.probBeatMtd||0}));
   var slider=$('sc-p');if(slider){slider.value=Math.round(maxP*100);renderScenario();}
@@ -58,14 +93,18 @@
   var p=+$('sc-p').value/100;$('sc-p-v').textContent=pct(p);
   var e=economics(),depth=state.depth/100;
   var rows=[
-   ['不躲',p*e.miss],
-   ['部分降载（深度 50%，4h）',p*e.miss*0.5+e.falseCost*0.5/depth],
-   ['全降载（深度 '+state.depth+'%，4h）',p*e.miss*(1-depth)+e.falseCost]
+   [BT.t('不躲','Do not curtail'),p*e.miss],
+   [BT.t('部分降载（深度 50%，4h）','Partial curtailment (50% depth, 4h)'),p*e.miss*0.5+e.falseCost*0.5/depth],
+   [BT.t('全降载（深度 '+state.depth+'%，4h）','Full curtailment ('+state.depth+'% depth, 4h)'),p*e.miss*(1-depth)+e.falseCost]
   ];
   var best=Math.min.apply(null,rows.map(function(r){return r[1]}));
-  $('scenario').innerHTML='<table><thead><tr><th>动作</th><th>期望成本（今日）</th></tr></thead><tbody>'
-   +rows.map(function(r){return '<tr class="'+(r[1]===best?'best':'')+'"><td>'+r[0]+(r[1]===best?' ← 期望最优':'')+'</td><td>'+fmt$(r[1])+'</td></tr>'}).join('')
-   +'</tbody></table><p class="note">漏躲损失 '+fmt$(e.miss)+'，误报限电成本 '+fmt$(e.falseCost)+'。概率高于约 '+pct(e.breakeven)+' 时全降载期望最优。</p>';
+  $('scenario').innerHTML='<table><thead><tr><th>'+BT.t('动作','Action')+'</th><th>'
+   +BT.t('期望成本（今日）','Expected cost (today)')+'</th></tr></thead><tbody>'
+   +rows.map(function(r){return '<tr class="'+(r[1]===best?'best':'')+'"><td>'+r[0]+(r[1]===best?BT.t(' ← 期望最优',' ← lowest expected cost'):'')+'</td><td>'+fmt$(r[1])+'</td></tr>'}).join('')
+   +'</tbody></table><p class="note">'
+   +BT.t('漏躲损失 '+fmt$(e.miss)+'，误报限电成本 '+fmt$(e.falseCost)+'。概率高于约 '+pct(e.breakeven)+' 时全降载期望最优。',
+         'Missed-peak loss '+fmt$(e.miss)+'; false-alarm curtailment cost '+fmt$(e.falseCost)+'. Above roughly '+pct(e.breakeven)+' probability, full curtailment has the lowest expected cost.')
+   +'</p>';
  }
  // ---- Ops confirmation state machine (local ledger) ----
  function todayKey(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
@@ -95,28 +134,37 @@
     o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.32);});}catch(e){}
   if(navigator.vibrate)navigator.vibrate([300,150,300]);
   if(window.Notification&&Notification.permission==='granted')
-   new Notification('Biteel 降载确认未完成',{body:'候选日降载尚未确认，请立即确认或执行默认预案。'});
+   new Notification(BT.t('Biteel 降载确认未完成','Biteel: curtailment confirmation pending'),
+    {body:BT.t('候选日降载尚未确认，请立即确认或执行默认预案。',
+               'Curtailment for this candidate day is still unconfirmed. Confirm now or run the default plan.')});
  }
  function renderOps(){
   if(!$('ops-status'))return;
   var c=candidate(),e=todayEntry(),st=e?e.state:'未确认';
   var html='';
-  if(!fcData)html='等待预测数据…';
-  else if(c)html='<b>候选日：'+c.date+'</b>，超本月峰值概率 '+pct(c.probBeatMtd)+'，候选窗口 '+c.windowHoursEnding.map(function(h){return (h-1)+':00–'+h+':00'}).join('、')+'。今日状态：<b>'+st+'</b>。确认截止：窗口前 2 小时；未确认将升级报警，窗口前 30 分钟仍未确认则默认执行降载（fail-safe）。';
-  else html='未来 7 天无候选日（概率均低于阈值）。今日状态：<b>'+st+'</b>。正常运行，明日 07:00 重新判定。';
+  if(!fcData)html=BT.t('等待预测数据…','Waiting for forecast data…');
+  else if(c){
+   var win=c.windowHoursEnding.map(function(h){return (h-1)+':00–'+h+':00'});
+   html=BT.t('<b>候选日：'+dateLabelFull(c.date)+'</b>，超本月峰值概率 '+pct(c.probBeatMtd)+'，候选窗口 '+win.join('、')+'。今日状态：<b>'+stateLabel(st)+'</b>。确认截止：窗口前 2 小时；未确认将升级报警，窗口前 30 分钟仍未确认则默认执行降载（fail-safe）。',
+    '<b>Candidate day: '+dateLabelFull(c.date)+'</b> — '+pct(c.probBeatMtd)+' chance of beating the month-to-date peak; candidate window '+win.join(', ')+'. Today\'s status: <b>'+stateLabel(st)+'</b>. Confirm by 2 hours before the window; if unconfirmed, an escalation alert fires, and at 30 minutes before the window curtailment runs by default (fail-safe).');
+  }
+  else html=BT.t('未来 7 天无候选日（概率均低于阈值）。今日状态：<b>'+stateLabel(st)+'</b>。正常运行，明日 07:00 重新判定。',
+   'No candidate day in the next 7 days (all probabilities below threshold). Today\'s status: <b>'+stateLabel(st)+'</b>. Run normally; reassess tomorrow at 07:00.');
   $('ops-status').innerHTML=html;
   var alarm=$('ops-alarm');
   var needAlarm=demoMiss||(c&&st==='未确认'&&c.date===todayKey());
   if(needAlarm){alarm.style.display='block';alarm.className='ops-flash';
-   alarm.textContent='⚠ 降载确认未完成'+(demoMiss?'（演练）':'')+'：请运维立即确认。真实部署中此状态触发闹铃/短信/电话升级，T−30min 默认降载。';
+   alarm.textContent=BT.t('⚠ 降载确认未完成'+(demoMiss?'（演练）':'')+'：请运维立即确认。真实部署中此状态触发闹铃/短信/电话升级，T−30min 默认降载。',
+    '⚠ Curtailment confirmation pending'+(demoMiss?' (drill)':'')+': operations, please confirm now. In a live deployment this state triggers alarm/SMS/call escalation, with default curtailment at T−30 min.');
    if(!alarmTimer)alarmTimer=setInterval(beep,60000);beep();
   }else{alarm.style.display='none';alarm.className='';
    if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null}}
   var l=ledger().slice(-7).reverse();
   $('ops-ledger').innerHTML=l.length?l.map(function(x){
-   return '<div style="padding:5px 0;border-bottom:1px solid #f0f0ea"><b>'+x.date+'</b> '+x.state
-    +' <span style="color:#888">'+x.history.map(function(h){return h.state+' '+h.ts.slice(11,16)}).join(' → ')+'</span></div>'}).join('')
-   :'<span style="color:#888">暂无记录。确认后在此留痕，次日与实际峰值对账复盘（躲对/误报/漏躲）。</span>';
+   return '<div style="padding:5px 0;border-bottom:1px solid #f0f0ea"><b>'+x.date+'</b> '+weekday(x.date)+' '+stateLabel(x.state)
+    +' <span style="color:#888">'+x.history.map(function(h){return stateLabel(h.state)+' '+h.ts.slice(11,16)}).join(' → ')+'</span></div>'}).join('')
+   :'<span style="color:#888">'+BT.t('暂无记录。确认后在此留痕，次日与实际峰值对账复盘（躲对/误报/漏躲）。',
+    'No records yet. Confirmations are logged here and reconciled against the actual peak the next day (caught / false alarm / missed peak).')+'</span>';
  }
  if($('ops-confirm-curtail'))$('ops-confirm-curtail').onclick=function(){setState('已确认降载')};
  if($('ops-confirm-run'))$('ops-confirm-run').onclick=function(){setState('已确认不降载')};
@@ -124,7 +172,7 @@
  if($('ops-demo'))$('ops-demo').onclick=function(){demoMiss=true;renderOps()};
  if($('ops-sound'))$('ops-sound').onclick=function(){soundOn=true;
   if(window.Notification&&Notification.permission==='default')Notification.requestPermission();
-  $('ops-sound').textContent='声音报警已开启';beep();};
+  $('ops-sound').textContent=BT.t('声音报警已开启','Sound alarm on');beep();};
  if($('ops-export'))$('ops-export').onclick=function(){
   var blob=new Blob([JSON.stringify(ledger(),null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -134,5 +182,8 @@
  fetch('/api/forecast')
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(renderProb)
-  .catch(function(){if($('prob'))$('prob').innerHTML='<p style="font-size:13px;color:#a93226">ERCOT 预测接口拉取失败。请看下方天气模型与 ERCOT 官方 dashboard 手动判断；候选日宁可多躲。</p>'});
+  .catch(function(){if($('prob'))$('prob').innerHTML='<p style="font-size:13px;color:#a93226">'
+   +BT.t('ERCOT 预测接口拉取失败。请看下方天气模型与 ERCOT 官方 dashboard 手动判断；候选日宁可多躲。',
+         'Failed to load the ERCOT forecast. Use the weather model below and ERCOT\'s official dashboard to judge manually; when in doubt, curtail on candidate days.')
+   +'</p>'});
 })();

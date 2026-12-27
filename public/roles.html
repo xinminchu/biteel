@@ -8,27 +8,46 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="不同合作模式与身份的视角切换：自营、托管、联合挖矿、场地方、投资者、运维。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="多角色视角 · Biteel">
+<meta property="og:description" content="不同合作模式与身份的视角切换：自营、托管、联合挖矿、场地方、投资者、运维。">
+<meta property="og:url" content="https://biteel.com/roles">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="多角色视角 · Biteel">
+<meta name="twitter:description" content="不同合作模式与身份的视角切换：自营、托管、联合挖矿、场地方、投资者、运维。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>多角色视角 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="roles">
+<body data-page="roles" data-title-en="Role Views · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>多角色视角</h1><p class="sub">同一本账，各方看自己那一栏。切换视角只改变分成假设与关注点提示，不改变底层账目。</p></div><div class="card" id="sec-roles">
-<h2>视角切换（合作模式 × 身份）</h2>
+<div class="page-head"><h1 data-en="Role Views">多角色视角</h1><p class="sub" data-en="One ledger, each party reading its own column. Switching views changes only the revenue-share assumptions and the focus prompts — never the underlying books.">同一本账，各方看自己那一栏。切换视角只改变分成假设与关注点提示，不改变底层账目。</p></div><div class="card" id="sec-roles">
+<h2 data-en="Switch view (cooperation model × role)">视角切换（合作模式 × 身份）</h2>
 <div class="presets" id="roles"></div>
 <p id="role-note" style="font-size:14px;margin:0"></p>
-<p class="note">Biteel 面向不同合作模式（自营 / 托管 / 联合挖矿 / 场地方）与不同身份（矿机主 / 场地主 / 投资者 / 运维）。</p>
+<p class="note" data-en="Biteel serves different cooperation models (self-operated / hosted / joint mining / site host) and different roles (miner owner / site host / investor / operations).">Biteel 面向不同合作模式（自营 / 托管 / 联合挖矿 / 场地方）与不同身份（矿机主 / 场地主 / 投资者 / 运维）。</p>
 </div>
 <div class="verdict" id="verdict"></div>
 <div class="card">
-<h2>分成视角（认真躲峰策略，默认参数）</h2>
+<h2 data-en="Revenue-share view (serious peak-avoidance strategy, default parameters)">分成视角（认真躲峰策略，默认参数）</h2>
 <p id="split" style="font-size:14px;margin:0"></p>
-<p class="note">参数与策略在<a href="/simulator">决策模拟</a>页调整；这里的分成比例随上方视角切换。</p>
+<p class="note" data-en="Parameters and strategy are adjusted on the <a href=&quot;/simulator&quot;>Decision Simulator</a> page; the shares here follow the view selected above.">参数与策略在<a href="/simulator">决策模拟</a>页调整；这里的分成比例随上方视角切换。</p>
 </div>
 <div class="card prose">
-<h2>激励对齐是合同问题，不是技术问题</h2>
-<p>躲峰省下的输电费归谁、限电损失的毛利谁担、uptime 考核豁不豁免躲峰时段——这三条写不清，执行方就没有动力躲对那一个半小时。Biteel 的多角色账本把每一栏算给对应的人看，谈判时用同一组数字。</p>
+<h2 data-en="Incentive alignment is a contract problem, not a technology problem">激励对齐是合同问题，不是技术问题</h2>
+<p data-en="Who keeps the transmission charges saved by peak avoidance, who bears the margin lost to curtailment, and whether uptime assessment exempts peak-avoidance hours — leave those three unwritten and the executing party has no reason to dodge the one half-hour that counts. Biteel's multi-role ledger computes each column for the person it belongs to, so negotiation runs on one set of numbers.">躲峰省下的输电费归谁、限电损失的毛利谁担、uptime 考核豁不豁免躲峰时段——这三条写不清，执行方就没有动力躲对那一个半小时。Biteel 的多角色账本把每一栏算给对应的人看，谈判时用同一组数字。</p>
 </div>
 </div>
 <script src="/js/shell.js"></script>

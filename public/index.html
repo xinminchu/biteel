@@ -7,29 +7,49 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="Biteel — 大负荷电力决策层：ERCOT 峰值预测、电价与限电日程、躲峰决策模拟、多角色账本。">
-<link rel="icon" href="data:,">
+<meta name="description" content="Biteel — 每一度电，算清楚再用。Every megawatt, decided. ERCOT 峰值预测、电价与限电日程、躲峰决策模拟、多角色账本。">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="首页 · Biteel">
+<meta property="og:description" content="Biteel — 每一度电，算清楚再用。Every megawatt, decided. ERCOT 峰值预测、电价与限电日程、躲峰决策模拟、多角色账本。">
+<meta property="og:url" content="https://biteel.com/">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="首页 · Biteel">
+<meta name="twitter:description" content="Biteel — 每一度电，算清楚再用。Every megawatt, decided. ERCOT 峰值预测、电价与限电日程、躲峰决策模拟、多角色账本。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>首页 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="home">
+<body data-page="home" data-title-en="Home · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>今日判断总览</h1><p class="sub">面向矿机主、场地主、投资者与运维的电力决策工具：今天这度电挖还是停、躲还是扛、各方各算多少钱。示例参数为一座 12MW / 3000 台矿机的估计值。</p></div><div class="verdict" id="today-judge">正在拉取 ERCOT 预测与电价，生成今日判断…</div>
+<section class="hero-brand" aria-label="Biteel"><img class="hero-lockup" src="/assets/logo/lockup-zh-light.svg" alt="Biteel — 每一度电，算清楚再用。" width="1104" height="340"><p class="hero-slogan" data-en="Count every kilowatt-hour before you spend it.<span>Every megawatt, decided.</span>">每一度电，算清楚再用。<span>Every megawatt, decided.</span></p></section>
+<div class="page-head"><h1 data-en="Today's call, at a glance">今日判断总览</h1><p class="sub" data-en="A power-decision tool for miner owners, site hosts, investors, and operations teams: mine or stop today, dodge the peak or ride through it, and what each party pays or saves. Example parameters assume a 12MW site with 3,000 miners.">面向矿机主、场地主、投资者与运维的电力决策工具：今天这度电挖还是停、躲还是扛、各方各算多少钱。示例参数为一座 12MW / 3000 台矿机的估计值。</p></div><div class="verdict" id="today-judge" data-en="Pulling the ERCOT forecast and prices to build today's call…">正在拉取 ERCOT 预测与电价，生成今日判断…</div>
 <div class="today-grid">
-<div class="card"><h2>峰值风险（12CP）</h2><div id="today-forecast"><p class="card-note">正在拉取 ERCOT 负荷预测…</p></div></div>
-<div class="card"><h2>电价（LZ_NORTH）</h2><div id="today-price"><p class="card-note">正在拉取 ERCOT 电价…</p></div></div>
+<div class="card"><h2 data-en="Peak risk (12CP)">峰值风险（12CP）</h2><div id="today-forecast"><p class="card-note" data-en="Loading the ERCOT load forecast…">正在拉取 ERCOT 负荷预测…</p></div></div>
+<div class="card"><h2 data-en="Prices (LZ_NORTH)">电价（LZ_NORTH）</h2><div id="today-price"><p class="card-note" data-en="Loading ERCOT prices…">正在拉取 ERCOT 电价…</p></div></div>
 </div>
 <div class="verdict" id="verdict"></div>
-<h2 style="font-size:16px;margin:18px 0 0">工具</h2>
+<h2 style="font-size:16px;margin:18px 0 0" data-en="Tools">工具</h2>
 <div class="entry-grid">
-<a class="entry" href="/forecast"><b>峰值预测</b><span>未来 7 天超本月峰值概率、候选降载窗口、躲/不躲期望成本。</span></a>
-<a class="entry" href="/prices"><b>电价与降载</b><span>实时价与今日/明日日前价，盈亏平衡线以上的降载候选时段。</span></a>
-<a class="entry" href="/simulator"><b>决策模拟</b><span>拖动参数对比四种躲峰策略的年净收益、输电费与 uptime。</span></a>
-<a class="entry" href="/schedule"><b>限电日程</b><span>DAM 限电安排历史复盘（聚合）：阈值、月份分布、节省。</span></a>
-<a class="entry" href="/ops"><b>执行闭环</b><span>提示 → 确认 → 未确认升级报警 → 复盘，附每日行动清单。</span></a>
-<a class="entry" href="/roles"><b>多角色视角</b><span>自营/托管/联合挖矿/场地方/投资者/运维，同一本账各看一栏。</span></a>
-<a class="entry" href="/method"><b>方法与报告</b><span>概率校准、成本不对称阈值、回测口径与数据来源。</span></a>
-<a class="entry" href="/about"><b>关于</b><span>Biteel 是什么、不做什么、数据原则与路线图。</span></a>
+<a class="entry" href="/forecast" data-en="<b>Peak Forecast</b><span>Probability of beating this month's peak over the next 7 days, candidate curtailment windows, and the expected cost of dodging vs. not dodging.</span>"><b>峰值预测</b><span>未来 7 天超本月峰值概率、候选降载窗口、躲/不躲期望成本。</span></a>
+<a class="entry" href="/prices" data-en="<b>Prices &amp; Curtailment</b><span>Real-time prices plus today's and tomorrow's day-ahead prices, with curtailment candidate hours above the break-even line.</span>"><b>电价与降载</b><span>实时价与今日/明日日前价，盈亏平衡线以上的降载候选时段。</span></a>
+<a class="entry" href="/simulator" data-en="<b>Decision Simulator</b><span>Drag the parameters to compare annual net revenue, transmission charges, and uptime across four peak-avoidance strategies.</span>"><b>决策模拟</b><span>拖动参数对比四种躲峰策略的年净收益、输电费与 uptime。</span></a>
+<a class="entry" href="/schedule" data-en="<b>Curtailment Schedule</b><span>Historical review of DAM curtailment schedules (aggregated): threshold, monthly pattern, and savings.</span>"><b>限电日程</b><span>DAM 限电安排历史复盘（聚合）：阈值、月份分布、节省。</span></a>
+<a class="entry" href="/ops" data-en="<b>Execution Loop</b><span>Alert → confirm → escalate if unconfirmed → review, plus a daily action checklist.</span>"><b>执行闭环</b><span>提示 → 确认 → 未确认升级报警 → 复盘，附每日行动清单。</span></a>
+<a class="entry" href="/roles" data-en="<b>Role Views</b><span>Self-operated / hosted / joint mining / site host / investor / operations — one ledger, a column for each party.</span>"><b>多角色视角</b><span>自营/托管/联合挖矿/场地方/投资者/运维，同一本账各看一栏。</span></a>
+<a class="entry" href="/method" data-en="<b>Method &amp; Reports</b><span>Probability calibration, cost-asymmetry thresholds, backtest protocol, and data sources.</span>"><b>方法与报告</b><span>概率校准、成本不对称阈值、回测口径与数据来源。</span></a>
+<a class="entry" href="/about" data-en="<b>About</b><span>What Biteel is, what it does not do, data principles, and the roadmap.</span>"><b>关于</b><span>Biteel 是什么、不做什么、数据原则与路线图。</span></a>
 </div>
 </div>
 <script src="/js/shell.js"></script>

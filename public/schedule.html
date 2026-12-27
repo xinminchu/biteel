@@ -8,21 +8,40 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="DAM 限电日程历史复盘（聚合）：限电阈值、月份分布与节省统计。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="限电日程 · Biteel">
+<meta property="og:description" content="DAM 限电日程历史复盘（聚合）：限电阈值、月份分布与节省统计。">
+<meta property="og:url" content="https://biteel.com/schedule">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="限电日程 · Biteel">
+<meta name="twitter:description" content="DAM 限电日程历史复盘（聚合）：限电阈值、月份分布与节省统计。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>限电日程 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="schedule">
+<body data-page="schedule" data-title-en="Curtailment Schedule · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>限电日程</h1><p class="sub">日前市场（DAM）限电安排的历史聚合：只公开月度聚合与规律，不公开任何场地的逐日安排。</p></div><div class="card" id="schedule">
-<h2>DAM 限电日程：历史复盘（聚合）</h2>
-<p style="font-size:13px;margin:0">限电规则实测为日前价达到阈值即限电——阈值与统计见下。</p>
-<div id="dam-summary"><p style="font-size:13px;color:#666">正在加载聚合数据…</p></div>
-<p class="note">口径：DAM 日前结算点价（LZ_NORTH）逐小时；「节省/MW」为限电相对不限电的能量费节省（邮件 SLA 口径）。历史聚合用于校准阈值与复盘，不构成对未来限电的保证。</p>
+<div class="page-head"><h1 data-en="Curtailment Schedule">限电日程</h1><p class="sub" data-en="Historical aggregate of day-ahead market (DAM) curtailment schedules: monthly aggregates and patterns are public; no site's day-by-day schedule is.">日前市场（DAM）限电安排的历史聚合：只公开月度聚合与规律，不公开任何场地的逐日安排。</p></div><div class="card" id="schedule">
+<h2 data-en="DAM curtailment schedule: historical review (aggregated)">DAM 限电日程：历史复盘（聚合）</h2>
+<p style="font-size:13px;margin:0" data-en="The measured rule is simple: curtail whenever the day-ahead price reaches the threshold — threshold and statistics below.">限电规则实测为日前价达到阈值即限电——阈值与统计见下。</p>
+<div id="dam-summary"><p style="font-size:13px;color:#666" data-en="Loading aggregated data…">正在加载聚合数据…</p></div>
+<p class="note" data-en="Basis: DAM day-ahead settlement point prices (LZ_NORTH), hourly; “savings per MW” is the energy-charge saving from curtailing versus not curtailing (email SLA basis). Historical aggregates calibrate the threshold and support review; they do not guarantee future curtailment.">口径：DAM 日前结算点价（LZ_NORTH）逐小时；「节省/MW」为限电相对不限电的能量费节省（邮件 SLA 口径）。历史聚合用于校准阈值与复盘，不构成对未来限电的保证。</p>
 </div>
 <div class="card">
-<h2>这份复盘怎么用</h2>
-<p class="prose" style="font-size:14px">阈值判定无一例外，说明执行层是确定性规则，不是临场判断。判断层要回答的是另外三个问题：阈值以下的峰值半小时谁来躲（见<a href="/forecast">峰值预测</a>）、躲峰省下的输电费归谁（见<a href="/roles">多角色视角</a>）、没人确认时怎么办（见<a href="/ops">执行闭环</a>）。</p>
+<h2 data-en="How to use this review">这份复盘怎么用</h2>
+<p class="prose" style="font-size:14px" data-en="The threshold rule held without exception, which means the execution layer is a deterministic rule, not a judgment call in the moment. The judgment layer answers three other questions: who dodges a peak half-hour below the threshold (see <a href=&quot;/forecast&quot;>Peak Forecast</a>), who keeps the transmission charges saved by peak avoidance (see <a href=&quot;/roles&quot;>Role Views</a>), and what happens when nobody confirms (see <a href=&quot;/ops&quot;>Execution Loop</a>).">阈值判定无一例外，说明执行层是确定性规则，不是临场判断。判断层要回答的是另外三个问题：阈值以下的峰值半小时谁来躲（见<a href="/forecast">峰值预测</a>）、躲峰省下的输电费归谁（见<a href="/roles">多角色视角</a>）、没人确认时怎么办（见<a href="/ops">执行闭环</a>）。</p>
 </div>
 </div>
 <script src="/js/shell.js"></script>

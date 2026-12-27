@@ -8,34 +8,53 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="Biteel 方法：极值概率预测、回测校准、成本不对称阈值与数据来源。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="方法与报告 · Biteel">
+<meta property="og:description" content="Biteel 方法：极值概率预测、回测校准、成本不对称阈值与数据来源。">
+<meta property="og:url" content="https://biteel.com/method">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="方法与报告 · Biteel">
+<meta name="twitter:description" content="Biteel 方法：极值概率预测、回测校准、成本不对称阈值与数据来源。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>方法与报告 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="method">
+<body data-page="method" data-title-en="Method and Reports · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>方法与报告</h1><p class="sub">先讲清故事：问题是什么、证据多强、边界在哪。数字带口径与不确定性，弱点自己先认。</p></div><div class="card prose">
-<h2>问题</h2>
-<p>ERCOT 输电费按 12CP 分摊：每年 10 月至次年 9 月，每月系统负荷最高那个 30 分钟里你的用电量，决定你这一年的输电费份额。每月只有一个半小时算数，其余时间用电多少不影响这项费用。于是决策变成：<b>提前认出候选日，在那半小时把负荷降下去</b>。</p>
-<h2>成本不对称，阈值就该低</h2>
-<p>漏躲一个月峰值，示例场地约损失 $70,210；误报一次限电 4 小时，毛利损失约 $626。比约 112:1。期望最优的行动阈值是 误报成本 /（误报成本 + 漏躲损失）≈ 0.9%，所以报警阈值设 1%，不设 50%。「预测准不准」不是唯一标准，「期望成本降没降」才是。</p>
-<h2>概率怎么来</h2>
-<p>主数据源是 ERCOT 官方七日负荷预测（NP3-560-CD）与实际负荷（NP6-345-CD），天气模型做交叉核对。回测协议：站在过去每一天，只用当时能拿到的数据预测，再和真实峰值对账，不许偷看未来。首轮回测（2026-12-21 至 12-26，n=6）：官方预测偏低 0.85 GW，平均绝对误差 0.93 GW（约 1.5%）。校正峰值 = 官方 + 0.85 GW，不确定度随提前天数放大，逐日给出「超过本月至今峰值」的概率。</p>
-<h2>边界与弱点</h2>
+<div class="page-head"><h1 data-en="Method &amp; Reports">方法与报告</h1><p class="sub" data-en="Story first: what the problem is, how strong the evidence is, and where the boundary sits. Numbers carry their basis and uncertainty; weaknesses are admitted up front.">先讲清故事：问题是什么、证据多强、边界在哪。数字带口径与不确定性，弱点自己先认。</p></div><div class="card prose">
+<h2 data-en="The problem">问题</h2>
+<p data-en="ERCOT transmission charges are allocated by 12CP: from October through the following September, your usage during each month's highest-load 30 minutes sets your share of transmission charges for the year. Only one half-hour per month counts; usage at every other time does not move this charge. So the decision becomes: <b>spot the candidate day early, and bring load down for that half-hour</b>.">ERCOT 输电费按 12CP 分摊：每年 10 月至次年 9 月，每月系统负荷最高那个 30 分钟里你的用电量，决定你这一年的输电费份额。每月只有一个半小时算数，其余时间用电多少不影响这项费用。于是决策变成：<b>提前认出候选日，在那半小时把负荷降下去</b>。</p>
+<h2 data-en="Costs are asymmetric, so the threshold should be low">成本不对称，阈值就该低</h2>
+<p data-en="Missing one monthly peak costs the example site about $70,210; a false-alarm curtailment of 4 hours costs about $626 in margin. That is roughly 112:1. The expected-cost-optimal action threshold is false-alarm cost / (false-alarm cost + missed-dodge loss) ≈ 0.9%, so the alert threshold is set at 1%, not 50%. “Is the forecast accurate?” is not the only test — “did expected cost fall?” is.">漏躲一个月峰值，示例场地约损失 $70,210；误报一次限电 4 小时，毛利损失约 $626。比约 112:1。期望最优的行动阈值是 误报成本 /（误报成本 + 漏躲损失）≈ 0.9%，所以报警阈值设 1%，不设 50%。「预测准不准」不是唯一标准，「期望成本降没降」才是。</p>
+<h2 data-en="Where the probability comes from">概率怎么来</h2>
+<p data-en="The main sources are ERCOT's official 7-day load forecast (NP3-560-CD) and actual load (NP6-345-CD), with the weather model as a cross-check. Backtest protocol: stand on each past day, forecast using only data available at the time, then reconcile against the real peak — no peeking at the future. First backtest (2026-12-21 to 12-26, n=6): the official forecast ran 0.85 GW low, with mean absolute error 0.93 GW (about 1.5%). Corrected peak = official + 0.85 GW, uncertainty widening with lead time, giving a daily probability of beating the month-to-date peak.">主数据源是 ERCOT 官方七日负荷预测（NP3-560-CD）与实际负荷（NP6-345-CD），天气模型做交叉核对。回测协议：站在过去每一天，只用当时能拿到的数据预测，再和真实峰值对账，不许偷看未来。首轮回测（2026-12-21 至 12-26，n=6）：官方预测偏低 0.85 GW，平均绝对误差 0.93 GW（约 1.5%）。校正峰值 = 官方 + 0.85 GW，不确定度随提前天数放大，逐日给出「超过本月至今峰值」的概率。</p>
+<h2 data-en="Boundaries and weaknesses">边界与弱点</h2>
 <ul>
-<li>回测样本小（ERCOT 公开数据只保留约 7 天）。最大瓶颈是每日预测快照落盘积累，比换模型重要；台账满 90 天后做正式校准验收。</li>
-<li>负荷是小时平均，12CP 结算为 30 分钟峰值，真实峰值略高，概率系统性偏保守方向需持续校准。</li>
-<li>概率系统不能保证零错失。能做的是错失概率可量化 + 确认闭环 + fail-safe 默认降载，把「人没确认」压到接近零。</li>
-<li>所有金额是示例参数（12MW / 3000 台）的估计，不是任何具体场地的账单。真数清单见<a href="/simulator">决策模拟</a>页。</li>
+<li data-en="The backtest sample is small (ERCOT public data keeps only about 7 days). The biggest bottleneck is accumulating daily forecast snapshots on disk — that matters more than swapping models. Formal calibration acceptance comes once the ledger reaches 90 days.">回测样本小（ERCOT 公开数据只保留约 7 天）。最大瓶颈是每日预测快照落盘积累，比换模型重要；台账满 90 天后做正式校准验收。</li>
+<li data-en="Load is an hourly average while 12CP settles on the 30-minute peak, so the true peak runs slightly higher; whether probabilities are systematically conservative needs continued calibration.">负荷是小时平均，12CP 结算为 30 分钟峰值，真实峰值略高，概率系统性偏保守方向需持续校准。</li>
+<li data-en="A probability system cannot guarantee zero misses. What it can do: quantified miss probability + confirmation loop + fail-safe default curtailment, pushing “nobody confirmed” close to zero.">概率系统不能保证零错失。能做的是错失概率可量化 + 确认闭环 + fail-safe 默认降载，把「人没确认」压到接近零。</li>
+<li data-en="Every dollar figure is an estimate from example parameters (12MW / 3,000 miners), not any specific site's bill. See the real-numbers checklist on the <a href=&quot;/simulator&quot;>Decision Simulator</a> page.">所有金额是示例参数（12MW / 3000 台）的估计，不是任何具体场地的账单。真数清单见<a href="/simulator">决策模拟</a>页。</li>
 </ul>
-<h2>数据来源（公开渠道）</h2>
+<h2 data-en="Data sources (public channels)">数据来源（公开渠道）</h2>
 <ul>
-<li>ERCOT NP3-560-CD 七日负荷预测、NP6-345-CD 实际负荷、NP4-190-CD 日前结算点价、NP6-905-CD 实时结算点价——均为无钥匙公开报告。</li>
-<li>Open-Meteo 天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）。</li>
-<li>DAM 限电日程只公开月度聚合；逐日安排、合同与邮件原文不进公开站。</li>
+<li data-en="ERCOT NP3-560-CD 7-day load forecast, NP6-345-CD actual load, NP4-190-CD day-ahead settlement point prices, NP6-905-CD real-time settlement point prices — all keyless public reports.">ERCOT NP3-560-CD 七日负荷预测、NP6-345-CD 实际负荷、NP4-190-CD 日前结算点价、NP6-905-CD 实时结算点价——均为无钥匙公开报告。</li>
+<li data-en="Open-Meteo weather (Dallas / Houston / Austin / San Antonio, weighted).">Open-Meteo 天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）。</li>
+<li data-en="DAM curtailment schedules are published as monthly aggregates only; day-by-day schedules, contracts, and email originals stay off the public site.">DAM 限电日程只公开月度聚合；逐日安排、合同与邮件原文不进公开站。</li>
 </ul>
-<h2>与极值点研究的衔接</h2>
-<p>峰值预测是极值点研究的一个落地场：探测（认出已发生的极值）与预测（给出未来窗口的极值概率）分开定义、分开验收；交付物是校准过的概率加候选窗口，行动阈值由成本比决定。同一框架可迁移到电价、交通、预约与旅游的高峰预警，校准结论不跨域迁移。</p>
+<h2 data-en="How this connects to extrema research">与极值点研究的衔接</h2>
+<p data-en="Peak forecast is one landing ground for extrema research: detection (recognizing an extreme that already happened) and forecasting (a probability for a future window) are defined and accepted separately; the deliverable is a calibrated probability plus candidate windows, with the action threshold set by the cost ratio. The same frame transfers to peak warnings for prices, traffic, bookings, and travel — calibration conclusions do not transfer across domains.">峰值预测是极值点研究的一个落地场：探测（认出已发生的极值）与预测（给出未来窗口的极值概率）分开定义、分开验收；交付物是校准过的概率加候选窗口，行动阈值由成本比决定。同一框架可迁移到电价、交通、预约与旅游的高峰预警，校准结论不跨域迁移。</p>
 </div>
 </div>
 <script src="/js/shell.js"></script>

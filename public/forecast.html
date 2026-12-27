@@ -8,33 +8,52 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="ERCOT 12CP 峰值概率预测：官方七日负荷预测加回测校准，给出超本月峰值概率与候选降载窗口。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="峰值预测 · Biteel">
+<meta property="og:description" content="ERCOT 12CP 峰值概率预测：官方七日负荷预测加回测校准，给出超本月峰值概率与候选降载窗口。">
+<meta property="og:url" content="https://biteel.com/forecast">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="峰值预测 · Biteel">
+<meta name="twitter:description" content="ERCOT 12CP 峰值概率预测：官方七日负荷预测加回测校准，给出超本月峰值概率与候选降载窗口。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>峰值预测 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="forecast">
+<body data-page="forecast" data-title-en="Peak Forecast · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>峰值预测</h1><p class="sub">每月只需躲对那一个峰值半小时。概率是估计，阈值策略宁可多报、不可漏报——漏躲一次的损失约为误报限电的百倍。</p></div><div class="card" id="prob-card">
-<h2>峰值概率预测（ERCOT 官方七日负荷预测 + 回测校准）</h2>
-<p style="font-size:13px;margin:0">数据源：ERCOT 公开报告 NP3-560-CD（七日负荷预测，逐小时）+ NP6-345-CD（实际负荷）。回测（2026-12-21 至 12-26，前一日 07:30 预测 vs 当日实际峰值，n=6）：偏差 −0.85 GW（预测偏低）、平均绝对误差 0.93 GW（约 1.5%）、峰值时刻误差 ≤2 小时 6/6。样本小（ERCOT 公开保留约 7 天），校准参数是估计，台账积累后重估。</p>
-<div id="prob"><p style="font-size:13px;color:#666">正在拉取 ERCOT 负荷预测…</p></div>
+<div class="page-head"><h1 data-en="Peak Forecast">峰值预测</h1><p class="sub" data-en="Each month, only one peak half-hour has to be dodged right. Probabilities are estimates, and the threshold errs toward over-alerting, never under: one missed dodge costs roughly a hundred times a false-alarm curtailment.">每月只需躲对那一个峰值半小时。概率是估计，阈值策略宁可多报、不可漏报——漏躲一次的损失约为误报限电的百倍。</p></div><div class="card" id="prob-card">
+<h2 data-en="Peak probability forecast (ERCOT official 7-day load forecast + backtest calibration)">峰值概率预测（ERCOT 官方七日负荷预测 + 回测校准）</h2>
+<p style="font-size:13px;margin:0" data-en="Sources: ERCOT public reports NP3-560-CD (7-day load forecast, hourly) and NP6-345-CD (actual load). Backtest (2026-12-21 to 12-26; forecast issued 07:30 the day before vs. that day's actual peak, n=6): bias −0.85 GW (forecast ran low), mean absolute error 0.93 GW (about 1.5%), peak timing within 2 hours in 6 of 6 cases. The sample is small — ERCOT keeps only about 7 days public — so calibration parameters are estimates, to be re-estimated as the ledger grows.">数据源：ERCOT 公开报告 NP3-560-CD（七日负荷预测，逐小时）+ NP6-345-CD（实际负荷）。回测（2026-12-21 至 12-26，前一日 07:30 预测 vs 当日实际峰值，n=6）：偏差 −0.85 GW（预测偏低）、平均绝对误差 0.93 GW（约 1.5%）、峰值时刻误差 ≤2 小时 6/6。样本小（ERCOT 公开保留约 7 天），校准参数是估计，台账积累后重估。</p>
+<div id="prob"><p style="font-size:13px;color:#666" data-en="Pulling the ERCOT load forecast…">正在拉取 ERCOT 负荷预测…</p></div>
 <p class="note" id="threshold-note"></p>
-<p class="note">概率口径：校正峰值 = 官方预测 + 0.85 GW；不确定度 σ 随提前天数从 0.95 GW 增至 2.2 GW（估计）。负荷为小时平均，12CP 结算为 30 分钟峰值，真实峰值略高。概率是估计，不是保证——系统目标是把错失概率压到可量化水平，再用<a href="/ops">确认闭环</a>兜底。</p>
+<p class="note" data-en="How to read the probability: corrected peak = official forecast + 0.85 GW; uncertainty σ grows with lead time, from 0.95 GW to 2.2 GW (estimate). Load is an hourly average while 12CP settles on the 30-minute peak, so the true peak runs slightly higher. A probability is an estimate, not a guarantee — the system goal is to push the miss probability down to a quantified level, then back it with the <a href=&quot;/ops&quot;>confirmation loop</a>.">概率口径：校正峰值 = 官方预测 + 0.85 GW；不确定度 σ 随提前天数从 0.95 GW 增至 2.2 GW（估计）。负荷为小时平均，12CP 结算为 30 分钟峰值，真实峰值略高。概率是估计，不是保证——系统目标是把错失概率压到可量化水平，再用<a href="/ops">确认闭环</a>兜底。</p>
 </div>
 <div class="card" id="scenario-card">
-<h2>场景模拟：躲 / 不躲 / 部分降载（期望成本）</h2>
-<p style="font-size:13px;margin:0">把候选日的峰值概率与三种动作放在同一本账上。概率默认取未来 7 天最高值，可拖动。</p>
-<div class="ctl"><label><span>今日成为本月峰值日的概率</span><b id="sc-p-v">—</b></label>
-<input type="range" id="sc-p" min="0" max="100" step="1" value="10" aria-label="今日成为本月峰值日的概率"></div>
+<h2 data-en="Scenario simulator: dodge / don't dodge / partial curtailment (expected cost)">场景模拟：躲 / 不躲 / 部分降载（期望成本）</h2>
+<p style="font-size:13px;margin:0" data-en="Put the candidate day's peak probability and the three actions on one ledger. The probability defaults to the highest value in the next 7 days; drag to change it.">把候选日的峰值概率与三种动作放在同一本账上。概率默认取未来 7 天最高值，可拖动。</p>
+<div class="ctl"><label><span data-en="Probability that today becomes this month's peak day">今日成为本月峰值日的概率</span><b id="sc-p-v">—</b></label>
+<input type="range" id="sc-p" min="0" max="100" step="1" value="10" aria-label="今日成为本月峰值日的概率" data-en-aria-label="Probability that today becomes this month's peak day"></div>
 <div id="scenario"></div>
-<p class="note">期望成本 = 概率 × 漏躲损失 + 限电毛利损失。部分降载（深度 50%）在概率中等、电价高时可能是最优——降一半负荷，输电费分摊也降一半。</p>
+<p class="note" data-en="Expected cost = probability × missed-dodge loss + curtailment margin loss. Partial curtailment (50% depth) can win when probability is middling and prices are high: cut load by half, and your share of transmission charges falls by half too.">期望成本 = 概率 × 漏躲损失 + 限电毛利损失。部分降载（深度 50%）在概率中等、电价高时可能是最优——降一半负荷，输电费分摊也降一半。</p>
 </div>
 <div class="card" id="sec-peak">
-<h2>天气模型交叉核对（接下来 7 天）</h2>
-<p style="font-size:13px;margin:0">数据源：Open-Meteo 实时天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）+ 季节负荷模型；同时尝试拉取 ERCOT 官方 dashboard 负荷预测。预测是估计，峰值半小时事后才确认——躲峰容错高，宁可多躲。</p>
-<p style="font-size:13px">本月至今已出现的最高负荷（GW，待核，可改）：<input type="number" id="mtd" step="0.5" min="30" max="100" aria-label="本月至今最高负荷 GW"> <span id="ercot-note" style="color:#666"></span></p>
-<div id="peak"><p style="font-size:13px;color:#666">正在拉取天气数据…</p></div>
-<p class="note">模型口径：月基准峰值（季节典型值）+ 高温/寒潮修正 + 工作日修正。不是 ERCOT 官方预测；官方七日负荷预测见 <a href="https://www.ercot.com/gridmktinfo/dashboards/systemwidedemand" target="_blank" rel="noopener">ERCOT System-Wide Demand</a>。</p>
+<h2 data-en="Weather-model cross-check (next 7 days)">天气模型交叉核对（接下来 7 天）</h2>
+<p style="font-size:13px;margin:0" data-en="Sources: Open-Meteo live weather (Dallas / Houston / Austin / San Antonio, weighted) plus a seasonal load model; we also try to pull ERCOT's official dashboard load forecast. Forecasts are estimates and the peak half-hour is only confirmed after the fact — peak avoidance has wide error bars, so err toward dodging.">数据源：Open-Meteo 实时天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）+ 季节负荷模型；同时尝试拉取 ERCOT 官方 dashboard 负荷预测。预测是估计，峰值半小时事后才确认——躲峰容错高，宁可多躲。</p>
+<p style="font-size:13px"><span data-en="Highest load so far this month (GW, unverified, editable):">本月至今已出现的最高负荷（GW，待核，可改）：</span> <input type="number" id="mtd" step="0.5" min="30" max="100" aria-label="本月至今最高负荷 GW" data-en-aria-label="Highest load so far this month, GW"> <span id="ercot-note" style="color:#666"></span></p>
+<div id="peak"><p style="font-size:13px;color:#666" data-en="Pulling weather data…">正在拉取天气数据…</p></div>
+<p class="note" data-en="Model basis: monthly baseline peak (seasonal typical) + heat-wave / cold-snap adjustment + weekday adjustment. This is not ERCOT's official forecast; for the official 7-day load forecast see <a href=&quot;https://www.ercot.com/gridmktinfo/dashboards/systemwidedemand&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>ERCOT System-Wide Demand</a>.">模型口径：月基准峰值（季节典型值）+ 高温/寒潮修正 + 工作日修正。不是 ERCOT 官方预测；官方七日负荷预测见 <a href="https://www.ercot.com/gridmktinfo/dashboards/systemwidedemand" target="_blank" rel="noopener">ERCOT System-Wide Demand</a>。</p>
 </div>
 </div>
 <script src="/js/shell.js"></script>

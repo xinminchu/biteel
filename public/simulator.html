@@ -8,49 +8,68 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="决策模拟 · Biteel">
+<meta property="og:description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
+<meta property="og:url" content="https://biteel.com/simulator">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every megawatt, decided.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="决策模拟 · Biteel">
+<meta name="twitter:description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>决策模拟 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
 </head>
-<body data-page="simulator">
+<body data-page="simulator" data-title-en="Decision Simulator · Biteel">
 <div class="wrap">
-<div class="page-head"><h1>决策模拟</h1><p class="sub">示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p></div><div class="verdict" id="verdict"></div>
+<div class="page-head"><h1 data-en="Decision Simulator">决策模拟</h1><p class="sub" data-en="Example parameters assume a 12MW site with 3,000 miners — drag them to match your site. Every estimate states its basis; replace it when real numbers arrive.">示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p></div><div class="verdict" id="verdict"></div>
 <div class="grid">
 <div class="card" id="sec-simulator">
-<h2>参数</h2>
+<h2 data-en="Parameters">参数</h2>
 <div id="controls"></div>
 </div>
 <div>
 <div class="card">
-<h2>策略对比（年）</h2>
+<h2 data-en="Strategy comparison (annual)">策略对比（年）</h2>
 <div class="kpis" id="kpis"></div>
 <div style="overflow:hidden">
-<table id="tbl"><thead><tr><th>策略</th><th>净收益</th><th>输电费</th><th>Uptime</th></tr></thead><tbody></tbody></table>
+<table id="tbl"><thead><tr><th data-en="Strategy">策略</th><th data-en="Net revenue">净收益</th><th data-en="Transmission charges">输电费</th><th>Uptime</th></tr></thead><tbody></tbody></table>
 </div>
 <div class="bars" id="bars"></div>
-<p class="note">净收益 = 挖矿毛收入 − 电费（能量）− 输电费 + 需求响应补贴。未扣矿机折旧、运维人工、矿池费之外的费用；分成在下方单独看。</p>
+<p class="note" data-en="Net revenue = gross mining revenue − energy charges − transmission charges + demand-response payments. Miner depreciation, operations labor, and costs beyond pool fees are not deducted; revenue shares are shown separately below.">净收益 = 挖矿毛收入 − 电费（能量）− 输电费 + 需求响应补贴。未扣矿机折旧、运维人工、矿池费之外的费用；分成在下方单独看。</p>
 </div>
 <div class="card" style="margin-top:14px">
-<h2>分成视角（当前选中策略）</h2>
+<h2 data-en="Revenue-share view (selected strategy)">分成视角（当前选中策略）</h2>
 <div class="presets" id="presets"></div>
 <p id="split" style="font-size:14px;margin:0"></p>
 </div>
 </div>
 </div>
-<div class="card" style="margin-top:14px"><h2>真实数据清单（拿到真数就替换估计）</h2>
-<p style="font-size:13px;margin:4px 0"><b>必须真数</b>：合同电价结构（固定价是否含输电费、change-in-law 转嫁条款）、场地实际输电费率与电压等级（账单 TCRF 行）、分成比例与计算基数（毛收入还是净收益）、uptime 考核口径（躲峰时段是否豁免）、限电执行权（谁下令、谁执行、响应时间）。</p>
-<p style="font-size:13px;margin:4px 0"><b>可估计</b>：BTC 价格与全网难度（决定 hashprice）、每月峰值预测命中率、需求响应补贴报价。</p>
-<p style="font-size:13px;margin:4px 0"><b>已有</b>：场地 12MW、3000 台 A2 Pro Air、示例估计 +0.7¢/kWh。</p></div>
+<div class="card" style="margin-top:14px"><h2 data-en="Real-numbers checklist (replace estimates as real numbers arrive)">真实数据清单（拿到真数就替换估计）</h2>
+<p style="font-size:13px;margin:4px 0" data-en="<b>Must be real</b>: contract power-price structure (whether the fixed price includes transmission charges, change-in-law pass-through clauses), the site's actual transmission rate and voltage level (the TCRF line on the bill), revenue-share ratio and its base (gross revenue or net revenue), uptime assessment basis (whether peak-avoidance hours are exempt), and curtailment authority (who orders, who executes, response time)."><b>必须真数</b>：合同电价结构（固定价是否含输电费、change-in-law 转嫁条款）、场地实际输电费率与电压等级（账单 TCRF 行）、分成比例与计算基数（毛收入还是净收益）、uptime 考核口径（躲峰时段是否豁免）、限电执行权（谁下令、谁执行、响应时间）。</p>
+<p style="font-size:13px;margin:4px 0" data-en="<b>Can be estimated</b>: BTC price and network difficulty (which set hashprice), monthly peak-forecast hit rate, and demand-response payment quotes."><b>可估计</b>：BTC 价格与全网难度（决定 hashprice）、每月峰值预测命中率、需求响应补贴报价。</p>
+<p style="font-size:13px;margin:4px 0" data-en="<b>Already known</b>: site 12MW, 3,000 A2 Pro Air miners, example estimate +0.7¢/kWh."><b>已有</b>：场地 12MW、3000 台 A2 Pro Air、示例估计 +0.7¢/kWh。</p></div>
 <details>
-<summary>口径与假设（点开）</summary>
+<summary data-en="Basis and assumptions (tap to open)">口径与假设（点开）</summary>
 <ul>
-<li>输电费 = 输电费率（$/kW·月）× 12 × 平均 CP 负荷。平均 CP 负荷 = 全场负荷 × (1 − 躲峰成功率 × 降载深度)。默认费率 $6.54/kW·月为 Oncor 二次侧 TCRF 参考值（2026-10）；输电电压等级费率更低（约 $3.4），请按场地实际账单改。</li>
-<li>示例估计的 +0.7 分/kWh：全场 11.37MW 满跑一年约 1 亿度，约 $70 万/年，与本模型「不躲峰」输电费同量级。</li>
-<li>算力收入用 hashprice（$/TH/天）表示，默认 $0.023（约单台 $5.9/天）。BTC 价格与难度变化通过 hashprice 体现：BTC 涨 10% 且难度不变，hashprice 约涨 10%。</li>
-<li>限电小时 = 为抓每月峰值半小时而提前降载的候选窗口总时长。成功率 = 12 个月中真正躲对峰值半小时的比例。</li>
-<li>需求响应补贴为可调假设（ERS/辅助服务经聚合商后的净值），默认 $0，打开后按 $/kW·年计；实际价格需向聚合商询价，未核实。</li>
-<li>12MW 低于 75MW 大负荷门槛，85%×15 年最低输电账单不适用（按公开报道口径，合同确认前请核最终规则文本）。</li>
-<li>本工具是决策估算，不是财务或法律意见。合同条款（change-in-law、uptime 考核、分成）的影响在<a href="/method">方法与报告</a>里单独分析。</li>
+<li data-en="Transmission charges = transmission rate ($/kW·month) × 12 × average CP load. Average CP load = full-site load × (1 − peak-avoidance success rate × curtailment depth). The default rate, $6.54/kW·month, is an Oncor secondary-side TCRF reference value (2026-10); transmission-voltage rates run lower (about $3.4) — set it from the site's actual bill.">输电费 = 输电费率（$/kW·月）× 12 × 平均 CP 负荷。平均 CP 负荷 = 全场负荷 × (1 − 躲峰成功率 × 降载深度)。默认费率 $6.54/kW·月为 Oncor 二次侧 TCRF 参考值（2026-10）；输电电压等级费率更低（约 $3.4），请按场地实际账单改。</li>
+<li data-en="The example estimate of +0.7 cents/kWh: a full 11.37MW site running all year uses about 100 million kWh, roughly $700k a year — the same order of magnitude as this model's no-avoidance transmission charges.">示例估计的 +0.7 分/kWh：全场 11.37MW 满跑一年约 1 亿度，约 $70 万/年，与本模型「不躲峰」输电费同量级。</li>
+<li data-en="Hashrate revenue is expressed as hashprice ($/TH/day), default $0.023 (about $5.9 per miner per day). BTC price and difficulty flow through hashprice: BTC up 10% with difficulty flat lifts hashprice by about 10%.">算力收入用 hashprice（$/TH/天）表示，默认 $0.023（约单台 $5.9/天）。BTC 价格与难度变化通过 hashprice 体现：BTC 涨 10% 且难度不变，hashprice 约涨 10%。</li>
+<li data-en="Curtailment hours are the total candidate-window time curtailed ahead of each monthly peak half-hour. Success rate is the share of the 12 months where the peak half-hour was actually dodged.">限电小时 = 为抓每月峰值半小时而提前降载的候选窗口总时长。成功率 = 12 个月中真正躲对峰值半小时的比例。</li>
+<li data-en="Demand-response payments are an adjustable assumption (net value of ERS / ancillary services through an aggregator), default $0; when enabled they count in $/kW·year. Actual prices need aggregator quotes and are unverified.">需求响应补贴为可调假设（ERS/辅助服务经聚合商后的净值），默认 $0，打开后按 $/kW·年计；实际价格需向聚合商询价，未核实。</li>
+<li data-en="At 12MW, the site sits below the 75MW large-load threshold, so the 85% × 15-year minimum transmission bill does not apply (per public reporting; verify the final rule text before relying on it in a contract).">12MW 低于 75MW 大负荷门槛，85%×15 年最低输电账单不适用（按公开报道口径，合同确认前请核最终规则文本）。</li>
+<li data-en="This tool produces decision estimates, not financial or legal advice. Contract clauses (change-in-law, uptime assessment, revenue shares) are analyzed separately in <a href=&quot;/method&quot;>Method &amp; Reports</a>.">本工具是决策估算，不是财务或法律意见。合同条款（change-in-law、uptime 考核、分成）的影响在<a href="/method">方法与报告</a>里单独分析。</li>
 </ul>
 </details>
 </div>

@@ -8,13 +8,13 @@ function render(){
  var curtCost=best.hours*LOAD*(state.depth/100)*Math.max(0,revPerKwh-state.energy)/100;
  var verdict=document.getElementById('verdict');
  if(verdict)verdict.innerHTML=
-  '结论：不躲峰一年损失约 '+fmt$(best.net-a.net)+'；认真躲峰的限电成本约 '+fmt$(curtCost)+'，是可避免损失的零头。'+
-  '<small>不躲峰输电费 '+fmt$(a.trans)+'/年（约 '+(a.trans/(LOAD*8760)*100).toFixed(2)+'¢/kWh）；最优策略「'+best.name+'」uptime '+(best.uptime*100).toFixed(1)+'%。谈判底线：输电费转嫁每多 0.1¢/kWh ≈ 一年多付 '+fmt$(LOAD*8760*0.001)+'，超过躲峰净收益的转嫁条款不应接受。</small>';
+  BT.t('结论：不躲峰一年损失约 ','Bottom line: skipping peak avoidance costs about ')+fmt$(best.net-a.net)+BT.t('；认真躲峰的限电成本约 ',' a year; serious peak avoidance curtails at a cost of about ')+fmt$(curtCost)+BT.t('，是可避免损失的零头。',' — a small fraction of the avoidable loss.')+
+  '<small>'+BT.t('不躲峰输电费 ','Without peak avoidance, transmission charges run ')+fmt$(a.trans)+BT.t('/年（约 ','/year (about ')+(a.trans/(LOAD*8760)*100).toFixed(2)+BT.t('¢/kWh）；最优策略「','¢/kWh); the best strategy, “')+best.name+BT.t('」uptime ','”, keeps uptime at ')+(best.uptime*100).toFixed(1)+BT.t('%。谈判底线：输电费转嫁每多 0.1¢/kWh ≈ 一年多付 ','%. Negotiation floor: every extra 0.1¢/kWh of transmission pass-through ≈ ')+fmt$(LOAD*8760*0.001)+BT.t('，超过躲峰净收益的转嫁条款不应接受。',' more per year — do not accept a pass-through clause larger than the net gain from peak avoidance.')+'</small>';
  var sel=res[selected];
  var kpis=document.getElementById('kpis');
  if(kpis)kpis.innerHTML=
-  [['选中策略净收益',fmt$(sel.net)],['毛收入',fmt$(sel.gross)],['能量电费',fmt$(sel.energyCost)],['输电费',fmt$(sel.trans)]]
-  .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+' / 年</div></div>'}).join('');
+  [[BT.t('选中策略净收益','Selected strategy, net return'),fmt$(sel.net)],[BT.t('毛收入','Gross revenue'),fmt$(sel.gross)],[BT.t('能量电费','Energy cost'),fmt$(sel.energyCost)],[BT.t('输电费','Transmission charges'),fmt$(sel.trans)]]
+  .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+BT.t(' / 年',' / year')+'</div></div>'}).join('');
  var tbl=document.querySelector('#tbl tbody');
  if(tbl)tbl.innerHTML=res.map(function(r){
   return '<tr class="'+(r===best?'best':'')+'"><td>'+r.name+'</td><td>'+fmt$(r.net)+'</td><td>'+fmt$(r.trans)+'</td><td>'+(r.uptime*100).toFixed(1)+'%</td></tr>'}).join('');
@@ -34,7 +34,7 @@ function render(){
  var split=document.getElementById('split');
  if(split){
   var site=sel.net*state.share/100, bit=sel.net-site;
-  split.textContent='按净收益分成假设：场地方 '+state.share+'% ≈ '+fmt$(site)+'/年，矿机方 ≈ '+fmt$(bit)+'/年。注意：若输电费由场地方单担、分成按毛收入算，激励完全不同——躲峰省下的钱归谁，必须在合同里写清（见方法与报告）。';
+  split.textContent=BT.t('按净收益分成假设：场地方 ','Assuming the revenue share is split on net returns: site host ')+state.share+'% ≈ '+fmt$(site)+BT.t('/年，矿机方 ≈ ','/year, miner side ≈ ')+fmt$(bit)+BT.t('/年。注意：若输电费由场地方单担、分成按毛收入算，激励完全不同——躲峰省下的钱归谁，必须在合同里写清（见方法与报告）。','/year. Note: if the site host alone bears transmission charges while the share is calculated on gross revenue, the incentives flip entirely — who keeps the money saved by peak avoidance must be spelled out in the contract (see Methods & reports).');
  }
 }
 (function(){
