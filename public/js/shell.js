@@ -8,7 +8,7 @@
   {id:'prices',   href:'/prices',    label:BT.t('电价','Prices'), short:BT.t('电价','Prices')},
   {id:'simulator',href:'/simulator', label:BT.t('决策模拟','Simulator'), short:BT.t('模拟','Sim')},
   {id:'schedule', href:'/schedule',  label:BT.t('限电日程','Schedule'), short:BT.t('日程','Schedule')},
-  {id:'ops',      href:'/ops',       label:BT.t('执行闭环','Ops'), short:BT.t('执行','Ops')},
+  {id:'ops',      href:'/ops',       label:BT.t('执行确认','Ops Confirmation'), short:BT.t('执行','Ops')},
   {id:'roles',    href:'/roles',     label:BT.t('角色','Roles'), short:BT.t('角色','Roles')},
   {id:'about',    href:'/about',     label:BT.t('关于','About'),     short:BT.t('关于','About')}
  ];

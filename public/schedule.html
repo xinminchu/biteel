@@ -39,9 +39,26 @@
 <div id="dam-summary"><p style="font-size:13px;color:#666" data-en="Loading aggregated data…">正在加载聚合数据…</p></div>
 <p class="note" data-en="Basis: DAM day-ahead settlement point prices (LZ_NORTH), hourly; “savings per MW” is the energy-charge saving from curtailing versus not curtailing (email SLA basis). Historical aggregates calibrate the threshold and support review; they do not guarantee future curtailment.">口径：DAM 日前结算点价（LZ_NORTH）逐小时；「节省/MW」为限电相对不限电的能量费节省（邮件 SLA 口径）。历史聚合用于校准阈值与复盘，不构成对未来限电的保证。</p>
 </div>
+<div class="card" id="site-review">
+<h2 data-en="Real-site execution review (aggregated sample)">真实场地执行复盘（聚合样本）</h2>
+<p style="font-size:13px;margin:0" data-en="One Texas site's daily operations record, May 2024 – Dec 2026 (about 880 recorded days, with a fleet-change gap in between). Aggregates only — no day-by-day records, no site or partner names. Curtailment means miners taken offline or set to sleep; 4CP means power cut for peak avoidance.">一个德州场地的逐日运维记录，2024 年 5 月至 2026 年 12 月（约 880 个记录日，中间有换机缺口）。只公开聚合，不公开逐日记录与场地、合作方名称。curtailment 指断网或 sleep，4CP 指断网关电躲峰。</p>
+<div class="stat-grid">
+<div class="stat"><b>83</b><span data-en="curtailment event days">限电事件日</span></div>
+<div class="stat"><b>≈234 h</b><span data-en="parsed curtailment hours">解析限电时长</span></div>
+<div class="stat"><b>10 / 12</b><span data-en="monthly 4CP peak days covered">4CP 月峰值日覆盖</span></div>
+<div class="stat"><b>2</b><span data-en="peak days with no record — verify first">峰值日无记录，先核实</span></div>
+</div>
+<ul class="check" style="margin-top:10px">
+<li data-en="<b>Dual trigger in practice:</b> 4CP peak-window avoidance plus the $140/MWh day-ahead price threshold often stack on the same day. Event days rank a median 5th in their month's ERCOT peak load; 51% fall in the month's top five — curtailment mostly lands on genuinely high-load days."><b>实际是双触发</b>：4CP 峰值窗口躲峰与 $140/MWh 日前价阈值常同日叠加。事件日当天 ERCOT 峰值在当月排名中位数第 5，51% 在当月前五——限电基本打在真高负荷日上。</li>
+<li data-en="<b>Season shape:</b> events concentrate in June–September (August most, then June); January cold-snap price events already exist — under 12CP, winter monthly peaks become the new battleground."><b>季节形状</b>：事件集中 6–9 月（8 月最多、6 月次之）；1 月已有寒潮电价型事件——12CP 后冬季月峰值是新战场。</li>
+<li data-en="<b>Where the money leaks:</b> two monthly peak days have no curtailment record at all (one in 2024, one in 2026). If those were real misses rather than missing logs, one month billed at full load is on the order of $70k of transmission charges — roughly three years of false-alarm cost. Verifying those two days beats any model tweak."><b>钱漏在哪</b>：两个月峰值日完全没有限电记录（2024、2026 各一）。若是漏躲而非漏记，单月按全负荷计费的输电费量级约 $70k，抵三年误报成本。先核实这两天，比调模型值钱。</li>
+<li data-en="<b>False-alarm cost sits in multi-day 4CP streaks</b> when the energy price is not high. That is where a probability threshold narrows the candidate set; the fix is a tighter candidate list, not less dodging. Opportunity cost of all curtailment over three years is on the order of $40k (estimate basis in the method section)."><b>误报成本在纯 4CP 连停多日</b>、能量价并不高的时候。概率阈值收窄候选集正是治这里；优化是收窄名单，不是少躲。三年限电机会成本量级约 $40k（估计口径见方法一节）。</li>
+</ul>
+<p class="note" data-en="Basis: monthly peak days approximated from ERCOT daily peak load (hourly); the official 4CP interval is 15 minutes, so a peak day can shift by one. Durations parsed from operator notes; 9 event days carry no time window and are excluded from hours. Aggregates calibrate judgment; they are not a promise about any site's future. Next step for any site: log every execution — see <a href=&quot;/ops&quot;>Ops Confirmation</a>.">口径：月峰值日用 ERCOT 逐日峰值负荷（小时级）近似，官方 4CP 为 15 分钟区间，可能差一天。时长由运维备注解析，9 个事件日无时间段未计入。聚合用于校准判断，不构成对任何场地未来的保证。任何场地的下一步：每次执行都留记录——见<a href="/ops">执行确认</a>。</p>
+</div>
 <div class="card">
 <h2 data-en="How to use this review">这份复盘怎么用</h2>
-<p class="prose" style="font-size:14px" data-en="The threshold rule held without exception, which means the execution layer is a deterministic rule, not a judgment call in the moment. The judgment layer answers three other questions: who dodges a peak half-hour below the threshold (see <a href=&quot;/forecast&quot;>Peak Forecast</a>), who keeps the transmission charges saved by peak avoidance (see <a href=&quot;/roles&quot;>Role Views</a>), and what happens when nobody confirms (see <a href=&quot;/ops&quot;>Execution Loop</a>).">阈值判定无一例外，说明执行层是确定性规则，不是临场判断。判断层要回答的是另外三个问题：阈值以下的峰值半小时谁来躲（见<a href="/forecast">峰值预测</a>）、躲峰省下的输电费归谁（见<a href="/roles">多角色视角</a>）、没人确认时怎么办（见<a href="/ops">执行闭环</a>）。</p>
+<p class="prose" style="font-size:14px" data-en="The threshold rule held without exception, which means the execution layer is a deterministic rule, not a judgment call in the moment. The judgment layer answers three other questions: who dodges a peak half-hour below the threshold (see <a href=&quot;/forecast&quot;>Peak Forecast</a>), who keeps the transmission charges saved by peak avoidance (see <a href=&quot;/roles&quot;>Role Views</a>), and what happens when nobody confirms (see <a href=&quot;/ops&quot;>Ops Confirmation</a>).">阈值判定无一例外，说明执行层是确定性规则，不是临场判断。判断层要回答的是另外三个问题：阈值以下的峰值半小时谁来躲（见<a href="/forecast">峰值预测</a>）、躲峰省下的输电费归谁（见<a href="/roles">多角色视角</a>）、没人确认时怎么办（见<a href="/ops">执行确认</a>）。</p>
 </div>
 </div>
 <script src="/js/regions.js"></script>

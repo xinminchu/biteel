@@ -43,7 +43,7 @@
 <li data-en="<a href=&quot;/prices&quot;>Prices &amp; Curtailment</a>: real-time and day-ahead prices against the break-even line."><a href="/prices">电价与降载</a>：实时价、日前价与盈亏平衡线。</li>
 <li data-en="<a href=&quot;/simulator&quot;>Decision Simulator</a>: annual ledger comparison across four peak-avoidance strategies."><a href="/simulator">决策模拟</a>：四种躲峰策略的年账对比。</li>
 <li data-en="<a href=&quot;/schedule&quot;>Curtailment Schedule</a>: aggregated historical review of DAM curtailment."><a href="/schedule">限电日程</a>：DAM 限电历史聚合复盘。</li>
-<li data-en="<a href=&quot;/ops&quot;>Execution Loop</a>: confirmation, escalation alerts, the ledger, and daily actions."><a href="/ops">执行闭环</a>：确认、升级报警、台账与每日行动。</li>
+<li data-en="<a href=&quot;/ops&quot;>Ops Confirmation</a>: confirmation, escalation alerts, the ledger, and daily actions."><a href="/ops">执行确认</a>：确认、升级报警、台账与每日行动。</li>
 <li data-en="<a href=&quot;/roles&quot;>Role Views</a>: six cooperation models and roles, each with its own column."><a href="/roles">多角色视角</a>：六种合作模式与身份各看一栏。</li>
 </ul>
 <h2 id="method" data-en="Method &amp; reports">方法与报告</h2>
@@ -59,7 +59,7 @@
 <ul>
 <li data-en="The backtest sample is small (ERCOT public data keeps only about 7 days). The biggest bottleneck is accumulating daily forecast snapshots on disk — that matters more than swapping models. Formal calibration acceptance comes once the ledger reaches 90 days.">回测样本小（ERCOT 公开数据只保留约 7 天）。最大瓶颈是每日预测快照落盘积累，比换模型重要；台账满 90 天后做正式校准验收。</li>
 <li data-en="Load is an hourly average while 12CP settles on the 30-minute peak, so the true peak runs slightly higher; whether probabilities are systematically conservative needs continued calibration.">负荷是小时平均，12CP 结算为 30 分钟峰值，真实峰值略高，概率系统性偏保守方向需持续校准。</li>
-<li data-en="A probability system cannot guarantee zero misses. What it can do: quantified miss probability + confirmation loop + escalation alerts and a pre-authorized SOP, pushing “nobody confirmed” close to zero. Unconfirmed never triggers a remote forced shutdown; automatic control needs a separate OT safety review.">概率系统不能保证零错失。能做的是错失概率可量化 + 确认闭环 + 升级通知与预授权 SOP，把「人没确认」压到接近零；未确认不远程强制关机，自动控制须单独 OT 安全评审。</li>
+<li data-en="A probability system cannot guarantee zero misses. What it can do: quantified miss probability + ops confirmation + escalation alerts and a pre-authorized SOP, pushing “nobody confirmed” close to zero. Unconfirmed never triggers a remote forced shutdown; automatic control needs a separate OT safety review.">概率系统不能保证零错失。能做的是错失概率可量化 + 执行确认 + 升级通知与预授权 SOP，把「人没确认」压到接近零；未确认不远程强制关机，自动控制须单独 OT 安全评审。</li>
 <li data-en="Every dollar figure is an estimate from example parameters (12MW / 3,000 miners), not any specific site's bill. See the real-numbers checklist on the <a href=&quot;/simulator&quot;>Decision Simulator</a> page.">所有金额是示例参数（12MW / 3000 台）的估计，不是任何具体场地的账单。真数清单见<a href="/simulator">决策模拟</a>页。</li>
 </ul>
 <h3 data-en="Data sources (public channels)">数据来源（公开渠道）</h3>

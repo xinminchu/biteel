@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
+<meta name="description" content="执行确认流程：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
@@ -16,25 +16,25 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biteel">
-<meta property="og:title" content="执行闭环 · Biteel">
-<meta property="og:description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
+<meta property="og:title" content="执行确认 · Biteel">
+<meta property="og:description" content="执行确认流程：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <meta property="og:url" content="https://biteel.com/ops">
 <meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Biteel — Every watt under control">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="执行闭环 · Biteel">
-<meta name="twitter:description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
+<meta name="twitter:title" content="执行确认 · Biteel">
+<meta name="twitter:description" content="执行确认流程：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
-<title>执行闭环 · Biteel</title>
+<title>执行确认 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
 <script src="/js/i18n.js"></script>
 </head>
-<body data-page="ops" data-title-en="Execution Loop · Biteel">
+<body data-page="ops" data-title-en="Ops Confirmation · Biteel">
 <div class="wrap">
-<div class="page-head"><h1 data-en="Execution Loop &amp; Daily Actions">执行闭环与每日行动</h1><p class="sub" data-en="A forecast is a probability system; it cannot guarantee zero misses. What can be pushed close to zero is “nobody confirmed.” The confirmation loop plus escalation alerts and a pre-authorized SOP is the backstop; unconfirmed never means a forced shutdown.">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。确认闭环加升级通知与预授权 SOP，就是兜底机制；未确认不强制关机。</p></div><div class="card" id="ops-card">
-<h2 data-en="Confirmation loop (alert → confirm → escalate if unconfirmed → review)">执行确认闭环（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
+<div class="page-head"><h1 data-en="Ops Confirmation &amp; Daily Actions">执行确认与每日行动</h1><p class="sub" data-en="A forecast is a probability system; it cannot guarantee zero misses. What can be pushed close to zero is “nobody confirmed.” Ops confirmation plus escalation alerts and a pre-authorized SOP is the backstop; unconfirmed never means a forced shutdown.">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。执行确认加升级通知与预授权 SOP，就是兜底机制；未确认不强制关机。</p></div><div class="card" id="ops-card">
+<h2 data-en="Ops confirmation (alert → confirm → escalate if unconfirmed → review)">执行确认流程（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
 <div id="ops-status" style="font-size:14px"></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
 <button class="ops-btn" id="ops-confirm-curtail" data-en="Confirm: curtail as planned">确认：按计划降载</button>
@@ -54,6 +54,27 @@
 <h3 style="font-size:14px;margin:12px 0 6px" data-en="Confirmation ledger (this device)">确认台账（本机）</h3>
 <div id="ops-ledger" style="font-size:13px"></div>
 <button class="ops-btn" id="ops-export" style="margin-top:8px" data-en="Export ledger JSON">导出台账 JSON</button>
+</div>
+<div class="card" id="exec-record">
+<h2 data-en="Actual execution record (log it the same day)">实际执行记录（当天记）</h2>
+<p style="font-size:13px;margin:0" data-en="After acting — or deciding not to — log what actually happened: curtailed or not, type, window, and who confirms it. A candidate day with no record raises a reminder here, so a missed dodge cannot hide as a missing log. Records stay on this device and export as JSON.">动没动手都记一笔：是否限电、类型、时段、谁确认。候选日没有记录会在这里提醒，漏躲藏不进漏记里。记录保存在本机，可导出 JSON。</p>
+<div id="exec-reminder" style="display:none;background:#fde8e5;border:1px solid #e6b0aa;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#a93226;margin-top:10px"></div>
+<div class="exec-form">
+<label><span data-en="Date">日期</span><input type="date" id="exec-date"></label>
+<label><span data-en="Curtailed today?">今日是否限电</span><select id="exec-curtailed"><option value="yes" data-en="Yes — curtailed">是，已限电</option><option value="no" data-en="No — ran through">否，未限电</option></select></label>
+<label><span data-en="Type">类型</span><select id="exec-type"><option value="4CP">4CP</option><option value="curtailment">curtailment</option></select></label>
+<label><span data-en="Start">开始</span><input type="time" id="exec-start"></label>
+<label><span data-en="End">结束</span><input type="time" id="exec-end"></label>
+<label><span data-en="Confirmed by (name)">确认人</span><input type="text" id="exec-who" autocomplete="name" data-en-placeholder="e.g. duty operator" placeholder="如：值班运维"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="ops-btn" id="exec-save" data-en="Save record">保存记录</button>
+<button class="ops-btn" id="exec-export" data-en="Export records JSON">导出记录 JSON</button>
+</div>
+<div id="exec-msg" style="font-size:13px;margin-top:8px"></div>
+<h3 style="font-size:14px;margin:14px 0 6px" data-en="Recent records (this device)">最近记录（本机）</h3>
+<div id="exec-list" style="font-size:13px"></div>
+<p class="note" data-en="Type definitions: curtailment = miners taken offline or set to sleep; 4CP = power cut for peak avoidance. Why log it: in one real site's three-year review, 2 of 12 monthly peak days had no record at all — impossible to tell a missed dodge from a missing log after the fact. See the aggregated review on the <a href=&quot;/schedule&quot;>Curtailment Schedule</a> page.">类型定义：curtailment = 断网或 sleep；4CP = 断网关电躲峰。为什么记：一个真实场地三年复盘里，12 个月峰值日有 2 天完全无记录——事后分不清漏躲还是漏记。聚合复盘见<a href="/schedule">限电日程</a>页。</p>
 </div>
 <div class="card" id="sec-daily">
 <h2 data-en="What to do each day from here">接下来每天能干什么</h2>

@@ -55,3 +55,19 @@ console.assert(readFileSync('public/js/forecast-ops.js','utf8').includes('K/(qB)
 console.assert(aboutHtml.includes('11,370') && aboutHtml.includes('74,100'), 'actual-load basis missing');
 console.assert(aboutHtml.includes('最终峰值落在哪个窗口'), 'event definition missing');
 console.log('bp corrections ok');
+
+// Aggregate site review + execution records + rename (2026-12-27)
+const schedHtml = readFileSync('public/schedule.html','utf8');
+console.assert(schedHtml.includes('id="site-review"') && schedHtml.includes('10 / 12'), 'site review card missing');
+console.assert(!schedHtml.includes('Comanche') && !schedHtml.includes('Bitdeer') && !schedHtml.includes('BitDeer'), 'site review must stay anonymized');
+const opsHtml = readFileSync('public/ops.html','utf8');
+for (const id of ['exec-date','exec-curtailed','exec-type','exec-start','exec-end','exec-who','exec-save','exec-export','exec-reminder'])
+  console.assert(opsHtml.includes('id="'+id+'"'), 'exec form missing ' + id);
+const fops = readFileSync('public/js/forecast-ops.js','utf8');
+console.assert(fops.includes('biteel-exec-records'), 'exec records storage missing');
+for (const f of pages.map(p=>`public/${p}.html`)) {
+  const t = readFileSync(f,'utf8');
+  console.assert(!t.includes('执行闭环') && !t.includes('Execution Loop'), f+' old ops name remains');
+}
+console.assert(opsHtml.includes('执行确认') && opsHtml.includes('Ops Confirmation'), 'ops rename missing');
+console.log('site review + exec records ok');

@@ -89,7 +89,7 @@
   if($('prob'))$('prob').innerHTML=html;
   var maxP=Math.max.apply(null,d.days.map(function(x){return x.probBeatMtd||0}));
   var slider=$('sc-p');if(slider){slider.value=Math.round(maxP*100);renderScenario();}
-  renderOps();
+  renderOps();renderExec();
  }
  function renderScenario(){
   if(!$('sc-p')||!$('scenario'))return;
@@ -180,6 +180,64 @@
   var blob=new Blob([JSON.stringify(ledger(),null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='biteel-ops-ledger.json';a.click();};
+
+ // ---- Actual execution records (user-entered, this device) ----
+ function execRecords(){try{return JSON.parse(localStorage.getItem('biteel-exec-records')||'[]')}catch(e){return[]}}
+ function saveExecRecords(r){localStorage.setItem('biteel-exec-records',JSON.stringify(r))}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function renderExec(){
+  if(!$('exec-list'))return;
+  var r=execRecords().slice().sort(function(a,b){return b.date<a.date?-1:1}).slice(0,10);
+  $('exec-list').innerHTML=r.length?r.map(function(x){
+   var what=x.curtailed?BT.t('已限电','Curtailed')+' · '+esc(x.type)+' '+esc(x.start)+'–'+esc(x.end)
+                        :BT.t('未限电（知情）','No curtailment (informed)');
+   return '<div style="padding:5px 0;border-bottom:1px solid #f0f0ea"><b>'+esc(x.date)+'</b> '+weekday(x.date)+' '+what
+    +' <span style="color:#888">'+BT.t('确认人 ','by ')+esc(x.who)+'</span></div>'}).join('')
+   :'<span style="color:#888">'+BT.t('暂无实际执行记录。今天动没动手，记一笔。',
+    'No execution records yet. Log what actually happened today.')+'</span>';
+  // Candidate-day reminder: a forecast candidate day at or before today
+  // with no record for that date = possible missed dodge. Say so loudly.
+  var rem=$('exec-reminder');if(!rem)return;
+  var missing=[];
+  if(fcData){var e=economics(),have={};
+   execRecords().forEach(function(x){have[x.date]=1});
+   missing=fcData.days.filter(function(d){return d.date<=todayKey()
+    &&(d.probBeatMtd||0)>=e.breakeven&&!have[d.date]})
+    .map(function(d){return dateLabelFull(d.date)});}
+  if(missing.length){rem.style.display='block';
+   rem.textContent=BT.t('⚠ 候选日尚无实际执行记录：'+missing.join('、')+'。请立即补记——是漏躲还是漏记，今天说清。',
+    '⚠ Candidate day(s) with no execution record: '+missing.join(', ')+'. Log it now — missed dodge or missing log, settle it today.');}
+  else rem.style.display='none';
+ }
+ function syncExecForm(){
+  var yes=$('exec-curtailed')&&$('exec-curtailed').value==='yes';
+  ['exec-type','exec-start','exec-end'].forEach(function(id){if($(id))$(id).disabled=!yes});
+ }
+ if($('exec-date')){
+  $('exec-date').value=todayKey();syncExecForm();renderExec();
+  $('exec-curtailed').onchange=syncExecForm;
+  $('exec-save').onclick=function(){
+   var date=$('exec-date').value,yes=$('exec-curtailed').value==='yes',
+       who=$('exec-who').value.trim(),msg=$('exec-msg');
+   function fail(zh,en){msg.style.color='#a93226';msg.textContent=BT.t(zh,en)}
+   if(!date)return fail('请填日期。','Please pick a date.');
+   if(!who)return fail('请填确认人——没有确认人的记录不算确认。','Please name who confirms this — an unnamed record is not a confirmation.');
+   var rec={date:date,curtailed:yes,type:yes?$('exec-type').value:'',
+    start:yes?$('exec-start').value:'',end:yes?$('exec-end').value:'',
+    who:who,ts:new Date().toISOString()};
+   if(yes&&(!rec.start||!rec.end||rec.end<=rec.start))
+    return fail('限电时段要填完整，且结束晚于开始。','Fill in the curtailment window, with end after start.');
+   var r=execRecords().filter(function(x){return !(x.date===date&&x.type===rec.type)});
+   r.push(rec);saveExecRecords(r);renderExec();
+   msg.style.color='#1a7f4b';
+   msg.textContent=BT.t('已记录：'+date+' '+(yes?'已限电 '+rec.type+' '+rec.start+'–'+rec.end:'未限电')+'，确认人 '+who+'。',
+    'Recorded: '+date+' '+(yes?'curtailed ('+rec.type+' '+rec.start+'–'+rec.end+')':'no curtailment')+', confirmed by '+who+'.');
+  };
+  $('exec-export').onclick=function(){
+   var blob=new Blob([JSON.stringify(execRecords(),null,1)],{type:'application/json'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='biteel-exec-records.json';a.click();};
+ }
  if($('sc-p'))$('sc-p').oninput=renderScenario;
  renderThreshold();renderScenario();renderOps();
  fetch(btApi('/api/forecast'))

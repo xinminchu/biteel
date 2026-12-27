@@ -20,7 +20,7 @@
   if(priceHot===true)bits.push(BT.t('当前电价高于盈亏平衡线，降载候选','the power price is above the break-even line — a curtailment candidate'));
   else if(priceHot===false)bits.push(BT.t('电价在平衡线下，正常运行','the price is below the break-even line; run as normal'));
   judge.innerHTML=BT.t('<b>今日判断：</b>','<b>Today’s call:</b> ')+bits.join(BT.t('；','; '))+BT.t('。','.')
-   +BT.t('<small>细节与确认动作见<a href="/forecast">峰值预测</a>、<a href="/prices">电价与降载</a>、<a href="/ops">执行闭环</a>。概率是估计，阈值策略宁可多报、不可漏报。</small>','<small>Details and confirmation steps: <a href="/forecast">Peak forecast</a>, <a href="/prices">Prices &amp; curtailment</a>, <a href="/ops">Operations loop</a>. Probabilities are estimates; the threshold is set to over-report rather than miss.</small>');
+   +BT.t('<small>细节与确认动作见<a href="/forecast">峰值预测</a>、<a href="/prices">电价与降载</a>、<a href="/ops">执行确认</a>。概率是估计，阈值策略宁可多报、不可漏报。</small>','<small>Details and confirmation steps: <a href="/forecast">Peak forecast</a>, <a href="/prices">Prices &amp; curtailment</a>, <a href="/ops">Ops Confirmation</a>. Probabilities are estimates; the threshold is set to over-report rather than miss.</small>');
  }
 
  fetch(btApi('/api/forecast')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
