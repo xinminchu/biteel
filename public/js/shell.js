@@ -21,7 +21,7 @@
  header.innerHTML='<div class="header-in">'
   +'<a class="brand" href="/" aria-label="Biteel home">'
   +'<img class="brand-mark" src="/assets/logo/icon-blue.svg" alt="" width="42" height="42">'
-  +'<span class="brand-text">Biteel<small>'+BT.t('每一度电，算清楚再用。','Every megawatt, decided.')+'</small></span></a>'
+  +'<span class="brand-text">Biteel<small>'+BT.t('每一度电都可控','Every watt under control')+'</small></span></a>'
   +'<nav class="top-nav" aria-label="'+BT.t('主导航','Main navigation')+'">'
   +PAGES.map(function(p){
      return '<a href="'+p.href+'"'+(p.id===cur?' class="on" aria-current="page"':'')+'>'+p.label+'</a>';

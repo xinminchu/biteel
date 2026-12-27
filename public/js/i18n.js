@@ -40,11 +40,6 @@
     });
     var titleEn = document.body && document.body.getAttribute('data-title-en');
     if (titleEn) document.title = titleEn;
-    var lockup = document.querySelector('.hero-lockup');
-    if (lockup) {
-      lockup.src = '/assets/logo/lockup-en-light.svg';
-      lockup.alt = 'Biteel — Every megawatt, decided.';
-    }
     document.documentElement.classList.remove('bt-pending');
   }
 
