@@ -1,0 +1,6 @@
+private/
+*.eml
+dam-curtailment-*.csv
+dam-curtailment-*.json
+node_modules/
+.vercel/

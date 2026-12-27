@@ -1,0 +1,125 @@
+{
+ "zone": "LZ_NORTH",
+ "from": "2025-07-08",
+ "to": "2026-12-28",
+ "days": 520,
+ "curtail_days": 27,
+ "curtail_hours": 75.0,
+ "threshold_usd_mwh": 140,
+ "min_curtail_price": 140.0,
+ "max_run_price": 139.83,
+ "saving_per_mw_total": 11938.05,
+ "max_daily_saving_per_mw": 2769.61,
+ "max_daily_saving_date": "2026-01-24",
+ "months": [
+  {
+   "month": "2025-07",
+   "days": 24,
+   "curtail_hours": 6.0,
+   "saving_per_mw": 1533.51
+  },
+  {
+   "month": "2025-08",
+   "days": 31,
+   "curtail_hours": 13.0,
+   "saving_per_mw": 1969.6100000000001
+  },
+  {
+   "month": "2025-09",
+   "days": 30,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2025-10",
+   "days": 31,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2025-11",
+   "days": 30,
+   "curtail_hours": 4.0,
+   "saving_per_mw": 316.22999999999996
+  },
+  {
+   "month": "2025-12",
+   "days": 31,
+   "curtail_hours": 1.0,
+   "saving_per_mw": 84.19
+  },
+  {
+   "month": "2026-01",
+   "days": 24,
+   "curtail_hours": 15.0,
+   "saving_per_mw": 2769.61
+  },
+  {
+   "month": "2026-02",
+   "days": 28,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2026-03",
+   "days": 31,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2026-04",
+   "days": 30,
+   "curtail_hours": 13.0,
+   "saving_per_mw": 2971.7200000000003
+  },
+  {
+   "month": "2026-05",
+   "days": 31,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2026-06",
+   "days": 18,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  },
+  {
+   "month": "2026-07",
+   "days": 31,
+   "curtail_hours": 6.0,
+   "saving_per_mw": 836.95
+  },
+  {
+   "month": "2026-08",
+   "days": 31,
+   "curtail_hours": 5.0,
+   "saving_per_mw": 398.92999999999995
+  },
+  {
+   "month": "2026-09",
+   "days": 30,
+   "curtail_hours": 1.0,
+   "saving_per_mw": 65.0
+  },
+  {
+   "month": "2026-10",
+   "days": 31,
+   "curtail_hours": 9.0,
+   "saving_per_mw": 839.7
+  },
+  {
+   "month": "2026-11",
+   "days": 30,
+   "curtail_hours": 2.0,
+   "saving_per_mw": 152.6
+  },
+  {
+   "month": "2026-12",
+   "days": 28,
+   "curtail_hours": 0,
+   "saving_per_mw": 0.0
+  }
+ ],
+ "note": "Monthly aggregates only. No site-level daily schedule, sender, or contract details."
+}
