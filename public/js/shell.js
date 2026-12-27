@@ -1,5 +1,5 @@
-// Biteel shared shell: header nav (desktop), bottom nav + "more" sheet
-// (mobile), footer. One source for all pages; page identity via
+// Biteel shared shell: header nav (desktop), two-row bottom nav
+// (mobile, all 8 pages), footer. One source for all pages; page identity via
 // <body data-page="forecast">. Nav labels are short so nothing scrolls.
 (function(){
  var PAGES=[
@@ -13,8 +13,6 @@
   {id:'about',    href:'/about',     label:BT.t('关于','About'),     short:BT.t('关于','About')}
  ];
  var cur=document.body.getAttribute('data-page')||'home';
- var primary=['home','forecast','prices','simulator'];
- var inMore=primary.indexOf(cur)<0;
 
  var header=document.createElement('header');
  header.className='site-header';
@@ -41,40 +39,15 @@
   +'</nav><p class="footer-note">'+BT.t('数据：ERCOT 公开报告 · Open-Meteo 天气 · 聚合复盘。biteel.com','Data: ERCOT public reports · Open-Meteo weather · aggregate reviews. biteel.com')+'</p></div>';
  document.body.appendChild(footer);
 
- // Mobile bottom nav: 4 primary + more sheet (no horizontal scrolling).
+ // Mobile bottom nav: all 8 pages, two rows of four (Sam 2026-12-27).
  var bottom=document.createElement('nav');
  bottom.className='bottom-nav';
- bottom.setAttribute('aria-label','手机导航');
- bottom.innerHTML=PAGES.filter(function(p){return primary.indexOf(p.id)>=0})
-   .map(function(p){
+ bottom.setAttribute('aria-label',BT.t('手机导航','Mobile navigation'));
+ bottom.innerHTML=PAGES.map(function(p){
      return '<a href="'+p.href+'"'+(p.id===cur?' class="on" aria-current="page"':'')+'>'+p.short+'</a>';
-   }).join('')
-  +'<button type="button" id="more-btn" aria-haspopup="true" aria-expanded="false"'
-  +(inMore?' class="on"':'')+'>'+BT.t('更多','More')+'</button>';
+   }).join('');
  document.body.appendChild(bottom);
 
- var sheet=document.createElement('div');
- sheet.className='more-sheet';
- sheet.id='more-sheet';
- sheet.hidden=true;
- sheet.innerHTML='<div class="more-backdrop" id="more-backdrop"></div>'
-  +'<div class="more-panel" role="menu" aria-label="'+BT.t('更多页面','More pages')+'">'
-  +PAGES.filter(function(p){return primary.indexOf(p.id)<0})
-    .map(function(p){
-      return '<a href="'+p.href+'" role="menuitem"'+(p.id===cur?' class="on" aria-current="page"':'')+'>'+p.label+'</a>';
-    }).join('')
-  +'<button type="button" id="more-close">'+BT.t('关闭','Close')+'</button></div>';
- document.body.appendChild(sheet);
-
- function setSheet(open){
-  sheet.hidden=!open;
-  document.getElementById('more-btn').setAttribute('aria-expanded',open?'true':'false');
-  document.body.style.overflow=open?'hidden':'';
- }
- document.getElementById('more-btn').onclick=function(){setSheet(sheet.hidden)};
- document.getElementById('more-close').onclick=function(){setSheet(false)};
- document.getElementById('more-backdrop').onclick=function(){setSheet(false)};
  var langBtns=document.querySelectorAll('.lang-toggle button');
  for(var i=0;i<langBtns.length;i++){langBtns[i].onclick=function(){BT.setLang(this.getAttribute('data-lang'))}}
- document.addEventListener('keydown',function(e){if(e.key==='Escape')setSheet(false)});
 })();
