@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biteel">
+<meta name="description" content="ERCOT 北区 LZ_NORTH 实时价与日前价，盈亏平衡线以上的降载候选时段。">
+<link rel="icon" href="data:,">
+<title>电价与降载 · Biteel</title>
+<link rel="stylesheet" href="/css/biteel.css">
+</head>
+<body data-page="prices">
+<div class="wrap">
+<div class="page-head"><h1>电价与降载</h1><p class="sub">日前价是明天每小时电价的官方出清结果——矿场意义上的「电价预测」主要就是它。高电价时段通常与 CP 峰值窗口重叠，同一次降载同时省能量费和输电费。</p></div><div class="card" id="sec-prices">
+<h2>电价预测与降载时段（ERCOT 北区 LZ_NORTH）</h2>
+<p style="font-size:13px;margin:0">日前价（DAM）今天中午约 12:30 CT 公布明日 24 小时价。实时价（RT）每 15 分钟结算一次。数据来自 ERCOT 公开报告（NP4-190-CD / NP6-905-CD），无钥匙、免费。</p>
+<div id="price"><p style="font-size:13px;color:#666">正在拉取 ERCOT 电价…</p></div>
+<p class="note">盈亏平衡线 = 算力收入折算的每度电毛收入（随 hashprice 参数变化，默认约 $64/MWh，在<a href="/simulator">决策模拟</a>页可调）：电价高于这条线时，挖矿毛收入盖不住能量电费，是降载候选时段（固定电价合同下则是与场地方谈判/需求响应的信号）。节点价与负荷区价有差异，场地实际结算点以合同为准。</p>
+</div>
+<div class="card">
+<h2>电价降载与峰值躲峰是一件事</h2>
+<p class="prose" style="font-size:14px">限电阈值实测为日前价 $140/MWh（见<a href="/schedule">限电日程</a>复盘）：价格冲到阈值以上的时段，往往也是系统负荷最高的时段。执行层工具按价格阈值自动降载，Biteel 做判断层——今天降不降、降多少、各方各省多少钱。确认与报警流程见<a href="/ops">执行闭环</a>。</p>
+</div>
+</div>
+<script src="/js/shell.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/prices.js"></script>
+</body>
+</html>

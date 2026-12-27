@@ -9,149 +9,32 @@
 <meta name="apple-mobile-web-app-title" content="Biteel">
 <meta name="description" content="Biteel — 大负荷电力决策层：ERCOT 峰值预测、电价与限电日程、躲峰决策模拟、多角色账本。">
 <link rel="icon" href="data:,">
-<title>Biteel — 矿场电力决策工具</title>
+<title>首页 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
 </head>
-<body>
-
+<body data-page="home">
 <div class="wrap">
-<h1>Biteel — 矿场电力决策工具</h1>
-<p class="sub">面向矿机主、场地主、投资者与运维的电力决策工具：ERCOT 4CP→12CP 峰值预测、电价与降载时段、躲峰决策模拟、每日行动清单。示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。Biteel（原 Biteasier）· biteel.com</p>
+<div class="page-head"><h1>今日判断总览</h1><p class="sub">面向矿机主、场地主、投资者与运维的电力决策工具：今天这度电挖还是停、躲还是扛、各方各算多少钱。示例参数为一座 12MW / 3000 台矿机的估计值。</p></div><div class="verdict" id="today-judge">正在拉取 ERCOT 预测与电价，生成今日判断…</div>
+<div class="today-grid">
+<div class="card"><h2>峰值风险（12CP）</h2><div id="today-forecast"><p class="card-note">正在拉取 ERCOT 负荷预测…</p></div></div>
+<div class="card"><h2>电价（LZ_NORTH）</h2><div id="today-price"><p class="card-note">正在拉取 ERCOT 电价…</p></div></div>
+</div>
 <div class="verdict" id="verdict"></div>
-<nav class="nav"><a href="#sec-forecast">峰值预测</a><a href="#sec-prices">电价</a><a href="#schedule">限电日程</a><a href="#sec-simulator">决策模拟</a><a href="#sec-ops">执行闭环</a><a href="#sec-daily">每日行动</a><a href="#sec-roles">多角色</a></nav>
-
-
-<div class="card" style="margin-bottom:14px" id="sec-roles">
-<h2>视角切换（合作模式 × 身份）</h2>
-<div class="presets" id="roles"></div>
-<p id="role-note" style="font-size:13px;margin:0"></p>
-<p class="note">Biteel 面向不同合作模式（自营 / 托管 / 联合挖矿 / 场地方）与不同身份（矿机主 / 场地主 / 投资者 / 运维）。切换视角只改变分成假设与关注点提示，不改变底层账目——同一本账，各方看自己那一栏。</p>
-</div>
-<div class="card" style="margin-bottom:14px" id="prob-card" id="sec-forecast">
-<h2>峰值概率预测（ERCOT 官方七日负荷预测 + 回测校准）</h2>
-<p style="font-size:13px;margin:0">数据源：ERCOT 公开报告 NP3-560-CD（七日负荷预测，逐小时）+ NP6-345-CD（实际负荷）。回测（2026-12-21 至 12-26，前一日 07:30 预测 vs 当日实际峰值，n=6）：偏差 −0.85 GW（预测偏低）、平均绝对误差 0.93 GW（约 1.5%）、峰值时刻误差 ≤2 小时 6/6。样本小（ERCOT 公开保留约 7 天），校准参数是估计，台账积累后重估。</p>
-<div id="prob"><p style="font-size:13px;color:#666">正在拉取 ERCOT 负荷预测…</p></div>
-<p class="note" id="threshold-note"></p>
-<p class="note">概率口径：校正峰值 = 官方预测 + 0.85 GW；不确定度 σ 随提前天数从 0.95 GW 增至 2.2 GW（估计）。负荷为小时平均，12CP 结算为 30 分钟峰值，真实峰值略高。概率是估计，不是保证——系统目标是把错失概率压到可量化水平，再用确认闭环兜底。</p>
-</div>
-<div class="card" style="margin-bottom:14px" id="ops-card" id="sec-ops">
-<h2>执行确认闭环（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
-<div id="ops-status" style="font-size:14px"></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
-<button class="ops-btn" id="ops-confirm-curtail">确认：按计划降载</button>
-<button class="ops-btn" id="ops-confirm-run">确认：不降载（知情）</button>
-<button class="ops-btn" id="ops-done">执行完成并记录</button>
-<button class="ops-btn" id="ops-sound">开启声音报警</button>
-<button class="ops-btn" id="ops-demo">演练：模拟未确认</button>
-</div>
-<div id="ops-alarm" style="display:none;background:#fde8e5;border:1px solid #e6b0aa;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#a93226"></div>
-<table class="rhythm"><thead><tr><th style="text-align:left">时点</th><th style="text-align:left">动作与升级规则</th></tr></thead><tbody>
-<tr><td>T−24h（前一日 07:00）</td><td>系统判定明日是否候选日（概率 ≥ 阈值），发出提示，运维须在当日 18:00 前确认。</td></tr>
-<tr><td>T−2h（窗口前 2 小时）</td><td>未确认 → 一级升级：页面闹铃 + 浏览器通知 + 震动，每 10 分钟重复，直到有人确认。</td></tr>
-<tr><td>T−30min</td><td>仍未确认 → 二级升级：通知值班负责人（真实推送渠道见下方说明），默认执行降载预案（fail-safe：宁可误降，不可漏躲）。</td></tr>
-<tr><td>窗口后</td><td>记录实际降载起止、深度、当时负荷；次日实际峰值公布后自动判定躲对/误报/漏躲，进台账复盘。</td></tr>
-</tbody></table>
-<p class="note">真实推送渠道评估：邮件（Resend 等，成本低、需域名验证，适合 T−24h 提示）；短信（Twilio 约 $0.01–0.05/条，需号码与合规登记，适合 T−2h 升级）；微信（企业微信/公众号模板消息需主体资质与审核，周期以周计）；电话语音（Twilio 语音呼叫，最强打扰，适合 T−30min 二级升级）。本页先落地可运行的确认台账与升级状态机（保存在本机浏览器），接后端推送时状态机不变、只换通知出口。多人确认与防篡改台账需要后端账号体系，是下一期。</p>
-<h3 style="font-size:14px;margin:12px 0 6px">确认台账（本机）</h3>
-<div id="ops-ledger" style="font-size:13px"></div>
-<button class="ops-btn" id="ops-export" style="margin-top:8px">导出台账 JSON</button>
-</div>
-<div class="card" style="margin-bottom:14px" id="scenario-card" id="sec-scenario">
-<h2>场景模拟：躲 / 不躲 / 部分降载（期望成本）</h2>
-<p style="font-size:13px;margin:0">把候选日的峰值概率与三种动作放在同一本账上。概率默认取未来 7 天最高值，可拖动。</p>
-<div class="ctl"><label><span>今日成为本月峰值日的概率</span><b id="sc-p-v">—</b></label>
-<input type="range" id="sc-p" min="0" max="100" step="1" value="10"></div>
-<div id="scenario"></div>
-<p class="note">期望成本 = 概率 × 漏躲损失 + 限电毛利损失。部分降载（深度 50%）在概率中等、电价高时可能是最优——降一半负荷，输电费分摊也降一半。</p>
-</div>
-
-<div class="card" style="margin-bottom:14px" id="sec-peak">
-<h2>本月 CP 峰值预测（接下来 7 天）</h2>
-<p style="font-size:13px;margin:0">数据源：Open-Meteo 实时天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）+ 季节负荷模型；同时尝试拉取 ERCOT 官方 dashboard 负荷预测。预测是估计，峰值半小时事后才确认——躲峰容错高，宁可多躲。</p>
-<p style="font-size:13px">本月至今已出现的最高负荷（GW，待核，可改）：<input type="number" id="mtd" step="0.5" min="30" max="100"> <span id="ercot-note" style="color:#666"></span></p>
-<div id="peak"><p style="font-size:13px;color:#666">正在拉取天气数据…</p></div>
-<p class="note">模型口径：月基准峰值（季节典型值）+ 高温/寒潮修正 + 工作日修正。不是 ERCOT 官方预测；官方七日负荷预测见 <a href="https://www.ercot.com/gridmktinfo/dashboards/systemwidedemand" target="_blank" rel="noopener">ERCOT System-Wide Demand</a>。每月只需躲对那一个半小时，候选日多躲几次的成本远小于漏躲一次。</p>
-</div>
-<div class="card" style="margin-bottom:14px" id="sec-prices">
-<h2>电价预测与降载时段（ERCOT 北区 LZ_NORTH）</h2>
-<p style="font-size:13px;margin:0">日前价（DAM）是明天每小时电价的官方出清结果——矿场意义上的「电价预测」主要就是它：今天中午约 12:30 CT 公布明日 24 小时价。实时价（RT）每 15 分钟结算一次。数据来自 ERCOT 公开报告（NP4-190-CD / NP6-905-CD），无钥匙、免费。</p>
-<div id="price"><p style="font-size:13px;color:#666">正在拉取 ERCOT 电价…</p></div>
-<p class="note">盈亏平衡线 = 算力收入折算的每度电毛收入（随下方 hashprice 参数变化，默认约 $64/MWh）：电价高于这条线时，挖矿毛收入盖不住能量电费，是降载候选时段（固定电价合同下则是与场地方谈判/需求响应的信号）。高电价时段通常与 CP 峰值窗口重叠——同一次降载同时省能量费和输电费。节点价与负荷区价有差异，场地实际结算点以合同为准。</p>
-</div>
-
-<div class="grid">
-<div class="card" id="sec-simulator">
-<h2>参数</h2>
-<div id="controls"></div>
-</div>
-<div>
-<div class="card">
-<h2>策略对比（年）</h2>
-<div class="kpis" id="kpis"></div>
-<div style="overflow:hidden">
-<table id="tbl"><thead><tr><th>策略</th><th>净收益</th><th>输电费</th><th>Uptime</th></tr></thead><tbody></tbody></table>
-</div>
-<div class="bars" id="bars"></div>
-<p class="note">净收益 = 挖矿毛收入 − 电费（能量）− 输电费 + 需求响应补贴。未扣矿机折旧、运维人工、矿池费之外的费用；分成在下方参数里单独看。</p>
-</div>
-<div class="card" style="margin-top:14px">
-<h2>分成视角（当前选中策略）</h2>
-<div class="presets" id="presets"></div>
-<p id="split" style="font-size:14px;margin:0"></p>
+<h2 style="font-size:16px;margin:18px 0 0">工具</h2>
+<div class="entry-grid">
+<a class="entry" href="/forecast"><b>峰值预测</b><span>未来 7 天超本月峰值概率、候选降载窗口、躲/不躲期望成本。</span></a>
+<a class="entry" href="/prices"><b>电价与降载</b><span>实时价与今日/明日日前价，盈亏平衡线以上的降载候选时段。</span></a>
+<a class="entry" href="/simulator"><b>决策模拟</b><span>拖动参数对比四种躲峰策略的年净收益、输电费与 uptime。</span></a>
+<a class="entry" href="/schedule"><b>限电日程</b><span>DAM 限电安排历史复盘（聚合）：阈值、月份分布、节省。</span></a>
+<a class="entry" href="/ops"><b>执行闭环</b><span>提示 → 确认 → 未确认升级报警 → 复盘，附每日行动清单。</span></a>
+<a class="entry" href="/roles"><b>多角色视角</b><span>自营/托管/联合挖矿/场地方/投资者/运维，同一本账各看一栏。</span></a>
+<a class="entry" href="/method"><b>方法与报告</b><span>概率校准、成本不对称阈值、回测口径与数据来源。</span></a>
+<a class="entry" href="/about"><b>关于</b><span>Biteel 是什么、不做什么、数据原则与路线图。</span></a>
 </div>
 </div>
-</div>
-
-<div class="card" style="margin-top:14px" id="sec-daily">
-<h2>接下来每天能干什么</h2>
-<p style="font-size:13px;margin:0"><b>今日行动</b>（按上方风险等级自动生成，勾选保存在本机）：</p>
-<ul class="check" id="today-check"></ul>
-<table class="rhythm"><thead><tr><th style="text-align:left">节奏</th><th style="text-align:left">动作</th></tr></thead><tbody>
-<tr><td>每天 07:00</td><td>看本页 7 天风险表：今天/明天是否候选日；是则通知执行方，确认降载预案与响应人。</td></tr>
-<tr><td>候选日当天</td><td>窗口前 1 小时降载到目标深度，窗口后 30 分钟恢复；记录起止时间、降载深度、当时负荷，拍照/截图存档。</td></tr>
-<tr><td>每天 15:00</td><td>复查天气与 ERCOT 负荷：下午峰值型日子（夏季）此时决定是否追加降载；冬季寒潮型看次日清晨。</td></tr>
-<tr><td>每月 1 日</td><td>月度复盘：上月峰值半小时是哪天、躲对没有、本月至今最高负荷清零重记；更新成功率估计。</td></tr>
-<tr><td>每月中旬</td><td>对账：输电费账单 TCRF 行与模型对比，费率真数替换估计；分成基数与 uptime 豁免条款跟进。</td></tr>
-<tr><td>每季度</td><td>需求响应聚合商询价更新；hashprice 与电价参数刷新；合同条款（change-in-law/转嫁上限）谈判窗口检查。</td></tr>
-<tr><td>10 月（周期开始）</td><td>新计费周期启动：12 个月峰值重新累计，全年躲峰日历排定，执行方与收益共享规则确认。</td></tr>
-</tbody></table>
-</div>
-
-<div class="card" style="margin-bottom:14px" id="schedule">
-<h2>DAM 限电日程：历史复盘（聚合）</h2>
-<p style="font-size:13px;margin:0">日前市场（DAM）限电安排的历史聚合：逐日邮件整理为统一数据后，只公开月度聚合与规律，不公开任何场地的逐日安排。限电规则实测为日前价达到阈值即限电——阈值与统计见下。</p>
-<div id="dam-summary"><p style="font-size:13px;color:#666">正在加载聚合数据…</p></div>
-<p class="note">口径：DAM 日前结算点价（LZ_NORTH）逐小时；「节省/MW」为限电相对不限电的能量费节省（邮件 SLA 口径）。历史聚合用于校准阈值与复盘，不构成对未来限电的保证。</p>
-</div>
-<div class="card" style="margin-top:14px"><h2>真实数据清单（拿到真数就替换估计）</h2>
-<p style="font-size:13px;margin:4px 0"><b>必须真数</b>：合同电价结构（固定价是否含输电费、change-in-law 转嫁条款）、场地实际输电费率与电压等级（账单 TCRF 行）、分成比例与计算基数（毛收入还是净收益）、uptime 考核口径（躲峰时段是否豁免）、限电执行权（谁下令、谁执行、响应时间）。</p>
-<p style="font-size:13px;margin:4px 0"><b>可估计</b>：BTC 价格与全网难度（决定 hashprice）、每月峰值预测命中率、需求响应补贴报价。</p>
-<p style="font-size:13px;margin:4px 0"><b>已有</b>：场地 12MW、3000 台 A2 Pro Air、示例估计 +0.7¢/kWh。</p></div>
-<details>
-<summary>口径与假设（点开）</summary>
-<ul>
-<li>输电费 = 输电费率（$/kW·月）× 12 × 平均 CP 负荷。平均 CP 负荷 = 全场负荷 × (1 − 躲峰成功率 × 降载深度)。默认费率 $6.54/kW·月为 Oncor 二次侧 TCRF 参考值（2026-10）；输电电压等级费率更低（约 $3.4），请按场地实际账单改。</li>
-<li>示例估计的 +0.7 分/kWh：全场 11.37MW 满跑一年约 1 亿度，约 $70 万/年，与本模型「不躲峰」输电费同量级。</li>
-<li>算力收入用 hashprice（$/TH/天）表示，默认 $0.023（约单台 $5.9/天）。BTC 价格与难度变化通过 hashprice 体现：BTC 涨 10% 且难度不变，hashprice 约涨 10%。</li>
-<li>限电小时 = 为抓每月峰值半小时而提前降载的候选窗口总时长。成功率 = 12 个月中真正躲对峰值半小时的比例。</li>
-<li>需求响应补贴为可调假设（ERS/辅助服务经聚合商后的净值），默认 $0，打开后按 $/kW·年计；实际价格需向聚合商询价，未核实。</li>
-<li>12MW 低于 75MW 大负荷门槛，85%×15 年最低输电账单不适用（按公开报道口径，合同确认前请核最终规则文本）。</li>
-<li>本工具是决策估算，不是财务或法律意见。合同条款（change-in-law、uptime 考核、分成）的影响在报告里单独分析。</li>
-</ul>
-</details>
-</div>
-
-
-
-
-
-<div class="wrap" style="padding-top:0"><p class="note">Biteel 是公开工具与方法论演示：所有参数为示例估计，不含任何具体场地合同信息。决策估算不是财务或法律意见。</p></div>
-
-<script src="/js/prices.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/core.js"></script>
 <script src="/js/simulator.js"></script>
-<script src="/js/peak-weather.js"></script>
-<script src="/js/roles.js"></script>
-<script src="/js/schedule.js"></script>
-<script src="/js/forecast-ops.js"></script>
+<script src="/js/home.js"></script>
 </body>
 </html>

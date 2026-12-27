@@ -7,6 +7,7 @@ var ROLES=[
  {name:'运维',share:30,note:'运维：看每日行动清单与候选窗口。你的 KPI 是躲对峰值半小时的次数，不是 uptime 数字本身。'}
 ];
 var roleEl=document.getElementById('roles');
+if(roleEl){
 function setRole(i){
  roleEl.querySelectorAll('button').forEach(function(b,j){b.className=j===i?'on':''});
  document.getElementById('role-note').textContent=ROLES[i].note;
@@ -18,3 +19,4 @@ function setRole(i){
 roleEl.innerHTML=ROLES.map(function(r,i){return '<button data-i="'+i+'">'+r.name+'</button>'}).join('');
 roleEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){setRole(+b.dataset.i)}});
 setRole(2);
+}

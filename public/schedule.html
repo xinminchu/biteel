@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biteel">
+<meta name="description" content="DAM 限电日程历史复盘（聚合）：限电阈值、月份分布与节省统计。">
+<link rel="icon" href="data:,">
+<title>限电日程 · Biteel</title>
+<link rel="stylesheet" href="/css/biteel.css">
+</head>
+<body data-page="schedule">
+<div class="wrap">
+<div class="page-head"><h1>限电日程</h1><p class="sub">日前市场（DAM）限电安排的历史聚合：只公开月度聚合与规律，不公开任何场地的逐日安排。</p></div><div class="card" id="schedule">
+<h2>DAM 限电日程：历史复盘（聚合）</h2>
+<p style="font-size:13px;margin:0">限电规则实测为日前价达到阈值即限电——阈值与统计见下。</p>
+<div id="dam-summary"><p style="font-size:13px;color:#666">正在加载聚合数据…</p></div>
+<p class="note">口径：DAM 日前结算点价（LZ_NORTH）逐小时；「节省/MW」为限电相对不限电的能量费节省（邮件 SLA 口径）。历史聚合用于校准阈值与复盘，不构成对未来限电的保证。</p>
+</div>
+<div class="card">
+<h2>这份复盘怎么用</h2>
+<p class="prose" style="font-size:14px">阈值判定无一例外，说明执行层是确定性规则，不是临场判断。判断层要回答的是另外三个问题：阈值以下的峰值半小时谁来躲（见<a href="/forecast">峰值预测</a>）、躲峰省下的输电费归谁（见<a href="/roles">多角色视角</a>）、没人确认时怎么办（见<a href="/ops">执行闭环</a>）。</p>
+</div>
+</div>
+<script src="/js/shell.js"></script>
+<script src="/js/schedule.js"></script>
+</body>
+</html>

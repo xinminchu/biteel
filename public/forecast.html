@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biteel">
+<meta name="description" content="ERCOT 12CP 峰值概率预测：官方七日负荷预测加回测校准，给出超本月峰值概率与候选降载窗口。">
+<link rel="icon" href="data:,">
+<title>峰值预测 · Biteel</title>
+<link rel="stylesheet" href="/css/biteel.css">
+</head>
+<body data-page="forecast">
+<div class="wrap">
+<div class="page-head"><h1>峰值预测</h1><p class="sub">每月只需躲对那一个峰值半小时。概率是估计，阈值策略宁可多报、不可漏报——漏躲一次的损失约为误报限电的百倍。</p></div><div class="card" id="prob-card">
+<h2>峰值概率预测（ERCOT 官方七日负荷预测 + 回测校准）</h2>
+<p style="font-size:13px;margin:0">数据源：ERCOT 公开报告 NP3-560-CD（七日负荷预测，逐小时）+ NP6-345-CD（实际负荷）。回测（2026-12-21 至 12-26，前一日 07:30 预测 vs 当日实际峰值，n=6）：偏差 −0.85 GW（预测偏低）、平均绝对误差 0.93 GW（约 1.5%）、峰值时刻误差 ≤2 小时 6/6。样本小（ERCOT 公开保留约 7 天），校准参数是估计，台账积累后重估。</p>
+<div id="prob"><p style="font-size:13px;color:#666">正在拉取 ERCOT 负荷预测…</p></div>
+<p class="note" id="threshold-note"></p>
+<p class="note">概率口径：校正峰值 = 官方预测 + 0.85 GW；不确定度 σ 随提前天数从 0.95 GW 增至 2.2 GW（估计）。负荷为小时平均，12CP 结算为 30 分钟峰值，真实峰值略高。概率是估计，不是保证——系统目标是把错失概率压到可量化水平，再用<a href="/ops">确认闭环</a>兜底。</p>
+</div>
+<div class="card" id="scenario-card">
+<h2>场景模拟：躲 / 不躲 / 部分降载（期望成本）</h2>
+<p style="font-size:13px;margin:0">把候选日的峰值概率与三种动作放在同一本账上。概率默认取未来 7 天最高值，可拖动。</p>
+<div class="ctl"><label><span>今日成为本月峰值日的概率</span><b id="sc-p-v">—</b></label>
+<input type="range" id="sc-p" min="0" max="100" step="1" value="10" aria-label="今日成为本月峰值日的概率"></div>
+<div id="scenario"></div>
+<p class="note">期望成本 = 概率 × 漏躲损失 + 限电毛利损失。部分降载（深度 50%）在概率中等、电价高时可能是最优——降一半负荷，输电费分摊也降一半。</p>
+</div>
+<div class="card" id="sec-peak">
+<h2>天气模型交叉核对（接下来 7 天）</h2>
+<p style="font-size:13px;margin:0">数据源：Open-Meteo 实时天气（达拉斯/休斯顿/奥斯汀/圣安东尼奥加权）+ 季节负荷模型；同时尝试拉取 ERCOT 官方 dashboard 负荷预测。预测是估计，峰值半小时事后才确认——躲峰容错高，宁可多躲。</p>
+<p style="font-size:13px">本月至今已出现的最高负荷（GW，待核，可改）：<input type="number" id="mtd" step="0.5" min="30" max="100" aria-label="本月至今最高负荷 GW"> <span id="ercot-note" style="color:#666"></span></p>
+<div id="peak"><p style="font-size:13px;color:#666">正在拉取天气数据…</p></div>
+<p class="note">模型口径：月基准峰值（季节典型值）+ 高温/寒潮修正 + 工作日修正。不是 ERCOT 官方预测；官方七日负荷预测见 <a href="https://www.ercot.com/gridmktinfo/dashboards/systemwidedemand" target="_blank" rel="noopener">ERCOT System-Wide Demand</a>。</p>
+</div>
+</div>
+<script src="/js/shell.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/simulator.js"></script>
+<script src="/js/peak-weather.js"></script>
+<script src="/js/forecast-ops.js"></script>
+</body>
+</html>

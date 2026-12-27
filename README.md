@@ -11,9 +11,9 @@
 
 ```
 public/          页面与静态资源（Vercel 输出目录）
-  index.html     页面骨架（各模块卡片 + 锚点导航）
+  *.html         多页站：首页/峰值预测/电价/决策模拟/限电日程/执行闭环/多角色/方法/关于
   css/biteel.css 全站样式（浅底、手机无横滚）
-  js/            功能模块：forecast-ops / prices / schedule / simulator / peak-weather / roles
+  js/            shell（共享导航）/ core（共享参数与账目）/ home / forecast-ops / prices / schedule / simulator / peak-weather / roles
   data/          公开聚合数据（JSON，页面 fetch）
 api/             Serverless 接口：prices（ERCOT 电价）、forecast（负荷预测）
 docs/            架构、数据源、路线图、域名配置

@@ -12,6 +12,7 @@
  }
  function renderThreshold(){
   var e=economics();
+  if(!$('threshold-note'))return;
   $('threshold-note').innerHTML='<b>阈值策略（宁可多报，不可漏报）</b>：漏躲一个月峰值的损失约 <b>'+fmt$(e.miss)+'</b>（输电费率 × 全场负荷 × 降载深度）；误报一次限电 4 小时的毛利损失约 <b>'+fmt$(e.falseCost)+'</b>。两者比约 '+Math.round(e.miss/Math.max(1,e.falseCost))+' : 1，所以只要成为本月峰值的概率超过约 <b>'+pct(e.breakeven)+'</b>，期望上就值得降载。报警阈值据此设在 1%（留安全边际），不是 50%。';
  }
  function curveSvg(days,mtd){
@@ -47,12 +48,13 @@
     +'<div style="font-size:12px;color:#555;margin:0 0 6px 94px">校正峰值 ≈ '+day.correctedPeakGw.toFixed(1)+' GW（官方 '+day.forecastPeakGw.toFixed(1)+'），峰值约 '+(day.peakHourEnding-1)+':00–'+day.peakHourEnding+':00，候选窗口 '+day.windowHoursEnding.map(function(h){return (h-1)+':00'}).join('/')+' <span class="risk '+lvl+'">'+tag+'</span></div>';
   }).join('');
   html+='<p class="note">预测发布：'+d.forecastIssued+'；来源：'+d.source+'。'+d.calibration.note+'</p>';
-  $('prob').innerHTML=html;
+  if($('prob'))$('prob').innerHTML=html;
   var maxP=Math.max.apply(null,d.days.map(function(x){return x.probBeatMtd||0}));
-  var slider=$('sc-p');slider.value=Math.round(maxP*100);renderScenario();
+  var slider=$('sc-p');if(slider){slider.value=Math.round(maxP*100);renderScenario();}
   renderOps();
  }
  function renderScenario(){
+  if(!$('sc-p')||!$('scenario'))return;
   var p=+$('sc-p').value/100;$('sc-p-v').textContent=pct(p);
   var e=economics(),depth=state.depth/100;
   var rows=[
@@ -96,6 +98,7 @@
    new Notification('Biteel 降载确认未完成',{body:'候选日降载尚未确认，请立即确认或执行默认预案。'});
  }
  function renderOps(){
+  if(!$('ops-status'))return;
   var c=candidate(),e=todayEntry(),st=e?e.state:'未确认';
   var html='';
   if(!fcData)html='等待预测数据…';
@@ -115,21 +118,21 @@
     +' <span style="color:#888">'+x.history.map(function(h){return h.state+' '+h.ts.slice(11,16)}).join(' → ')+'</span></div>'}).join('')
    :'<span style="color:#888">暂无记录。确认后在此留痕，次日与实际峰值对账复盘（躲对/误报/漏躲）。</span>';
  }
- $('ops-confirm-curtail').onclick=function(){setState('已确认降载')};
- $('ops-confirm-run').onclick=function(){setState('已确认不降载')};
- $('ops-done').onclick=function(){setState('执行完成')};
- $('ops-demo').onclick=function(){demoMiss=true;renderOps()};
- $('ops-sound').onclick=function(){soundOn=true;
+ if($('ops-confirm-curtail'))$('ops-confirm-curtail').onclick=function(){setState('已确认降载')};
+ if($('ops-confirm-run'))$('ops-confirm-run').onclick=function(){setState('已确认不降载')};
+ if($('ops-done'))$('ops-done').onclick=function(){setState('执行完成')};
+ if($('ops-demo'))$('ops-demo').onclick=function(){demoMiss=true;renderOps()};
+ if($('ops-sound'))$('ops-sound').onclick=function(){soundOn=true;
   if(window.Notification&&Notification.permission==='default')Notification.requestPermission();
   $('ops-sound').textContent='声音报警已开启';beep();};
- $('ops-export').onclick=function(){
+ if($('ops-export'))$('ops-export').onclick=function(){
   var blob=new Blob([JSON.stringify(ledger(),null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='biteel-ops-ledger.json';a.click();};
- $('sc-p').oninput=renderScenario;
+ if($('sc-p'))$('sc-p').oninput=renderScenario;
  renderThreshold();renderScenario();renderOps();
  fetch('/api/forecast')
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(renderProb)
-  .catch(function(){$('prob').innerHTML='<p style="font-size:13px;color:#a93226">ERCOT 预测接口拉取失败。请看下方天气模型与 ERCOT 官方 dashboard 手动判断；候选日宁可多躲。</p>'});
+  .catch(function(){if($('prob'))$('prob').innerHTML='<p style="font-size:13px;color:#a93226">ERCOT 预测接口拉取失败。请看下方天气模型与 ERCOT 官方 dashboard 手动判断；候选日宁可多躲。</p>'});
 })();
