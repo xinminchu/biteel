@@ -22,15 +22,18 @@
   var miss=state.tcrf*LOAD*depth; // one month CP at full load vs curtailed
   var marginC=Math.max(0,TH*state.hashprice/(KW*24)*100-state.energy);
   var falseCost=4*LOAD*depth*marginC/100; // 4h curtailment lost margin
-  return {miss:miss,falseCost:falseCost,breakeven:falseCost/(falseCost+miss),marginC:marginC};
+  var q=state.success/100; // execution success probability
+  // Action rule p > K/(qB): K = curtailment cost paid hit or miss,
+  // B = avoidable transmission charge, q = execution success rate.
+  return {miss:miss,falseCost:falseCost,q:q,breakeven:falseCost/Math.max(1e-9,q*miss),marginC:marginC};
  }
  function renderThreshold(){
   var e=economics();
   if(!$('threshold-note'))return;
   var ratio=Math.round(e.miss/Math.max(1,e.falseCost));
   $('threshold-note').innerHTML=BT.t(
-   '<b>阈值策略（宁可多报，不可漏报）</b>：漏躲一个月峰值的损失约 <b>'+fmt$(e.miss)+'</b>（输电费率 × 全场负荷 × 降载深度）；误报一次限电 4 小时的毛利损失约 <b>'+fmt$(e.falseCost)+'</b>。两者比约 '+ratio+' : 1，所以只要成为本月峰值的概率超过约 <b>'+pct(e.breakeven)+'</b>，期望上就值得降载。报警阈值据此设在 1%（留安全边际），不是 50%。',
-   '<b>Threshold policy (better to over-alert than to miss)</b>: a missed monthly peak costs about <b>'+fmt$(e.miss)+'</b> (transmission rate × site load × curtailment depth); a false alarm — 4 hours of curtailment — costs about <b>'+fmt$(e.falseCost)+'</b> in lost margin. That is roughly '+ratio+' : 1, so once the chance of setting this month\'s peak passes about <b>'+pct(e.breakeven)+'</b>, curtailing wins in expectation. The alert threshold is therefore set at 1% (with a safety margin), not 50%.');
+   '<b>阈值策略（宁可多报，不可漏报）</b>：行动条件是 p &gt; K/(qB)——K 是每次降载都要付的成本（命中误报都付，4 小时毛利损失约 <b>'+fmt$(e.falseCost)+'</b>），B 是躲对可避免的输电费（费率 × 实际负荷 11,370 kW × 降载深度，约 <b>'+fmt$(e.miss)+'</b>），q 是执行成功率（当前参数 '+Math.round(e.q*100)+'%）。代入得阈值约 <b>'+pct(e.breakeven)+'</b>，报警阈值据此设在 1%，不是 50%。旧说法「漏躲与误报比约 '+ratio+' : 1」是忽略 q 与命中也要付 K 的简化口径，只作量级参考。这里的 p 是「超过本月至今峰值」的近似概率；结算真正看的是最终峰值落在哪个窗口，两者关系见关于页方法一节。',
+   '<b>Threshold policy (better to over-alert than to miss)</b>: act when p &gt; K/(qB) — K is the curtailment cost paid hit or miss (4 hours of lost margin, about <b>'+fmt$(e.falseCost)+'</b>), B is the transmission charge a clean dodge avoids (rate × actual load 11,370 kW × curtailment depth, about <b>'+fmt$(e.miss)+'</b>), and q is the execution success rate (currently '+Math.round(e.q*100)+'%). That gives a threshold of about <b>'+pct(e.breakeven)+'</b>, so the alert threshold sits at 1%, not 50%. The older “missed peak vs false alarm ≈ '+ratio+' : 1” line is a simplification that ignores q and the fact that K is paid even on a hit — use it only as an order of magnitude. Here p approximates the chance of beating the month-to-date peak; settlement actually depends on which window the final peak lands in — see the method section on the About page.');
  }
  function curveSvg(days,mtd){
   var pts=[];days.forEach(function(d){d.hourly.forEach(function(h){pts.push({x:pts.length,y:h.gw,lo:h.gw+0.85-1.65*d.sigmaGw,hi:h.gw+0.85+1.65*d.sigmaGw})})});
@@ -94,16 +97,16 @@
   var e=economics(),depth=state.depth/100;
   var rows=[
    [BT.t('不躲','Do not curtail'),p*e.miss],
-   [BT.t('部分降载（深度 50%，4h）','Partial curtailment (50% depth, 4h)'),p*e.miss*0.5+e.falseCost*0.5/depth],
-   [BT.t('全降载（深度 '+state.depth+'%，4h）','Full curtailment ('+state.depth+'% depth, 4h)'),p*e.miss*(1-depth)+e.falseCost]
+   [BT.t('部分降载（深度 50%，4h）','Partial curtailment (50% depth, 4h)'),e.falseCost*0.5/depth+p*e.miss*(1-e.q*0.5/depth)],
+   [BT.t('全降载（深度 '+state.depth+'%，4h）','Full curtailment ('+state.depth+'% depth, 4h)'),e.falseCost+p*e.miss*(1-e.q)]
   ];
   var best=Math.min.apply(null,rows.map(function(r){return r[1]}));
   $('scenario').innerHTML='<table><thead><tr><th>'+BT.t('动作','Action')+'</th><th>'
    +BT.t('期望成本（今日）','Expected cost (today)')+'</th></tr></thead><tbody>'
    +rows.map(function(r){return '<tr class="'+(r[1]===best?'best':'')+'"><td>'+r[0]+(r[1]===best?BT.t(' ← 期望最优',' ← lowest expected cost'):'')+'</td><td>'+fmt$(r[1])+'</td></tr>'}).join('')
    +'</tbody></table><p class="note">'
-   +BT.t('漏躲损失 '+fmt$(e.miss)+'，误报限电成本 '+fmt$(e.falseCost)+'。概率高于约 '+pct(e.breakeven)+' 时全降载期望最优。',
-         'Missed-peak loss '+fmt$(e.miss)+'; false-alarm curtailment cost '+fmt$(e.falseCost)+'. Above roughly '+pct(e.breakeven)+' probability, full curtailment has the lowest expected cost.')
+   +BT.t('口径：K（每次降载成本）'+fmt$(e.falseCost)+'，B（可避免输电费）'+fmt$(e.miss)+'，q（执行成功率）'+Math.round(e.q*100)+'%。行动条件 p &gt; K/(qB) ≈ '+pct(e.breakeven)+'；期望成本 = K + p×B×(1−q)。',
+         'Basis: K (cost per curtailment) '+fmt$(e.falseCost)+', B (avoidable transmission charge) '+fmt$(e.miss)+', q (execution success rate) '+Math.round(e.q*100)+'%. Act when p &gt; K/(qB) ≈ '+pct(e.breakeven)+'; expected cost = K + p×B×(1−q).')
    +'</p>';
  }
  // ---- Ops confirmation state machine (local ledger) ----
@@ -135,8 +138,8 @@
   if(navigator.vibrate)navigator.vibrate([300,150,300]);
   if(window.Notification&&Notification.permission==='granted')
    new Notification(BT.t('Biteel 降载确认未完成','Biteel: curtailment confirmation pending'),
-    {body:BT.t('候选日降载尚未确认，请立即确认或执行默认预案。',
-               'Curtailment for this candidate day is still unconfirmed. Confirm now or run the default plan.')});
+    {body:BT.t('候选日降载尚未确认，请立即确认；未确认只升级通知，不自动关机。',
+               'Curtailment for this candidate day is still unconfirmed. Confirm now; unconfirmed means escalation only, never an automatic shutdown.')});
  }
  function renderOps(){
   if(!$('ops-status'))return;
@@ -145,8 +148,8 @@
   if(!fcData)html=BT.t('等待预测数据…','Waiting for forecast data…');
   else if(c){
    var win=c.windowHoursEnding.map(function(h){return (h-1)+':00–'+h+':00'});
-   html=BT.t('<b>候选日：'+dateLabelFull(c.date)+'</b>，超本月峰值概率 '+pct(c.probBeatMtd)+'，候选窗口 '+win.join('、')+'。今日状态：<b>'+stateLabel(st)+'</b>。确认截止：窗口前 2 小时；未确认将升级报警，窗口前 30 分钟仍未确认则默认执行降载（fail-safe）。',
-    '<b>Candidate day: '+dateLabelFull(c.date)+'</b> — '+pct(c.probBeatMtd)+' chance of beating the month-to-date peak; candidate window '+win.join(', ')+'. Today\'s status: <b>'+stateLabel(st)+'</b>. Confirm by 2 hours before the window; if unconfirmed, an escalation alert fires, and at 30 minutes before the window curtailment runs by default (fail-safe).');
+   html=BT.t('<b>候选日：'+dateLabelFull(c.date)+'</b>，超本月峰值概率 '+pct(c.probBeatMtd)+'，候选窗口 '+win.join('、')+'。今日状态：<b>'+stateLabel(st)+'</b>。确认截止：窗口前 2 小时；未确认将升级报警，窗口前 30 分钟仍未确认则二级升级通知值班负责人，并按已签署的预授权 SOP 处置——不无人确认强制关机。',
+    '<b>Candidate day: '+dateLabelFull(c.date)+'</b> — '+pct(c.probBeatMtd)+' chance of beating the month-to-date peak; candidate window '+win.join(', ')+'. Today\'s status: <b>'+stateLabel(st)+'</b>. Confirm by 2 hours before the window; if unconfirmed, an escalation alert fires, and at 30 minutes before the window it escalates to the duty lead and follows the signed pre-authorized SOP — never an unconfirmed forced shutdown.');
   }
   else html=BT.t('未来 7 天无候选日（概率均低于阈值）。今日状态：<b>'+stateLabel(st)+'</b>。正常运行，明日 07:00 重新判定。',
    'No candidate day in the next 7 days (all probabilities below threshold). Today\'s status: <b>'+stateLabel(st)+'</b>. Run normally; reassess tomorrow at 07:00.');
@@ -154,8 +157,8 @@
   var alarm=$('ops-alarm');
   var needAlarm=demoMiss||(c&&st==='未确认'&&c.date===todayKey());
   if(needAlarm){alarm.style.display='block';alarm.className='ops-flash';
-   alarm.textContent=BT.t('⚠ 降载确认未完成'+(demoMiss?'（演练）':'')+'：请运维立即确认。真实部署中此状态触发闹铃/短信/电话升级，T−30min 默认降载。',
-    '⚠ Curtailment confirmation pending'+(demoMiss?' (drill)':'')+': operations, please confirm now. In a live deployment this state triggers alarm/SMS/call escalation, with default curtailment at T−30 min.');
+   alarm.textContent=BT.t('⚠ 降载确认未完成'+(demoMiss?'（演练）':'')+'：请运维立即确认。真实部署中此状态触发闹铃/短信/电话升级，T−30min 二级升级并按预授权 SOP 处置，不自动关机。',
+    '⚠ Curtailment confirmation pending'+(demoMiss?' (drill)':'')+': operations, please confirm now. In a live deployment this state triggers alarm/SMS/call escalation; at T−30 min it escalates to the duty lead and follows the pre-authorized SOP, with no automatic shutdown.');
    if(!alarmTimer)alarmTimer=setInterval(beep,60000);beep();
   }else{alarm.style.display='none';alarm.className='';
    if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null}}

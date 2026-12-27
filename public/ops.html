@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
+<meta name="description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biteel">
 <meta property="og:title" content="执行闭环 · Biteel">
-<meta property="og:description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
+<meta property="og:description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <meta property="og:url" content="https://biteel.com/ops">
 <meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Biteel — Every watt under control">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="执行闭环 · Biteel">
-<meta name="twitter:description" content="执行确认闭环：提示、确认、未确认升级报警、默认降载兜底与复盘台账，附每日行动清单。">
+<meta name="twitter:description" content="执行确认闭环：提示、确认、未确认升级报警、预授权 SOP 与复盘台账，附每日行动清单。">
 <meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>执行闭环 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
@@ -33,7 +33,7 @@
 </head>
 <body data-page="ops" data-title-en="Execution Loop · Biteel">
 <div class="wrap">
-<div class="page-head"><h1 data-en="Execution Loop &amp; Daily Actions">执行闭环与每日行动</h1><p class="sub" data-en="A forecast is a probability system; it cannot guarantee zero misses. What can be pushed close to zero is “nobody confirmed.” The confirmation loop plus fail-safe default curtailment is the backstop.">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。确认闭环加 fail-safe 默认降载，就是兜底机制。</p></div><div class="card" id="ops-card">
+<div class="page-head"><h1 data-en="Execution Loop &amp; Daily Actions">执行闭环与每日行动</h1><p class="sub" data-en="A forecast is a probability system; it cannot guarantee zero misses. What can be pushed close to zero is “nobody confirmed.” The confirmation loop plus escalation alerts and a pre-authorized SOP is the backstop; unconfirmed never means a forced shutdown.">预测是概率系统，不能保证零错失；能压到接近零的是「人没确认」。确认闭环加升级通知与预授权 SOP，就是兜底机制；未确认不强制关机。</p></div><div class="card" id="ops-card">
 <h2 data-en="Confirmation loop (alert → confirm → escalate if unconfirmed → review)">执行确认闭环（提示 → 确认 → 未确认升级报警 → 复盘）</h2>
 <div id="ops-status" style="font-size:14px"></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
@@ -47,7 +47,7 @@
 <table class="rhythm"><thead><tr><th style="text-align:left" data-en="When">时点</th><th style="text-align:left" data-en="Action and escalation rule">动作与升级规则</th></tr></thead><tbody>
 <tr><td data-en="T−24h (07:00 the day before)">T−24h（前一日 07:00）</td><td data-en="The system decides whether tomorrow is a candidate day (probability ≥ threshold) and sends an alert; operations must confirm by 18:00 that day.">系统判定明日是否候选日（概率 ≥ 阈值），发出提示，运维须在当日 18:00 前确认。</td></tr>
 <tr><td data-en="T−2h (2 hours before the window)">T−2h（窗口前 2 小时）</td><td data-en="No confirmation → level-1 escalation: page alarm + browser notification + vibration, repeating every 10 minutes until someone confirms.">未确认 → 一级升级：页面闹铃 + 浏览器通知 + 震动，每 10 分钟重复，直到有人确认。</td></tr>
-<tr><td data-en="T−30min">T−30min</td><td data-en="Still unconfirmed → level-2 escalation: notify the duty lead (real push channels below) and run the default curtailment plan (fail-safe: better a false curtailment than a missed dodge).">仍未确认 → 二级升级：通知值班负责人（真实推送渠道见下方说明），默认执行降载预案（fail-safe：宁可误降，不可漏躲）。</td></tr>
+<tr><td data-en="T−30min">T−30min</td><td data-en="Still unconfirmed → level-2 escalation: notify the duty lead (real push channels below) and follow the signed pre-authorized SOP. No unconfirmed remote forced shutdown; automatic control requires a separate OT safety review.">仍未确认 → 二级升级：通知值班负责人（真实推送渠道见下方说明），按已签署的预授权 SOP 处置。未确认不远程强制关机；自动控制须单独做 OT 安全评审。</td></tr>
 <tr><td data-en="After the window">窗口后</td><td data-en="Log actual curtailment start, end, depth, and load at the time; once the next day's actual peak is published, the outcome — clean dodge / false alarm / missed peak — is judged automatically and entered in the ledger for review.">记录实际降载起止、深度、当时负荷；次日实际峰值公布后自动判定躲对/误报/漏躲，进台账复盘。</td></tr>
 </tbody></table>
 <p class="note" data-en="Real push channels, assessed: email (cheap, needs domain verification, fits the T−24h alert); SMS (about $0.01–0.05 per message, needs numbers and compliance registration, fits T−2h escalation); WeChat (WeCom / Official Account template messages need an eligible entity and review, measured in weeks); voice calls (the strongest interruption, fits T−30min level-2 escalation). This page first ships a working confirmation ledger and escalation state machine (stored in this browser); when backend push arrives, the state machine stays and only the notification outlet changes. Multi-person confirmation and a tamper-evident ledger need a backend account system — that is the next phase.">真实推送渠道评估：邮件（成本低、需域名验证，适合 T−24h 提示）；短信（约 $0.01–0.05/条，需号码与合规登记，适合 T−2h 升级）；微信（企业微信/公众号模板消息需主体资质与审核，周期以周计）；电话语音（最强打扰，适合 T−30min 二级升级）。本页先落地可运行的确认台账与升级状态机（保存在本机浏览器），接后端推送时状态机不变、只换通知出口。多人确认与防篡改台账需要后端账号体系，是下一期。</p>

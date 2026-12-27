@@ -44,3 +44,14 @@ for (const n of ['全负荷运行','选择性降载','系统性躲峰','躲峰�
   console.assert(core.includes(n), 'policy name missing ' + n);
 console.assert(!core.includes('认真躲峰'), 'old policy name remains');
 console.log('batch checks ok');
+
+// BP corrections 2026-12-27: no default curtailment, p>K/(qB), actual-load basis, event definition
+import { readdirSync } from 'fs';
+for (const f of [...pages.map(p=>`public/${p}.html`),'public/js/forecast-ops.js','public/js/simulator.js']) {
+  const t = readFileSync(f,'utf8');
+  console.assert(!t.includes('默认降载') && !t.includes('fail-safe') && !t.includes('default curtailment'), f+' still has default-curtailment wording');
+}
+console.assert(readFileSync('public/js/forecast-ops.js','utf8').includes('K/(qB)'), 'threshold formula missing');
+console.assert(aboutHtml.includes('11,370') && aboutHtml.includes('74,100'), 'actual-load basis missing');
+console.assert(aboutHtml.includes('最终峰值落在哪个窗口'), 'event definition missing');
+console.log('bp corrections ok');
