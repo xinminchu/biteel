@@ -80,6 +80,30 @@
 </ul>
 <h2 id="data" data-en="Data principles">数据原则</h2>
 <p data-en="Public data first (ERCOT public reports, Open-Meteo). Private data — contracts, day-by-day curtailment schedules, email originals — never goes on the public site; the public layer carries aggregates and method only. Estimates state their basis; probabilities state their calibration status. When data is missing, we say so. Simulated data never passes as real.">公开数据优先（ERCOT 公开报告、Open-Meteo）；私有数据（合同、逐日限电安排、邮件原文）不上公开站，公开层只放聚合与方法论。估计值标注口径，概率标注校准状态。缺数据就明说缺，不拿模拟数据冒充真实。</p>
+<h3 data-en="Dataset catalog (public data, documented)">数据集目录（公开数据，有文档）</h3>
+<p data-en="Every dataset we collect ships with documentation: source, fields, basis, update frequency, license, and use. Raw files are kept as published; processed tables state their basis. The archive lives on a local workstation with a daily snapshot job, because ERCOT public reports are retained only about 7 days — snapshots are the archive.">我们搜集的每份数据都配介绍文档：来源、字段、口径、更新频率、许可、用途。原始文件原样保留，加工表注明口径。数据集存放在本地工作站并每日快照——ERCOT 公开报告只保留约 7 天，快照即归档。</p>
+<ul>
+<li data-en="<b>ERCOT hourly load archive 2018–2026</b>: settled hourly load by weather zone plus system total (MW). Yearly files from ERCOT's public load archive. Use: daily/monthly peak labels, model training and backtests."><b>ERCOT 逐时负荷归档 2018–2026</b>：结算后逐时负荷，分天气区与全网总计（MW），ERCOT 公开归档逐年文件。用途：日/月峰值标签、模型训练与回测。</li>
+<li data-en="<b>Weather daily highs/lows 2018–2026</b>: Dallas / Houston / Austin / San Antonio from the Open-Meteo archive (CC BY 4.0), population-weighted. Use: heat and cold drivers of load."><b>天气日最高/最低温 2018–2026</b>：达拉斯/休斯顿/奥斯汀/圣安东尼奥，Open-Meteo 归档（CC BY 4.0）人口加权。用途：负荷的热/冷驱动特征。</li>
+<li data-en="<b>Daily ERCOT snapshots</b>: 7-day load forecast (NP3-560-CD), actual load (NP6-345-CD), day-ahead prices (NP4-190-CD), real-time prices (NP6-905-CD), raw files plus manifest, twice a day. Use: forecast-bias calibration and price-curtailment review."><b>ERCOT 每日快照</b>：七日负荷预测（NP3-560-CD）、实际负荷（NP6-345-CD）、日前价（NP4-190-CD）、实时价（NP6-905-CD），原始文件加清单，每日两次。用途：预测偏差校准与电价降载复盘。</li>
+<li data-en="<b>Peak-event model backtest 2023–2026</b>: 1,383 days, rolling-origin. Small models (logistic regression, gradient boosting) reached AUC 0.87–0.88 against 0.53 for climatology; at a 5% alert threshold about 15 candidate days a month covered 94–96% of monthly peak days. Weather used actuals as a forecast proxy, so numbers run optimistic."><b>峰值事件模型回测 2023–2026</b>：1,383 天滚动起源。小模型（逻辑回归、梯度提升）AUC 0.87–0.88，气候学基线 0.53；报警阈值 5% 时每月约 15 个候选日，覆盖 94–96% 的月峰值日。天气用实际值代替预报，数字偏乐观。</li>
+</ul>
+<p data-en="Monthly ERCOT peak load, 2018–2026 (demo data, GW):">ERCOT 月峰值负荷 2018–2026（演示数据，GW）：</p>
+<div id="demo-chart" style="width:100%;max-width:100%"></div>
+<script>
+fetch('/data/demo-data.json').then(r=>r.json()).then(d=>{
+  const m=d.monthly_peaks, W=720,H=180,pad=28;
+  const max=Math.max(...m.map(x=>x.peak_mw))/1000, min=40;
+  const bw=(W-pad*2)/m.length;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Monthly peak load">';
+  m.forEach((x,i)=>{const v=x.peak_mw/1000,h=(v-min)/(max-min)*(H-pad*2);
+    s+='<rect x="'+(pad+i*bw).toFixed(1)+'" y="'+(H-pad-h).toFixed(1)+'" width="'+Math.max(bw-0.5,0.5).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="#2456d6"><title>'+x.ym+' '+v.toFixed(1)+' GW</title></rect>';});
+  s+='<text x="'+pad+'" y="'+(H-6)+'" font-size="11" fill="#666">2018</text>';
+  s+='<text x="'+(W-pad-28)+'" y="'+(H-6)+'" font-size="11" fill="#666">2026</text>';
+  s+='<text x="'+pad+'" y="14" font-size="11" fill="#666">'+max.toFixed(0)+' GW</text></svg>';
+  document.getElementById('demo-chart').innerHTML=s;
+}).catch(()=>{document.getElementById('demo-chart').textContent='';});
+</script>
 <p data-en="Biteel is a public tool and a demonstration of method. Decision estimates are not financial or legal advice.">Biteel 是公开工具与方法论演示。决策估算不是财务或法律意见。</p>
 </div>
 </div>
