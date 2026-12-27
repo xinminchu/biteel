@@ -4,13 +4,12 @@
 (function(){
  var PAGES=[
   {id:'home',     href:'/',          label:BT.t('首页','Home'),     short:BT.t('首页','Home')},
-  {id:'forecast', href:'/forecast',  label:BT.t('峰值预测','Peak forecast'), short:BT.t('峰值','Peak')},
-  {id:'prices',   href:'/prices',    label:BT.t('电价与降载','Prices & curtailment'), short:BT.t('电价','Prices')},
-  {id:'simulator',href:'/simulator', label:BT.t('决策模拟','Decision simulator'), short:BT.t('模拟','Sim')},
-  {id:'schedule', href:'/schedule',  label:BT.t('限电日程','Curtailment schedule'), short:BT.t('日程','Sched')},
-  {id:'ops',      href:'/ops',       label:BT.t('执行闭环','Execution loop'), short:BT.t('执行','Ops')},
-  {id:'roles',    href:'/roles',     label:BT.t('多角色视角','Roles & viewpoints'), short:BT.t('角色','Roles')},
-  {id:'method',   href:'/method',    label:BT.t('方法与报告','Method & reports'), short:BT.t('方法','Method')},
+  {id:'forecast', href:'/forecast',  label:BT.t('峰值预测','Peak'), short:BT.t('峰值','Peak')},
+  {id:'prices',   href:'/prices',    label:BT.t('电价','Prices'), short:BT.t('电价','Prices')},
+  {id:'simulator',href:'/simulator', label:BT.t('决策模拟','Simulator'), short:BT.t('模拟','Sim')},
+  {id:'schedule', href:'/schedule',  label:BT.t('限电日程','Schedule'), short:BT.t('日程','Sched')},
+  {id:'ops',      href:'/ops',       label:BT.t('执行闭环','Ops'), short:BT.t('执行','Ops')},
+  {id:'roles',    href:'/roles',     label:BT.t('角色','Roles'), short:BT.t('角色','Roles')},
   {id:'about',    href:'/about',     label:BT.t('关于','About'),     short:BT.t('关于','About')}
  ];
  var cur=document.body.getAttribute('data-page')||'home';
