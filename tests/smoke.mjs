@@ -24,3 +24,23 @@ const aboutHtml = readFileSync('public/about.html', 'utf8');
 console.assert(aboutHtml.includes('id="method"'), 'about missing method section');
 const methodHtml = readFileSync('public/method.html', 'utf8');
 console.assert(methodHtml.includes('/about#method'), 'method redirect missing');
+
+// Batch 2026-12-27 evening: sticky header, simulator layers, regions
+const css = readFileSync('public/css/biteel.css', 'utf8');
+console.assert(css.includes('overflow-x:clip'), 'sticky fix missing (overflow-x:clip)');
+console.assert(css.includes('.site-header{position:sticky'), 'header not sticky');
+const regions = readFileSync('public/js/regions.js', 'utf8');
+for (const id of ['ercot','spp','duke','pjm','miso','caiso'])
+  console.assert(regions.includes("id:'"+id+"'"), 'region missing ' + id);
+console.assert(shell.includes('region-select'), 'region selector missing in shell');
+for (const p of pages) {
+  const html = readFileSync(`public/${p}.html`, 'utf8');
+  console.assert(html.includes('/js/regions.js'), p + ' missing regions.js');
+}
+const simHtml = readFileSync('public/simulator.html', 'utf8');
+console.assert(simHtml.includes('today-choice') && simHtml.includes('policy-defs'), 'simulator layers missing');
+const core = readFileSync('public/js/core.js', 'utf8');
+for (const n of ['全负荷运行','选择性降载','系统性躲峰','躲峰加需求响应'])
+  console.assert(core.includes(n), 'policy name missing ' + n);
+console.assert(!core.includes('认真躲峰'), 'old policy name remains');
+console.log('batch checks ok');

@@ -1,0 +1,33 @@
+// Biteel region registry — the single place regions are defined.
+// Adding a region = add one entry here (status:'live') + its data source
+// behind /api/forecast?region=<id> and /api/prices?region=<id>.
+// Planned regions are listed honestly as not connected; the UI disables
+// them instead of pretending their data exists. Page code must read the
+// current region from BT_REGION, never hard-code a grid or state name.
+var BT_REGIONS=[
+ {id:'ercot', grid:'ERCOT', areaZh:'德克萨斯', areaEn:'Texas', status:'live',
+  settlement:'LZ_NORTH', peakMechanismZh:'12CP 月峰值分摊', peakMechanismEn:'12CP monthly-peak allocation'},
+ {id:'spp',   grid:'SPP',   areaZh:'Oklahoma 等', areaEn:'Oklahoma & neighbors', status:'planned',
+  settlement:null, peakMechanismZh:'待核（区域输电费机制不同）', peakMechanismEn:'TBD (different transmission mechanism)'},
+ {id:'duke',  grid:'Duke',  areaZh:'北卡罗来纳', areaEn:'North Carolina', status:'planned',
+  settlement:null, peakMechanismZh:'待核（公用事业费率结构）', peakMechanismEn:'TBD (utility tariff structure)'},
+ {id:'pjm',   grid:'PJM',   areaZh:'中大西洋/中西部', areaEn:'Mid-Atlantic / Midwest', status:'planned',
+  settlement:null, peakMechanismZh:'待核（5CP 等机制）', peakMechanismEn:'TBD (5CP-style mechanism)'},
+ {id:'miso',  grid:'MISO',  areaZh:'中西部/南部', areaEn:'Midwest / South', status:'planned',
+  settlement:null, peakMechanismZh:'待核', peakMechanismEn:'TBD'},
+ {id:'caiso', grid:'CAISO', areaZh:'加利福尼亚', areaEn:'California', status:'planned',
+  settlement:null, peakMechanismZh:'待核', peakMechanismEn:'TBD'}
+];
+var BT_REGION=(function(){
+ var saved=null;
+ try{saved=localStorage.getItem('biteel-region')}catch(e){}
+ var live=BT_REGIONS.filter(function(r){return r.status==='live'});
+ var cur=live.filter(function(r){return r.id===saved})[0]||live[0];
+ return cur;
+})();
+function btRegionLabel(r){
+ return r.grid+' · '+(BT.lang==='en'?r.areaEn:r.areaZh);
+}
+function btApi(path){ // region-scoped data endpoint
+ return path+(path.indexOf('?')>=0?'&':'?')+'region='+BT_REGION.id;
+}

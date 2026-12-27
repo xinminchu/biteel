@@ -134,6 +134,10 @@ async function build() {
 }
 
 export default async (req, res) => {
+  const region = (req.query && req.query.region) || 'ercot';
+  if (region !== 'ercot') {
+    return res.status(501).json({ error: 'region not connected yet', region, status: 'planned' });
+  }
   try {
     const data = await build();
     res.setHeader('Access-Control-Allow-Origin', '*');

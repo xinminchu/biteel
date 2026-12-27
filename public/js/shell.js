@@ -27,7 +27,22 @@
   +'</nav>'
   +'<div class="lang-toggle" role="group" aria-label="Language / 语言">'
   +'<button type="button" data-lang="zh"'+(BT.lang==='zh'?' class="on" aria-current="true"':'')+'>中文</button>'
-  +'<button type="button" data-lang="en"'+(BT.lang==='en'?' class="on" aria-current="true"':'')+'>EN</button></div></div>';
+  +'<button type="button" data-lang="en"'+(BT.lang==='en'?' class="on" aria-current="true"':'')+'>EN</button></div></div>'
+  // Region bar: current selection is explicit; planned regions are
+  // listed but disabled — data not connected, never faked as available.
+  +'<div class="region-bar"><label for="region-select">'+BT.t('当前选择','Current region')+'</label>'
+  +'<select id="region-select" aria-label="'+BT.t('选择电网区域','Select grid region')+'">'
+  +BT_REGIONS.map(function(r){
+     var live=r.status==='live';
+     return '<option value="'+r.id+'"'+(r.id===BT_REGION.id?' selected':'')+(live?'':' disabled')+'>'
+       +btRegionLabel(r)+(live?BT.t('（已接数据）',' (live data)'):BT.t('（规划中 · 数据未接）',' (planned · no data yet)'))
+       +'</option>';
+   }).join('')
+  +'</select><span class="region-note">'+BT.t('峰值机制：','Peak mechanism: ')
+  +(BT.lang==='en'?BT_REGION.peakMechanismEn:BT_REGION.peakMechanismZh)
+  +(BT_REGION.settlement?BT.t(' · 结算点 ',' · settlement ')+BT_REGION.settlement:'')
+  +BT.t('。其他区域在规划中，接入后在此切换。',' Other regions are planned; switch here once connected.')
+  +'</span></div>';
  document.body.insertBefore(header,document.body.firstChild);
 
  var footer=document.createElement('footer');
@@ -36,7 +51,7 @@
   +'<p><b>Biteel</b> '+BT.t('是公开工具与方法论演示：所有参数为示例估计，不含任何具体场地合同信息。决策估算不是财务或法律意见。','is a public tool and methodology demo: all parameters are sample estimates, with no site-specific contract information. Decision estimates are not financial or legal advice.')+'</p>'
   +'<nav aria-label="'+BT.t('页脚导航','Footer navigation')+'">'
   +PAGES.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')
-  +'</nav><p class="footer-note">'+BT.t('数据：ERCOT 公开报告 · Open-Meteo 天气 · 聚合复盘。biteel.com','Data: ERCOT public reports · Open-Meteo weather · aggregate reviews. biteel.com')+'</p></div>';
+  +'</nav><p class="footer-note">'+BT.t('数据：'+BT_REGION.grid+' 公开报告 · Open-Meteo 天气 · 聚合复盘。biteel.com','Data: '+BT_REGION.grid+' public reports · Open-Meteo weather · aggregate reviews. biteel.com')+'</p></div>';
  document.body.appendChild(footer);
 
  // Mobile bottom nav: one row, 5 core pages of the daily decision loop
@@ -52,6 +67,11 @@
    }).join('');
  document.body.appendChild(bottom);
 
+ var regionSel=document.getElementById('region-select');
+ if(regionSel)regionSel.onchange=function(){
+   try{localStorage.setItem('biteel-region',this.value)}catch(e){}
+   location.reload();
+ };
  var langBtns=document.querySelectorAll('.lang-toggle button');
  for(var i=0;i<langBtns.length;i++){langBtns[i].onclick=function(){BT.setLang(this.getAttribute('data-lang'))}}
 })();

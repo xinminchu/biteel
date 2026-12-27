@@ -179,7 +179,7 @@
   a.download='biteel-ops-ledger.json';a.click();};
  if($('sc-p'))$('sc-p').oninput=renderScenario;
  renderThreshold();renderScenario();renderOps();
- fetch('/api/forecast')
+ fetch(btApi('/api/forecast'))
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(renderProb)
   .catch(function(){if($('prob'))$('prob').innerHTML='<p style="font-size:13px;color:#a93226">'

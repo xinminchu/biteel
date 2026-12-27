@@ -27,3 +27,16 @@
 - 手机无横向滚动（390px 验收，含内层容器）；浅底；一行结论在上。
 - 数字带口径；估计/待核标注；概率不冒充保证。
 - 私有数据不进仓库：.gitignore 挡 private/ 与原始邮件整理件。
+
+## Regions (2026-12-27)
+
+Region is configuration, not hard-coded copy. `public/js/regions.js` is the
+registry: each region has grid, area, status (`live`/`planned`), settlement
+point, and peak mechanism. The header shows the current selection on every
+page; planned regions (SPP, Duke/NC, PJM, MISO, CAISO) are listed disabled
+with "planned · no data yet" — never presented as available. Data endpoints
+are region-scoped (`/api/forecast?region=ercot`, `/api/prices?region=ercot`);
+an unconnected region returns HTTP 501 `region not connected yet`.
+Adding a region = one registry entry flipped to `live` + its data source
+behind those endpoints + its peak-mechanism parameters. Page code reads
+`BT_REGION` / `btApi()` and must not hard-code a grid or state name.

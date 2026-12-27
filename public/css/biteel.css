@@ -207,3 +207,35 @@ input[type=range]{accent-color:var(--brand)}
 .hero-slogan{font-size:20px;margin-top:14px}
 .hero-slogan span{font-size:15px;font-weight:600;color:#5b6068}
 @media(max-width:759px){.hero-mark{width:60px;height:60px;border-radius:15px}.hero-word{font-size:44px}.hero-slogan{font-size:17px}}
+
+/* ---- Batch 2026-12-27 evening: sticky header fix, region bar, simulator layers ---- */
+/* overflow-x:hidden on html/body breaks position:sticky in Safari/Chrome;
+   clip prevents horizontal scroll without creating a scroll container. */
+html,body{overflow-x:clip}
+.site-header{position:sticky;top:0;z-index:60}
+.region-bar{max-width:1120px;margin:0 auto;padding:6px 16px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #eef0f4;font-size:13px}
+.region-bar label{color:var(--muted);font-weight:600;white-space:nowrap}
+.region-bar select{min-height:40px;border:1px solid #d4d7e0;border-radius:999px;background:#fff;padding:6px 12px;font-size:13.5px;font-family:inherit;color:var(--ink);max-width:100%}
+.region-note{color:var(--muted);font-size:12.5px}
+.layer-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.layer-head h2{font-size:19px;margin:0}
+.layer-head .layer-tag{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-tint);border-radius:999px;padding:3px 10px}
+.layer-head p{flex-basis:100%;margin:2px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.today-call{font-size:17px;font-weight:700;line-height:1.5}
+.today-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:760px){.today-grid2{grid-template-columns:repeat(4,1fr)}}
+.policy-defs{margin:12px 0 0;padding:0;list-style:none}
+.policy-defs li{font-size:13.5px;line-height:1.65;color:#2b2f36;padding:8px 0;border-top:1px solid #eef0f4}
+.policy-defs b{color:var(--ink)}
+@media(max-width:759px){
+ .region-bar{padding:6px 14px 8px}
+ .region-note{flex-basis:100%}
+ .layer-head h2{font-size:17px}
+}
+.bar-row{grid-template-columns:150px 1fr 86px}
+@media(max-width:759px){
+ .region-note{display:none}
+ .region-bar{flex-wrap:nowrap}
+ .region-bar select{flex:1;min-width:0}
+ .bar-row{grid-template-columns:104px 1fr 76px}
+}

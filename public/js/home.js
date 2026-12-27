@@ -23,7 +23,7 @@
    +BT.t('<small>细节与确认动作见<a href="/forecast">峰值预测</a>、<a href="/prices">电价与降载</a>、<a href="/ops">执行闭环</a>。概率是估计，阈值策略宁可多报、不可漏报。</small>','<small>Details and confirmation steps: <a href="/forecast">Peak forecast</a>, <a href="/prices">Prices &amp; curtailment</a>, <a href="/ops">Operations loop</a>. Probabilities are estimates; the threshold is set to over-report rather than miss.</small>');
  }
 
- fetch('/api/forecast').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ fetch(btApi('/api/forecast')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   var upcoming=d.days.filter(function(x){return x.date>=todayKey()});
   candidate=upcoming.filter(function(x){return (x.probBeatMtd||0)>=0.01})[0]||null;
   var today=upcoming[0];
@@ -38,7 +38,7 @@
   if(fcEl)fcEl.innerHTML=BT.t('<p class="card-note">预测接口暂时拉取失败，请到<a href="/forecast">峰值预测</a>页看天气模型与官方 dashboard。</p>','<p class="card-note">The forecast feed failed to load for now. See the weather model and official dashboard on the <a href="/forecast">Peak forecast</a> page.</p>');
  }).then(function(){fcDone=true;maybeJudge()});
 
- fetch('/api/prices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ fetch(btApi('/api/prices')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   var be=TH*state.hashprice/(KW*24)*1000; // $/MWh
   var rt=d.rtLatest&&d.rtLatest.points&&d.rtLatest.points.LZ_NORTH;
   if(rt){

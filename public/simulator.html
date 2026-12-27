@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
+<meta name="description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biteel">
 <meta property="og:title" content="决策模拟 · Biteel">
-<meta property="og:description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
+<meta property="og:description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <meta property="og:url" content="https://biteel.com/simulator">
 <meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Biteel — Every watt under control">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="决策模拟 · Biteel">
-<meta name="twitter:description" content="躲峰策略决策模拟：参数可调，对比不躲峰、轻躲峰、认真躲峰与需求响应的年净收益。">
+<meta name="twitter:description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>决策模拟 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
@@ -34,6 +34,9 @@
 <body data-page="simulator" data-title-en="Decision Simulator · Biteel">
 <div class="wrap">
 <div class="page-head"><h1 data-en="Decision Simulator">决策模拟</h1><p class="sub" data-en="Example parameters assume a 12MW site with 3,000 miners — drag them to match your site. Every estimate states its basis; replace it when real numbers arrive.">示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p></div><p style="margin:10px 0"><a class="ops-btn" style="display:inline-flex;align-items:center" href="/roles" data-en="Roles &amp; viewpoints: see the same ledger as miner owner, site owner, investor, or ops →">角色视角：同一本账，矿机主 / 场地方 / 投资者 / 运维各看一栏 →</a></p>
+<div class="layer-head"><span class="layer-tag" data-en="Layer 1 · Daily">第一层 · 每天</span><h2 data-en="Today's choice">今天怎么选</h2><p data-en="The owner's real action is one call per day: curtail today or not, and how deep. This card uses the current region's live peak probability and your parameters below.">老板的真实动作是每天判断一次：今天降不降、降多少。本卡用当前区域的实时峰值概率和下方参数算这一笔。</p></div>
+<div class="card" id="today-card"><div id="today-choice"><p class="card-note" data-en="Pulling today's peak probability…">正在拉取今日峰值概率…</p></div></div>
+<div class="layer-head"><span class="layer-tag" data-en="Layer 2 · Long-run policy">第二层 · 长期政策</span><h2 data-en="Long-run policy simulation">长期政策模拟</h2><p data-en="The four options below are <b>policies</b> — a rule followed all year — not a daily pick-one menu. They answer: if we run this rule for a year, what does the ledger look like?">下面四个是<b>政策</b>——一条规则执行一整年——不是每天四选一。它们回答：如果长期按这个规则做，一年账面怎样？</p></div>
 <div class="verdict" id="verdict"></div>
 <div class="grid">
 <div class="card" id="sec-simulator">
@@ -42,16 +45,17 @@
 </div>
 <div>
 <div class="card">
-<h2 data-en="Strategy comparison (annual)">策略对比（年）</h2>
+<h2 data-en="Policy comparison (full-year simulation)">政策对比（全年模拟）</h2>
 <div class="kpis" id="kpis"></div>
 <div style="overflow:hidden">
-<table id="tbl"><thead><tr><th data-en="Strategy">策略</th><th data-en="Net revenue">净收益</th><th data-en="Transmission charges">输电费</th><th>Uptime</th></tr></thead><tbody></tbody></table>
+<table id="tbl"><thead><tr><th data-en="Policy">政策</th><th data-en="Net revenue">净收益</th><th data-en="Transmission charges">输电费</th><th>Uptime</th></tr></thead><tbody></tbody></table>
 </div>
 <div class="bars" id="bars"></div>
+<ul class="policy-defs" id="policy-defs"></ul>
 <p class="note" data-en="Net revenue = gross mining revenue − energy charges − transmission charges + demand-response payments. Miner depreciation, operations labor, and costs beyond pool fees are not deducted; revenue shares are shown separately below.">净收益 = 挖矿毛收入 − 电费（能量）− 输电费 + 需求响应补贴。未扣矿机折旧、运维人工、矿池费之外的费用；分成在下方单独看。</p>
 </div>
 <div class="card" style="margin-top:14px">
-<h2 data-en="Revenue-share view (selected strategy)">分成视角（当前选中策略）</h2>
+<h2 data-en="Revenue-share view (selected policy)">分成视角（当前选中政策）</h2>
 <div class="presets" id="presets"></div>
 <p id="split" style="font-size:14px;margin:0"></p>
 </div>
@@ -65,7 +69,7 @@
 <summary data-en="Basis and assumptions (tap to open)">口径与假设（点开）</summary>
 <ul>
 <li data-en="Transmission charges = transmission rate ($/kW·month) × 12 × average CP load. Average CP load = full-site load × (1 − peak-avoidance success rate × curtailment depth). The default rate, $6.54/kW·month, is an Oncor secondary-side TCRF reference value (2026-10); transmission-voltage rates run lower (about $3.4) — set it from the site's actual bill.">输电费 = 输电费率（$/kW·月）× 12 × 平均 CP 负荷。平均 CP 负荷 = 全场负荷 × (1 − 躲峰成功率 × 降载深度)。默认费率 $6.54/kW·月为 Oncor 二次侧 TCRF 参考值（2026-10）；输电电压等级费率更低（约 $3.4），请按场地实际账单改。</li>
-<li data-en="The example estimate of +0.7 cents/kWh: a full 11.37MW site running all year uses about 100 million kWh, roughly $700k a year — the same order of magnitude as this model's no-avoidance transmission charges.">示例估计的 +0.7 分/kWh：全场 11.37MW 满跑一年约 1 亿度，约 $70 万/年，与本模型「不躲峰」输电费同量级。</li>
+<li data-en="The example estimate of +0.7 cents/kWh: a full 11.37MW site running all year uses about 100 million kWh, roughly $700k a year — the same order of magnitude as this model's full-load transmission charges.">示例估计的 +0.7 分/kWh：全场 11.37MW 满跑一年约 1 亿度，约 $70 万/年，与本模型「全负荷运行」输电费同量级。</li>
 <li data-en="Hashrate revenue is expressed as hashprice ($/TH/day), default $0.023 (about $5.9 per miner per day). BTC price and difficulty flow through hashprice: BTC up 10% with difficulty flat lifts hashprice by about 10%.">算力收入用 hashprice（$/TH/天）表示，默认 $0.023（约单台 $5.9/天）。BTC 价格与难度变化通过 hashprice 体现：BTC 涨 10% 且难度不变，hashprice 约涨 10%。</li>
 <li data-en="Curtailment hours are the total candidate-window time curtailed ahead of each monthly peak half-hour. Success rate is the share of the 12 months where the peak half-hour was actually dodged.">限电小时 = 为抓每月峰值半小时而提前降载的候选窗口总时长。成功率 = 12 个月中真正躲对峰值半小时的比例。</li>
 <li data-en="Demand-response payments are an adjustable assumption (net value of ERS / ancillary services through an aggregator), default $0; when enabled they count in $/kW·year. Actual prices need aggregator quotes and are unverified.">需求响应补贴为可调假设（ERS/辅助服务经聚合商后的净值），默认 $0，打开后按 $/kW·年计；实际价格需向聚合商询价，未核实。</li>
@@ -74,6 +78,7 @@
 </ul>
 </details>
 </div>
+<script src="/js/regions.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/core.js"></script>
 <script src="/js/simulator.js"></script>

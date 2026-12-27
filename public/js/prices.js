@@ -42,7 +42,7 @@ window.addEventListener('DOMContentLoaded',function(){
  }
  function getJ(u,ms){var c=new AbortController();setTimeout(function(){c.abort()},ms||8000);
   return fetch(u,{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()});}
- getJ('/api/prices',10000)
+ getJ(btApi('/api/prices'),10000)
   .then(function(d){show(d,BT.t('实时接口','live feed'))})
   .catch(function(){
    getJ('prices.json',5000).then(function(d){show(d,BT.t('静态快照，可能过期','static snapshot, may be stale'))})

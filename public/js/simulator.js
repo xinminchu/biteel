@@ -8,12 +8,12 @@ function render(){
  var curtCost=best.hours*LOAD*(state.depth/100)*Math.max(0,revPerKwh-state.energy)/100;
  var verdict=document.getElementById('verdict');
  if(verdict)verdict.innerHTML=
-  BT.t('结论：不躲峰一年损失约 ','Bottom line: skipping peak avoidance costs about ')+fmt$(best.net-a.net)+BT.t('；认真躲峰的限电成本约 ',' a year; serious peak avoidance curtails at a cost of about ')+fmt$(curtCost)+BT.t('，是可避免损失的零头。',' — a small fraction of the avoidable loss.')+
-  '<small>'+BT.t('不躲峰输电费 ','Without peak avoidance, transmission charges run ')+fmt$(a.trans)+BT.t('/年（约 ','/year (about ')+(a.trans/(LOAD*8760)*100).toFixed(2)+BT.t('¢/kWh）；最优策略「','¢/kWh); the best strategy, “')+best.name+BT.t('」uptime ','”, keeps uptime at ')+(best.uptime*100).toFixed(1)+BT.t('%。谈判底线：输电费转嫁每多 0.1¢/kWh ≈ 一年多付 ','%. Negotiation floor: every extra 0.1¢/kWh of transmission pass-through ≈ ')+fmt$(LOAD*8760*0.001)+BT.t('，超过躲峰净收益的转嫁条款不应接受。',' more per year — do not accept a pass-through clause larger than the net gain from peak avoidance.')+'</small>';
+  BT.t('政策结论：全负荷运行一年多花约 ','Policy bottom line: full-load operation costs about ')+fmt$(best.net-a.net)+BT.t('；系统性躲峰的限电成本约 ',' a year more; systematic peak avoidance curtailment costs about ')+fmt$(curtCost)+BT.t('，是可避免损失的零头。',' — a small fraction of the avoidable loss.')+
+  '<small>'+BT.t('全负荷运行输电费 ','Under full-load operation, transmission charges run ')+fmt$(a.trans)+BT.t('/年（约 ','/year (about ')+(a.trans/(LOAD*8760)*100).toFixed(2)+BT.t('¢/kWh）；最优政策「','¢/kWh); the best policy, “')+best.name+BT.t('」uptime ','”, keeps uptime at ')+(best.uptime*100).toFixed(1)+BT.t('%。谈判底线：输电费转嫁每多 0.1¢/kWh ≈ 一年多付 ','%. Negotiation floor: every extra 0.1¢/kWh of transmission pass-through ≈ ')+fmt$(LOAD*8760*0.001)+BT.t('，超过躲峰净收益的转嫁条款不应接受。',' more per year — do not accept a pass-through clause larger than the net gain from peak avoidance.')+'</small>';
  var sel=res[selected];
  var kpis=document.getElementById('kpis');
  if(kpis)kpis.innerHTML=
-  [[BT.t('选中策略净收益','Selected strategy, net return'),fmt$(sel.net)],[BT.t('毛收入','Gross revenue'),fmt$(sel.gross)],[BT.t('能量电费','Energy cost'),fmt$(sel.energyCost)],[BT.t('输电费','Transmission charges'),fmt$(sel.trans)]]
+  [[BT.t('选中政策净收益','Selected policy, net return'),fmt$(sel.net)],[BT.t('毛收入','Gross revenue'),fmt$(sel.gross)],[BT.t('能量电费','Energy cost'),fmt$(sel.energyCost)],[BT.t('输电费','Transmission charges'),fmt$(sel.trans)]]
   .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+BT.t(' / 年',' / year')+'</div></div>'}).join('');
  var tbl=document.querySelector('#tbl tbody');
  if(tbl)tbl.innerHTML=res.map(function(r){
@@ -25,6 +25,9 @@ function render(){
    var w=Math.max(2,Math.abs(r.net)/max*100);
    return '<div class="bar-row"><span>'+r.name+'</span><div class="bar-track"><div class="bar-fill'+(r.net<0?' neg':'')+'" style="width:'+w+'%"></div></div><span>'+fmt$(r.net)+'</span></div>'}).join('');
  }
+ var defs=document.getElementById('policy-defs');
+ if(defs)defs.innerHTML=STRATS.map(function(st){return '<li><b>'+st.name+'</b> — '+st.def+'</li>'}).join('');
+ renderToday();
  var presets=document.getElementById('presets');
  if(presets){
   presets.innerHTML=STRATS.map(function(s,i){
@@ -37,7 +40,44 @@ function render(){
   split.textContent=BT.t('按净收益分成假设：场地方 ','Assuming the revenue share is split on net returns: site host ')+state.share+'% ≈ '+fmt$(site)+BT.t('/年，矿机方 ≈ ','/year, miner side ≈ ')+fmt$(bit)+BT.t('/年。注意：若输电费由场地方单担、分成按毛收入算，激励完全不同——躲峰省下的钱归谁，必须在合同里写清（见方法与报告）。','/year. Note: if the site host alone bears transmission charges while the share is calculated on gross revenue, the incentives flip entirely — who keeps the money saved by peak avoidance must be spelled out in the contract (see Methods & reports).');
  }
 }
+
+// ---- Layer 1: today's choice (daily call, not a policy) ----
+var todayForecast=null;
+function renderToday(){
+ var el=document.getElementById('today-choice'); if(!el)return;
+ if(!todayForecast){return}
+ var days=todayForecast.days||[];
+ var cand=days.filter(function(d){return d.probBeatMtd!==null});
+ var day=cand[0]||days[0];
+ if(!day){el.innerHTML='<p class="card-note">'+BT.t('今日概率暂无数据，请看峰值页手动判断。','No probability data right now; judge manually on the Peak page.')+'</p>';return}
+ var p=(day.probBeatMtd===null?0:day.probBeatMtd);
+ var depth=state.depth/100;
+ var miss=state.tcrf*LOAD*depth; // one month of transmission share at stake
+ var revPerKwh=TH*state.hashprice/(KW*24)*100;
+ var winH=Math.max(1,(day.windowHoursEnding||[]).length||4);
+ var falseCost=LOAD*depth*winH*Math.max(0,revPerKwh-state.energy)/100;
+ var thresh=falseCost/(falseCost+miss);
+ var act=p>=thresh;
+ var win=(day.windowHoursEnding||[]).map(function(h){return (h-1)+':00–'+h+':00'}).join(BT.t('、',', '));
+ el.innerHTML='<p class="today-call">'
+  +(act?BT.t('建议动作：今天降载','Recommended action: curtail today'):BT.t('建议动作：今天正常运行','Recommended action: run normally today'))
+  +'</p><div class="today-grid2">'
+  +[[BT.t('超本月峰值概率','Chance of beating month-to-date peak'),(p*100).toFixed(1)+'%'],
+    [BT.t('行动阈值','Action threshold'),(thresh*100).toFixed(1)+'%'],
+    [BT.t('漏躲一个月峰值','Missing one monthly peak'),fmt$(miss)],
+    [BT.t('误报降载成本','False-alarm curtailment cost'),fmt$(falseCost)]]
+   .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+'</div></div>'}).join('')
+  +'</div><p class="card-note">'
+  +BT.t('当前区域 '+btRegionLabel(BT_REGION)+'；候选日 '+day.date+'，校正预测峰值约 '+day.correctedPeakGw.toFixed(1)+' GW，候选窗口 '+(win||'—')+'。漏躲与误报成本比约 '+Math.round(miss/Math.max(1,falseCost))+':1，所以阈值压得很低——宁可多报。参数在下方调整，本卡随之更新。执行确认走「执行」页。',
+        'Current region '+btRegionLabel(BT_REGION)+'; candidate day '+day.date+', corrected forecast peak about '+day.correctedPeakGw.toFixed(1)+' GW, candidate window '+(win||'—')+'. Missed-peak vs false-alarm cost ratio is about '+Math.round(miss/Math.max(1,falseCost))+':1, so the threshold sits low — err toward curtailing. Adjust parameters below and this card updates. Confirm execution on the Ops page.')
+  +'</p>';
+}
+
 (function(){
+ var tc=document.getElementById('today-choice');
+ if(tc)fetch(btApi('/api/forecast')).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(d){todayForecast=d;renderToday()})
+  .catch(function(){tc.innerHTML='<p class="card-note">'+BT.t('今日概率拉取失败，请看峰值页手动判断；候选日宁可多躲。','Failed to load today\'s probability; judge manually on the Peak page and err toward curtailing on candidate days.')+'</p>'});
  var c=document.getElementById('controls');
  if(c)P.forEach(function(p){
   var d=document.createElement('div');d.className='ctl';
