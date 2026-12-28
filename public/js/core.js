@@ -30,6 +30,41 @@ var STRATS=[
   def:BT.t('在 C 的基础上把降载能力卖给电网拿补贴，同一动作收两份钱。需过聚合商资质与基线考核，补贴数为估计待询价。','Policy C plus selling the curtailment capability to the grid: one action, two payments. Requires aggregator qualification and baseline assessment; the payment figure is an estimate pending quotes.')}
 ];
 var selected=2;
+// ---- Time awareness (ERCOT clock = America/Chicago) ----
+// A candidate window that has already ended today must never be
+// presented as "today": pick the next day whose window is still ahead.
+function btNowCT(){
+ var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',
+  year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+  .formatToParts(new Date());
+ var g=function(t){return +parts.filter(function(p){return p.type===t})[0].value};
+ var y=g('year'),mo=g('month'),d=g('day');
+ return {date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),
+         minutes:g('hour')*60+g('minute')};
+}
+function btWindowEndHour(day){
+ var w=day.windowHoursEnding||[];
+ return w.length?Math.max.apply(null,w):(day.peakHourEnding||24);
+}
+function btWindowPassed(day,now){
+ now=now||btNowCT();
+ if(day.date<now.date)return true;
+ if(day.date>now.date)return false;
+ return now.minutes>=btWindowEndHour(day)*60;
+}
+// First forecast day whose candidate window has not yet ended.
+function btNextActionDay(days){
+ var now=btNowCT();
+ var list=(days||[]).filter(function(d){return d.probBeatMtd!==null&&d.probBeatMtd!==undefined});
+ return list.filter(function(d){return !btWindowPassed(d,now)})[0]||null;
+}
+function btDayRelLabel(date){
+ var now=btNowCT();
+ if(date===now.date)return BT.t('今日','today');
+ var t=new Date(now.date+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+1);
+ if(date===t.toISOString().slice(0,10))return BT.t('明日','tomorrow');
+ return '';
+}
 function fmt$(v){var s=v<0?'-$':'$';return s+Math.abs(Math.round(v)).toLocaleString('en-US')}
 function calc(s){
  var hours=s.hours*state.hours;

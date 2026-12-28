@@ -64,8 +64,8 @@ console.assert(!schedHtml.includes('Comanche') && !schedHtml.includes('Bitdeer')
 const opsHtml = readFileSync('public/ops.html','utf8');
 for (const id of ['exec-date','exec-curtailed','exec-type','exec-start','exec-end','exec-who','exec-save','exec-export','exec-reminder'])
   console.assert(opsHtml.includes('id="'+id+'"'), 'exec form missing ' + id);
-const fops = readFileSync('public/js/forecast-ops.js','utf8');
-console.assert(fops.includes('biteel-exec-records'), 'exec records storage missing');
+const fops2 = readFileSync('public/js/forecast-ops.js','utf8');
+console.assert(fops2.includes('biteel-exec-records'), 'exec records storage missing');
 for (const f of pages.map(p=>`public/${p}.html`)) {
   const t = readFileSync(f,'utf8');
   console.assert(!t.includes('执行闭环') && !t.includes('Execution Loop'), f+' old ops name remains');
@@ -104,3 +104,14 @@ console.assert(shell.includes('insertBefore(regionWrap,header.nextSibling)'), 'r
 console.assert(!/backdrop-filter\s*:/.test(css), 'backdrop-filter repaint jank must stay out');
 console.assert(css.includes('.region-wrap{background:#fff'), 'region wrap css missing');
 console.log('scroll-jank fix ok');
+
+// Time-aware recommendation 2026-12-28: passed window -> next day
+const sim = readFileSync('public/js/simulator.js','utf8');
+console.assert(core.includes('btNextActionDay') && core.includes('btWindowPassed'), 'time-aware helpers missing');
+console.assert(sim.includes('btNextActionDay(days)'), 'simulator not time-aware');
+console.assert(!sim.includes('今天降载') && !sim.includes('curtail today'), 'stale today wording remains');
+console.assert(sim.includes('按当前场地设置计算') && sim.includes('from your site setup'), 'site-setup basis label missing');
+const home = readFileSync('public/js/home.js','utf8');
+const fopsTime = readFileSync('public/js/forecast-ops.js','utf8');
+console.assert(home.includes('!btWindowPassed(x)') && fopsTime.includes('!btWindowPassed(d)'), 'candidate selection not time-aware');
+console.log('time-aware recommendation ok');

@@ -25,7 +25,7 @@
 
  fetch(btApi('/api/forecast')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   var upcoming=d.days.filter(function(x){return x.date>=todayKey()});
-  candidate=upcoming.filter(function(x){return (x.probBeatMtd||0)>=0.01})[0]||null;
+  candidate=upcoming.filter(function(x){return (x.probBeatMtd||0)>=0.01&&!btWindowPassed(x)})[0]||null;
   var today=upcoming[0];
   if(fcEl)fcEl.innerHTML='<div class="kpi"><div class="v">'+(today?pct(today.probBeatMtd):'—')+'</div>'
    +'<div class="k">'+BT.t('今日超本月峰值概率','Chance today beats this month’s peak')+'</div></div>'

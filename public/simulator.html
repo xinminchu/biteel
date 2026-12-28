@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
+<meta name="description" content="决策模拟两层：下一个窗口怎么选（概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biteel">
 <meta property="og:title" content="决策模拟 · Biteel">
-<meta property="og:description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
+<meta property="og:description" content="决策模拟两层：下一个窗口怎么选（概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <meta property="og:url" content="https://biteel.com/simulator">
 <meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Biteel — Every watt under control">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="决策模拟 · Biteel">
-<meta name="twitter:description" content="决策模拟两层：今天怎么选（今日概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
+<meta name="twitter:description" content="决策模拟两层：下一个窗口怎么选（概率与成本），长期政策模拟（全负荷运行、选择性降载、系统性躲峰、躲峰加需求响应）。">
 <meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>决策模拟 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
@@ -34,7 +34,7 @@
 <body data-page="simulator" data-title-en="Decision Simulator · Biteel">
 <div class="wrap">
 <div class="page-head"><h1 data-en="Decision Simulator">决策模拟</h1><p class="sub" data-en="Parameters come from your site setup — drag them to match your site. Every estimate states its basis; replace it when real numbers arrive.">参数来自你的场地设置，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p><p class="sub" data-site-summary></p></div><p style="margin:10px 0"><a class="ops-btn" style="display:inline-flex;align-items:center" href="/roles" data-en="Roles &amp; viewpoints: see the same ledger as miner owner, site owner, investor, or ops →">角色视角：同一本账，矿机主 / 场地方 / 投资者 / 运维各看一栏 →</a></p>
-<div class="layer-head"><span class="layer-tag" data-en="Layer 1 · Daily">第一层 · 每天</span><h2 data-en="Today's choice">今天怎么选</h2><p data-en="The owner's real action is one call per day: curtail today or not, and how deep. This card uses the current region's live peak probability and your parameters below.">老板的真实动作是每天判断一次：今天降不降、降多少。本卡用当前区域的实时峰值概率和下方参数算这一笔。</p></div>
+<div class="layer-head"><span class="layer-tag" data-en="Layer 1 · Daily">第一层 · 每天</span><h2 data-en="The next window's call">下一个窗口怎么选</h2><p data-en="The owner's real action is one call per day: curtail in the next candidate window or not, and how deep. If today's window has passed, this card moves to the next one.">老板的真实动作是每天判断一次：下一个候选窗口降不降、降多少。今日窗口已过时，本卡自动顺延到下一个未过窗口。</p></div>
 <div class="card" id="today-card"><div id="today-choice"><p class="card-note" data-en="Pulling today's peak probability…">正在拉取今日峰值概率…</p></div></div>
 <div class="layer-head"><span class="layer-tag" data-en="Layer 2 · Long-run policy">第二层 · 长期政策</span><h2 data-en="Long-run policy simulation">长期政策模拟</h2><p data-en="The four options below are <b>policies</b> — a rule followed all year — not a daily pick-one menu. They answer: if we run this rule for a year, what does the ledger look like?">下面四个是<b>政策</b>——一条规则执行一整年——不是每天四选一。它们回答：如果长期按这个规则做，一年账面怎样？</p></div>
 <div class="verdict" id="verdict"></div>

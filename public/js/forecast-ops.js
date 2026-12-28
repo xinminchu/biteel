@@ -125,7 +125,7 @@
   if(!fcData)return null;
   var e=economics();
   var upcoming=fcData.days.filter(function(d){return d.date>=todayKey()});
-  var hit=upcoming.filter(function(d){return (d.probBeatMtd||0)>=e.breakeven})[0];
+  var hit=upcoming.filter(function(d){return (d.probBeatMtd||0)>=e.breakeven&&!btWindowPassed(d)})[0];
   return hit||null;
  }
  function beep(){

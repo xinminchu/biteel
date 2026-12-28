@@ -47,9 +47,11 @@ function renderToday(){
  var el=document.getElementById('today-choice'); if(!el)return;
  if(!todayForecast){return}
  var days=todayForecast.days||[];
- var cand=days.filter(function(d){return d.probBeatMtd!==null});
- var day=cand[0]||days[0];
- if(!day){el.innerHTML='<p class="card-note">'+BT.t('今日概率暂无数据，请看峰值页手动判断。','No probability data right now; judge manually on the Peak page.')+'</p>';return}
+ // Time-aware: if today's candidate window has already ended, the
+ // recommendation moves to the next day whose window is still ahead.
+ var day=btNextActionDay(days);
+ var todayPassed=days.some(function(d){return d.date===btNowCT().date&&btWindowPassed(d)});
+ if(!day){el.innerHTML='<p class="card-note">'+BT.t('未来窗口概率暂无数据，请看峰值页手动判断。','No probability data for upcoming windows; judge manually on the Peak page.')+'</p>';return}
  var p=(day.probBeatMtd===null?0:day.probBeatMtd);
  var depth=state.depth/100;
  var miss=state.tcrf*LOAD*depth; // one month of transmission share at stake
@@ -58,18 +60,27 @@ function renderToday(){
  var falseCost=LOAD*depth*winH*Math.max(0,revPerKwh-state.energy)/100;
  var q=state.success/100; var thresh=falseCost/Math.max(1e-9,q*miss); // p > K/(qB)
  var act=p>=thresh;
- var win=(day.windowHoursEnding||[]).map(function(h){return (h-1)+':00–'+h+':00'}).join(BT.t('、',', '));
+ var winH2=day.windowHoursEnding||[];
+ var win=winH2.map(function(h){return (h-1)+':00–'+h+':00'}).join(BT.t('、',', '));
+ var winSpan=winH2.length?(Math.min.apply(null,winH2)-1)+':00–'+Math.max.apply(null,winH2)+':00':'—';
+ var rel=btDayRelLabel(day.date);
+ var whenZh=day.date.slice(5).replace('-','月')+'日'+(rel?'（'+rel+'）':'')+' '+winSpan;
+ var whenEn=day.date+(rel?' ('+rel+')':'')+' '+winSpan;
  el.innerHTML='<p class="today-call">'
-  +(act?BT.t('建议动作：今天降载','Recommended action: curtail today'):BT.t('建议动作：今天正常运行','Recommended action: run normally today'))
-  +'</p><div class="today-grid2">'
+  +(act?BT.t('建议动作：'+whenZh+' 降载','Recommended action: curtail '+whenEn)
+       :BT.t('建议动作：'+whenZh+' 正常运行','Recommended action: run normally '+whenEn))
+  +'</p>'
+  +(todayPassed&&day.date!==btNowCT().date
+    ?'<p class="card-note">'+BT.t('今日候选窗口已过，以下概率与成本对应下一个未过窗口的候选日。','Today’s candidate window has already passed; the probability and costs below are for the next candidate day whose window is still ahead.')+'</p>':'')
+  +'<div class="today-grid2">'
   +[[BT.t('超本月峰值概率','Chance of beating month-to-date peak'),(p*100).toFixed(1)+'%'],
     [BT.t('行动阈值','Action threshold'),(thresh*100).toFixed(1)+'%'],
-    [BT.t('漏躲一个月峰值','Missing one monthly peak'),fmt$(miss)],
-    [BT.t('误报降载成本','False-alarm curtailment cost'),fmt$(falseCost)]]
+    [BT.t('漏躲一个月峰值（按当前场地设置计算）','Missing one monthly peak (from your site setup)'),fmt$(miss)],
+    [BT.t('误报降载成本（按当前场地设置计算）','False-alarm curtailment cost (from your site setup)'),fmt$(falseCost)]]
    .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+'</div></div>'}).join('')
   +'</div><p class="card-note">'
-  +BT.t('当前区域 '+btRegionLabel(BT_REGION)+'；候选日 '+day.date+'，校正预测峰值约 '+day.correctedPeakGw.toFixed(1)+' GW，候选窗口 '+(win||'—')+'。行动条件 p &gt; K/(qB)：K 是每次降载成本，B 是可避免输电费（按实际负荷 '+Math.round(LOAD).toLocaleString('en-US')+' kW 计），q 是执行成功率；「约 '+Math.round(miss/Math.max(1,falseCost))+':1」只是忽略 q 的简化量级。概率是「超本月至今峰值」的近似，结算看最终峰值窗口。参数在下方调整，本卡随之更新。执行确认走「执行」页。',
-        'Current region '+btRegionLabel(BT_REGION)+'; candidate day '+day.date+', corrected forecast peak about '+day.correctedPeakGw.toFixed(1)+' GW, candidate window '+(win||'—')+'. Act when p &gt; K/(qB): K is the cost per curtailment, B the avoidable transmission charge (on actual load, '+Math.round(LOAD).toLocaleString('en-US')+' kW), q the execution success rate; “about '+Math.round(miss/Math.max(1,falseCost))+':1” is only the simplified ratio ignoring q. The probability approximates beating the month-to-date peak; settlement depends on the final peak window. Adjust parameters below and this card updates. Confirm execution on the Ops page.')
+  +BT.t('当前区域 '+btRegionLabel(BT_REGION)+'；候选日 '+day.date+'，校正预测峰值约 '+day.correctedPeakGw.toFixed(1)+' GW，候选窗口 '+(win||'—')+'。行动条件 p &gt; K/(qB)：K 是每次降载成本，B 是可避免输电费（按当前场地设置计算，实际负荷 '+Math.round(LOAD).toLocaleString('en-US')+' kW 计），q 是执行成功率；「约 '+Math.round(miss/Math.max(1,falseCost))+':1」只是忽略 q 的简化量级。概率是「超本月至今峰值」的近似，结算看最终峰值窗口。改顶部「场地设置」或下方参数，本卡数字随之更新。执行确认走「执行」页。',
+        'Current region '+btRegionLabel(BT_REGION)+'; candidate day '+day.date+', corrected forecast peak about '+day.correctedPeakGw.toFixed(1)+' GW, candidate window '+(win||'—')+'. Act when p &gt; K/(qB): K is the cost per curtailment, B the avoidable transmission charge (computed from your site setup, actual load '+Math.round(LOAD).toLocaleString('en-US')+' kW), q the execution success rate; “about '+Math.round(miss/Math.max(1,falseCost))+':1” is only the simplified ratio ignoring q. The probability approximates beating the month-to-date peak; settlement depends on the final peak window. Change Site setup at the top or the parameters below and these figures update. Confirm execution on the Ops page.')
   +'</p>';
 }
 
