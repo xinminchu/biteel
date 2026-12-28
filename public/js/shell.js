@@ -38,9 +38,17 @@
        +btRegionLabel(r)+(live?BT.t('（已接数据）',' (live data)'):BT.t('（规划中 · 数据未接）',' (planned · no data yet)'))
        +'</option>';
    }).join('')
-  +'</select><span class="region-note">'+BT.t('峰值机制：','Peak mechanism: ')
+  +'</select>'
+  +(BT_REGION.id==='ercot'
+    ?'<label for="zone-select">'+BT.t('结算点','Settlement zone')+'</label>'
+     +'<select id="zone-select" aria-label="'+BT.t('选择结算点负荷区','Select settlement load zone')+'">'
+     +BT_ZONES.map(function(z){
+        return '<option value="'+z.id+'"'+(z.id===BT_ZONE.id?' selected':'')+'>'+btZoneLabel(z)+'</option>';
+      }).join('')
+     +'</select>'
+    :'')
+  +'<span class="region-note">'+BT.t('峰值机制：','Peak mechanism: ')
   +(BT.lang==='en'?BT_REGION.peakMechanismEn:BT_REGION.peakMechanismZh)
-  +(BT_REGION.settlement?BT.t(' · 结算点 ',' · settlement ')+BT_REGION.settlement:'')
   +BT.t('。其他区域在规划中，接入后在此切换。',' Other regions are planned; switch here once connected.')
   +'</span></div>';
  document.body.insertBefore(header,document.body.firstChild);
@@ -67,6 +75,11 @@
    }).join('');
  document.body.appendChild(bottom);
 
+ var zoneSel=document.getElementById('zone-select');
+ if(zoneSel)zoneSel.onchange=function(){
+   try{localStorage.setItem('biteel-zone',this.value)}catch(e){}
+   location.reload();
+ };
  var regionSel=document.getElementById('region-select');
  if(regionSel)regionSel.onchange=function(){
    try{localStorage.setItem('biteel-region',this.value)}catch(e){}

@@ -24,12 +24,13 @@ window.addEventListener('DOMContentLoaded',function(){
   function pad(s){var p=s.split('/');return ('0'+p[0]).slice(-2)+'/'+('0'+p[1]).slice(-2)+'/'+p[2];}
   tkey=pad(tkey);
   var html='';
-  if(d.rtLatest&&d.rtLatest.points.LZ_NORTH){
-   var rt=d.rtLatest.points.LZ_NORTH;
-   html+='<p style="font-size:14px;margin:8px 0"><b>'+BT.t('实时价 LZ_NORTH：$','Real-time price, LZ_NORTH: $')+rt.price.toFixed(2)+'/MWh</b>'+BT.t('（'+fmtD(rt.date)+' '+rt.hour+'时第'+rt.interval+'个15分钟）',' ('+fmtD(rt.date)+', interval '+rt.interval+' of hour '+rt.hour+')')+(rt.price>=be?BT.t(' <span class="risk hi">高于平衡线，降载候选</span>',' <span class="risk hi">Above break-even — curtailment candidate</span>'):BT.t(' <span class="risk lo">低于平衡线，正常挖</span>',' <span class="risk lo">Below break-even — keep mining</span>'))+'</p>';
+  var zone=(d.zone&&d.rtLatest&&d.rtLatest.points[d.zone])?d.zone:BT_ZONE.id;
+  if(d.rtLatest&&d.rtLatest.points[zone]){
+   var rt=d.rtLatest.points[zone];
+   html+='<p style="font-size:14px;margin:8px 0"><b>'+BT.t('实时价 '+zone+'：$','Real-time price, '+zone+': $')+rt.price.toFixed(2)+'/MWh</b>'+BT.t('（'+fmtD(rt.date)+' '+rt.hour+'时第'+rt.interval+'个15分钟）',' ('+fmtD(rt.date)+', interval '+rt.interval+' of hour '+rt.hour+')')+(rt.price>=be?BT.t(' <span class="risk hi">高于平衡线，降载候选</span>',' <span class="risk hi">Above break-even — curtailment candidate</span>'):BT.t(' <span class="risk lo">低于平衡线，正常挖</span>',' <span class="risk lo">Below break-even — keep mining</span>'))+'</p>';
   }
   dates.forEach(function(dt){
-   var day=d.dam[dt]&&d.dam[dt].LZ_NORTH;if(!day)return;
+   var day=d.dam[dt]&&d.dam[dt][zone];if(!day)return;
    var label=dt===tkey?BT.t('今日日前价（'+fmtD(dt)+'）','Today’s day-ahead prices ('+fmtD(dt)+')'):(new Date(dt)>new Date(tkey)?BT.t('明日日前价（'+fmtD(dt)+'）','Tomorrow’s day-ahead prices ('+fmtD(dt)+')'):BT.t('昨日日前价（'+fmtD(dt)+'）','Yesterday’s day-ahead prices ('+fmtD(dt)+')'));
    if(new Date(dt)<new Date(tkey)&&dates.length>1)return; // skip yesterday when today/tomorrow present
    html+=bars(day,label,be);

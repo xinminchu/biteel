@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7f7f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biteel">
-<meta name="description" content="ERCOT 北区 LZ_NORTH 实时价与日前价，盈亏平衡线以上的降载候选时段。">
+<meta name="description" content="ERCOT 四个负荷区结算点实时价与日前价，盈亏平衡线以上的降载候选时段。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biteel">
 <meta property="og:title" content="电价与降载 · Biteel">
-<meta property="og:description" content="ERCOT 北区 LZ_NORTH 实时价与日前价，盈亏平衡线以上的降载候选时段。">
+<meta property="og:description" content="ERCOT 四个负荷区结算点实时价与日前价，盈亏平衡线以上的降载候选时段。">
 <meta property="og:url" content="https://biteel.com/prices">
 <meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Biteel — Every watt under control">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="电价与降载 · Biteel">
-<meta name="twitter:description" content="ERCOT 北区 LZ_NORTH 实时价与日前价，盈亏平衡线以上的降载候选时段。">
+<meta name="twitter:description" content="ERCOT 四个负荷区结算点实时价与日前价，盈亏平衡线以上的降载候选时段。">
 <meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
 <title>电价与降载 · Biteel</title>
 <link rel="stylesheet" href="/css/biteel.css">
@@ -34,7 +34,7 @@
 <body data-page="prices" data-title-en="Prices and Curtailment · Biteel">
 <div class="wrap">
 <div class="page-head"><h1 data-en="Prices &amp; Curtailment">电价与降载</h1><p class="sub" data-en="Day-ahead prices are the official clearing result for each hour tomorrow — for a mine, that is effectively the power-price forecast. High-price hours usually overlap CP peak windows, so one curtailment saves both energy charges and transmission charges.">日前价是明天每小时电价的官方出清结果——矿场意义上的「电价预测」主要就是它。高电价时段通常与 CP 峰值窗口重叠，同一次降载同时省能量费和输电费。</p></div><div class="card" id="sec-prices">
-<h2 data-en="Price forecast and curtailment hours (ERCOT North, LZ_NORTH)">电价预测与降载时段（ERCOT 北区 LZ_NORTH）</h2>
+<h2 data-en="Price forecast and curtailment hours (by settlement zone)">电价预测与降载时段（按结算点）</h2>
 <p style="font-size:13px;margin:0" data-en="Day-ahead (DAM) prices for tomorrow's 24 hours post around 12:30 CT today. Real-time (RT) prices settle every 15 minutes. Data comes from ERCOT public reports (NP4-190-CD / NP6-905-CD) — keyless and free.">日前价（DAM）今天中午约 12:30 CT 公布明日 24 小时价。实时价（RT）每 15 分钟结算一次。数据来自 ERCOT 公开报告（NP4-190-CD / NP6-905-CD），无钥匙、免费。</p>
 <div id="price"><p style="font-size:13px;color:#666" data-en="Pulling ERCOT prices…">正在拉取 ERCOT 电价…</p></div>
 <p class="note" data-en="The break-even line is gross mining revenue converted to revenue per unit of power (it moves with the hashprice parameter, default about $64/MWh, adjustable on the <a href=&quot;/simulator&quot;>Decision Simulator</a> page): when the power price rises above this line, gross mining revenue no longer covers energy charges, marking a curtailment candidate hour (under a fixed-price contract, it is instead a signal to negotiate with the site host or sell demand response). Node prices differ from load-zone prices; the site's actual settlement point follows the contract.">盈亏平衡线 = 算力收入折算的每度电毛收入（随 hashprice 参数变化，默认约 $64/MWh，在<a href="/simulator">决策模拟</a>页可调）：电价高于这条线时，挖矿毛收入盖不住能量电费，是降载候选时段（固定电价合同下则是与场地方谈判/需求响应的信号）。节点价与负荷区价有差异，场地实际结算点以合同为准。</p>

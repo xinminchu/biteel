@@ -40,11 +40,12 @@
 
  fetch(btApi('/api/prices')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   var be=TH*state.hashprice/(KW*24)*1000; // $/MWh
-  var rt=d.rtLatest&&d.rtLatest.points&&d.rtLatest.points.LZ_NORTH;
+  var zone=(d.zone&&d.rtLatest&&d.rtLatest.points[d.zone])?d.zone:BT_ZONE.id;
+  var rt=d.rtLatest&&d.rtLatest.points&&d.rtLatest.points[zone];
   if(rt){
    priceHot=rt.price>=be;
    if(prEl)prEl.innerHTML='<div class="kpi"><div class="v">$'+rt.price.toFixed(2)+'/MWh</div>'
-    +'<div class="k">'+BT.t('实时价 LZ_NORTH（平衡线约 $','Real-time price, LZ_NORTH (break-even ≈ $')+be.toFixed(0)+BT.t('）',')')+'</div></div>'
+    +'<div class="k">'+BT.t('实时价 '+zone+'（平衡线约 $','Real-time price, '+zone+' (break-even ≈ $')+be.toFixed(0)+BT.t('）',')')+'</div></div>'
     +'<p class="card-note">'+(priceHot
        ?BT.t('<span class="risk hi">高于平衡线</span> 挖矿毛收入盖不住能量电费，是降载候选时段。','<span class="risk hi">Above break-even</span> Mining gross revenue does not cover the energy cost; this is a curtailment-candidate period.')
        :BT.t('<span class="risk lo">低于平衡线</span> 不必为电价降载。','<span class="risk lo">Below break-even</span> No need to curtail for price.'))

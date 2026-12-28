@@ -235,8 +235,8 @@ html,body{overflow-x:clip}
 .bar-row{grid-template-columns:150px 1fr 86px}
 @media(max-width:759px){
  .region-note{display:none}
- .region-bar{flex-wrap:nowrap}
- .region-bar select{flex:1;min-width:0}
+ .region-bar{flex-wrap:wrap}
+ .region-bar select{flex:1 1 130px;min-width:0}
  .bar-row{grid-template-columns:104px 1fr 76px}
 }
 

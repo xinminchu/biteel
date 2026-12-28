@@ -28,6 +28,23 @@ var BT_REGION=(function(){
 function btRegionLabel(r){
  return r.grid+' · '+(BT.lang==='en'?r.areaEn:r.areaZh);
 }
-function btApi(path){ // region-scoped data endpoint
- return path+(path.indexOf('?')>=0?'&':'?')+'region='+BT_REGION.id;
+// ERCOT load-zone settlement points. LZ_NORTH is the current default
+// (site contract basis); the user can switch, choice is remembered.
+var BT_ZONES=[
+ {id:'LZ_NORTH',   zh:'北区',   en:'North'},
+ {id:'LZ_SOUTH',   zh:'南区',   en:'South'},
+ {id:'LZ_HOUSTON', zh:'休斯顿区', en:'Houston'},
+ {id:'LZ_WEST',    zh:'西区',   en:'West'}
+];
+var BT_ZONE=(function(){
+ var saved=null;
+ try{saved=localStorage.getItem('biteel-zone')}catch(e){}
+ return BT_ZONES.filter(function(z){return z.id===saved})[0]||BT_ZONES[0];
+})();
+function btZoneLabel(z){
+ z=z||BT_ZONE;
+ return z.id+' · '+(BT.lang==='en'?z.en:z.zh);
+}
+function btApi(path){ // region+zone-scoped data endpoint
+ return path+(path.indexOf('?')>=0?'&':'?')+'region='+BT_REGION.id+'&zone='+BT_ZONE.id;
 }

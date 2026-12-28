@@ -71,3 +71,11 @@ for (const f of pages.map(p=>`public/${p}.html`)) {
 }
 console.assert(opsHtml.includes('执行确认') && opsHtml.includes('Ops Confirmation'), 'ops rename missing');
 console.log('site review + exec records ok');
+
+// Settlement zone selector 2026-12-27
+for (const z of ['LZ_NORTH','LZ_SOUTH','LZ_HOUSTON','LZ_WEST'])
+  console.assert(regions.includes(z), 'zone missing ' + z);
+console.assert(shell.includes('zone-select'), 'zone selector missing in shell');
+const pricesApi = readFileSync('api/prices.js', 'utf8');
+console.assert(pricesApi.includes('req.query.zone'), 'prices api zone param missing');
+console.log('zone checks ok');
