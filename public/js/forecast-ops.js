@@ -33,7 +33,7 @@
   var ratio=Math.round(e.miss/Math.max(1,e.falseCost));
   $('threshold-note').innerHTML=BT.t(
    '<b>阈值策略（宁可多报，不可漏报）</b>：行动条件是 p &gt; K/(qB)——K 是每次降载都要付的成本（命中误报都付，4 小时毛利损失约 <b>'+fmt$(e.falseCost)+'</b>），B 是躲对可避免的输电费（费率 × 实际负荷 '+Math.round(LOAD).toLocaleString('en-US')+' kW × 降载深度，约 <b>'+fmt$(e.miss)+'</b>），q 是执行成功率（当前参数 '+Math.round(e.q*100)+'%）。代入得阈值约 <b>'+pct(e.breakeven)+'</b>，报警阈值据此设在 1%，不是 50%。旧说法「漏躲与误报比约 '+ratio+' : 1」是忽略 q 与命中也要付 K 的简化口径，只作量级参考。这里的 p 是「超过本月至今峰值」的近似概率；结算真正看的是最终峰值落在哪个窗口，两者关系见关于页方法一节。',
-   '<b>Threshold policy (better to over-alert than to miss)</b>: act when p &gt; K/(qB) — K is the curtailment cost paid hit or miss (4 hours of lost margin, about <b>'+fmt$(e.falseCost)+'</b>), B is the transmission charge a clean dodge avoids (rate × actual load '+Math.round(LOAD).toLocaleString('en-US')+' kW × curtailment depth, about <b>'+fmt$(e.miss)+'</b>), and q is the execution success rate (currently '+Math.round(e.q*100)+'%). That gives a threshold of about <b>'+pct(e.breakeven)+'</b>, so the alert threshold sits at 1%, not 50%. The older “missed peak vs false alarm ≈ '+ratio+' : 1” line is a simplification that ignores q and the fact that K is paid even on a hit — use it only as an order of magnitude. Here p approximates the chance of beating the month-to-date peak; settlement actually depends on which window the final peak lands in — see the method section on the About page.');
+   '<b>Threshold policy (better to over-alert than to miss)</b>: act when p &gt; K/(qB) — K is the curtailment cost paid hit or miss (4 hours of lost margin, about <b>'+fmt$(e.falseCost)+'</b>), B is the transmission charge a clean bypass avoids (rate × actual load '+Math.round(LOAD).toLocaleString('en-US')+' kW × curtailment depth, about <b>'+fmt$(e.miss)+'</b>), and q is the execution success rate (currently '+Math.round(e.q*100)+'%). That gives a threshold of about <b>'+pct(e.breakeven)+'</b>, so the alert threshold sits at 1%, not 50%. The older “missed peak vs false alarm ≈ '+ratio+' : 1” line is a simplification that ignores q and the fact that K is paid even on a hit — use it only as an order of magnitude. Here p approximates the chance of beating the month-to-date peak; settlement actually depends on which window the final peak lands in — see the method section on the About page.');
  }
  function curveSvg(days,mtd){
   var pts=[];days.forEach(function(d){d.hourly.forEach(function(h){pts.push({x:pts.length,y:h.gw,lo:h.gw+0.85-1.65*d.sigmaGw,hi:h.gw+0.85+1.65*d.sigmaGw})})});
@@ -196,7 +196,7 @@
    :'<span style="color:#888">'+BT.t('暂无实际执行记录。今天动没动手，记一笔。',
     'No execution records yet. Log what actually happened today.')+'</span>';
   // Candidate-day reminder: a forecast candidate day at or before today
-  // with no record for that date = possible missed dodge. Say so loudly.
+  // with no record for that date = possible missed peak. Say so loudly.
   var rem=$('exec-reminder');if(!rem)return;
   var missing=[];
   if(fcData){var e=economics(),have={};
@@ -206,7 +206,7 @@
     .map(function(d){return dateLabelFull(d.date)});}
   if(missing.length){rem.style.display='block';
    rem.textContent=BT.t('⚠ 候选日尚无实际执行记录：'+missing.join('、')+'。请立即补记——是漏躲还是漏记，今天说清。',
-    '⚠ Candidate day(s) with no execution record: '+missing.join(', ')+'. Log it now — missed dodge or missing log, settle it today.');}
+    '⚠ Candidate day(s) with no execution record: '+missing.join(', ')+'. Log it now — missed peak or missing log, settle it today.');}
   else rem.style.display='none';
  }
  function syncExecForm(){

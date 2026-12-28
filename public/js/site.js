@@ -1,10 +1,10 @@
 // Biteel site profile + load-type registry (Sam 2026-12-27).
 // One initialization panel for the whole site: load type, capacity,
 // unit count/power, prices, share. Defaults are the current example
-// site (12 MW nameplate, 3,000 BTC miners); every value is editable
+// example site profile; every value is editable
 // and persisted in localStorage ('biteel-site'). All pages read the
 // profile through BT_SITE / core.js globals — nothing hard-codes
-// 12 MW or 3,000 units in calculations.
+// any specific site size in calculations.
 //
 // Load types differ in flexibility and in what "revenue per kWh"
 // means. Mining types price output via hashprice; other types use a

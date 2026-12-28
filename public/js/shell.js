@@ -136,7 +136,7 @@
     }).join('')
    +'</div><p class="setup-note">'+btSiteSummary()+'</p>'
    +'<div class="setup-actions"><button type="button" id="site-save" class="setup-save">'+BT.t('保存并全站生效','Save for the whole site')+'</button>'
-   +'<button type="button" id="site-reset" class="setup-reset">'+BT.t('恢复默认（12MW / 3000 台）','Reset to defaults (12 MW / 3,000 miners)')+'</button></div></div>';
+   +'<button type="button" id="site-reset" class="setup-reset">'+BT.t('恢复默认设置','Reset to defaults')+'</button></div></div>';
   document.getElementById('site-save').onclick=function(){
    var site={type:BT_SITE.type};
    setupBox.querySelectorAll('[data-site]').forEach(function(inp){

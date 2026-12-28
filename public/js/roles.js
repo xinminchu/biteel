@@ -4,7 +4,7 @@ var ROLES=[
  {name:BT.t('联合挖矿','Joint mining'),share:30,note:BT.t('联合挖矿：一方出场地电力、一方出矿机。关注点：分成基数（毛/净）、躲峰收益共享、限电执行权。','Joint mining: one side brings the site and power, the other brings the miners. Watch: what the revenue share is calculated on (gross or net), how peak-avoidance gains are shared, and who controls curtailment.')},
  {name:BT.t('场地方 · 场地主','Site host · site owner'),share:50,note:BT.t('场地方：输电费账单先到你手里。关注点：躲峰执行、转嫁上限、把灵活性卖给需求响应。','Site host: the transmission bill lands with you first. Watch: peak-avoidance execution, caps on pass-through, and selling flexibility into demand response.')},
  {name:BT.t('投资者','Investor'),share:30,note:BT.t('投资者：看净收益对 BTC 价/难度/电价的敏感度。拖动 hashprice 与电价，看结论在什么区间翻转。','Investor: watch how net returns respond to BTC price, difficulty, and power price. Drag hashprice and power price to see where the conclusion flips.')},
- {name:BT.t('运维','Operations'),share:30,note:BT.t('运维：看每日行动清单与候选窗口。你的 KPI 是躲对峰值半小时的次数，不是 uptime 数字本身。','Operations: watch the daily action list and candidate windows. Your KPI is how often you dodge the peak half-hour, not the uptime number itself.')}
+ {name:BT.t('运维','Operations'),share:30,note:BT.t('运维：看每日行动清单与候选窗口。你的 KPI 是躲对峰值半小时的次数，不是 uptime 数字本身。','Operations: watch the daily action list and candidate windows. Your KPI is how often you bypass the peak half-hour, not the uptime number itself.')}
 ];
 var roleEl=document.getElementById('roles');
 if(roleEl){

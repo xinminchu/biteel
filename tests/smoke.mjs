@@ -52,7 +52,8 @@ for (const f of [...pages.map(p=>`public/${p}.html`),'public/js/forecast-ops.js'
   console.assert(!t.includes('默认降载') && !t.includes('fail-safe') && !t.includes('default curtailment'), f+' still has default-curtailment wording');
 }
 console.assert(readFileSync('public/js/forecast-ops.js','utf8').includes('K/(qB)'), 'threshold formula missing');
-console.assert(aboutHtml.includes('11,370') && aboutHtml.includes('74,100'), 'actual-load basis missing');
+console.assert(aboutHtml.includes('actual load, not nameplate'), 'actual-load basis missing');
+for (const f of [...pages.map(p=>`public/${p}.html`),'public/js/forecast-ops.js','public/js/roles.js','public/js/shell.js']) { const t=readFileSync(f,'utf8'); console.assert(!/dodge/i.test(t), f+' still says dodge'); console.assert(!/12 ?MW|3,000|11,370|A2 Pro/.test(t), f+' still hard-codes demo site'); }
 console.assert(aboutHtml.includes('最终峰值落在哪个窗口'), 'event definition missing');
 console.log('bp corrections ok');
 
