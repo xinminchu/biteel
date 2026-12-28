@@ -27,10 +27,19 @@
   +'</nav>'
   +'<div class="lang-toggle" role="group" aria-label="Language / 语言">'
   +'<button type="button" data-lang="zh"'+(BT.lang==='zh'?' class="on" aria-current="true"':'')+'>中文</button>'
-  +'<button type="button" data-lang="en"'+(BT.lang==='en'?' class="on" aria-current="true"':'')+'>EN</button></div></div>'
+  +'<button type="button" data-lang="en"'+(BT.lang==='en'?' class="on" aria-current="true"':'')+'>EN</button></div></div>';
+ // Region bar + site setup live OUTSIDE the sticky header, in normal
+ // flow below it. Inside the header they made the sticky element 932px
+ // tall on a phone (viewport 844px): the panel could not be scrolled
+ // at all and its save button sat below the fold, unreachable — the
+ // "stuck, janky swipe" Sam reported 2026-12-27. Sticky keeps only
+ // logo + language, per his earlier requirement.
+ var regionWrap=document.createElement('div');
+ regionWrap.className='region-wrap';
+ regionWrap.innerHTML=
   // Region bar: current selection is explicit; planned regions are
   // listed but disabled — data not connected, never faked as available.
-  +'<div class="region-bar">'
+  '<div class="region-bar">'
   +'<span class="sel-group"><label for="region-select">'+BT.t('区域','Region')+'</label>'
   +'<select id="region-select" aria-label="'+BT.t('选择电网区域','Select grid region')+'">'
   +BT_REGION_GROUPS.map(function(g){
@@ -64,6 +73,7 @@
   +'</span></div>'
   +'<div id="site-setup" class="site-setup" hidden></div>';
  document.body.insertBefore(header,document.body.firstChild);
+ document.body.insertBefore(regionWrap,header.nextSibling);
 
  var footer=document.createElement('footer');
  footer.className='site-footer';
@@ -155,6 +165,10 @@
    if(open)renderSetup();
    setupBox.hidden=!open;
    setupBtn.setAttribute('aria-expanded',open?'true':'false');
+   if(open){ // bring panel top under the slim sticky header
+     var y=setupBox.getBoundingClientRect().top+window.scrollY-72;
+     window.scrollTo(0,Math.max(0,y));
+   }
   };
  }
  var typeSel=document.getElementById('site-type-select');

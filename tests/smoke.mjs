@@ -97,3 +97,10 @@ for (const p of pages) {
   console.assert(html.includes('/js/site.js'), p + ' missing site.js');
 }
 console.log('site setup + load types + intl regions ok');
+
+// Scroll-jank fix 2026-12-27 night: setup panel outside sticky header, no backdrop blur
+console.assert(shell.includes("regionWrap.className='region-wrap'"), 'region wrap missing');
+console.assert(shell.includes('insertBefore(regionWrap,header.nextSibling)'), 'region bar must be outside sticky header');
+console.assert(!/backdrop-filter\s*:/.test(css), 'backdrop-filter repaint jank must stay out');
+console.assert(css.includes('.region-wrap{background:#fff'), 'region wrap css missing');
+console.log('scroll-jank fix ok');

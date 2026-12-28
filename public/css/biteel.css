@@ -64,7 +64,7 @@ input[type=number]{width:90px;padding:6px;border:1px solid #cfcfc8;border-radius
 @media(max-width:480px){.month-row{grid-template-columns:56px 1fr 96px}}
 
 /* ---- Multi-page shell: header, footer, mobile bottom nav ---- */
-.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid #e3e3de;backdrop-filter:blur(6px)}
+.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e3e3de}
 .header-in{max-width:1080px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1c1c1a;min-height:48px}
 .brand-mark{width:42px;height:42px;border-radius:10px;flex:none;display:block}
@@ -166,7 +166,7 @@ input[type=range]{accent-color:var(--brand)}
 /* Header: brand left, nav center, language right — one row on wide,
    deliberate two rows below 1080px (nav gets its own ruled row),
    brand + language only on phones. No accidental wrapping. */
-.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
 .header-in{max-width:1120px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:18px;flex-wrap:nowrap}
 .brand{gap:10px;min-height:44px}
 .brand-mark{width:40px;height:40px}
@@ -290,3 +290,14 @@ html,body{overflow-x:clip}
 .region-note{grid-column:1/-1;font-size:12px}
 @media(max-width:1079px){.region-bar{grid-template-columns:1fr 1fr auto}.region-note{grid-column:1/-1}}
 @media(max-width:759px){.region-bar{grid-template-columns:1fr 1fr}.region-note{display:none}}
+
+/* ---- Scroll-jank fix 2026-12-27 night ----
+   Root cause measured at 390px: region bar + setup panel sat INSIDE
+   the sticky header, making it 253px closed / 932px open on an 844px
+   viewport — the panel was pinned, unscrollable, save button below
+   the fold. backdrop-filter blur on that sticky layer also forced a
+   full-width blur repaint every scroll frame on iOS. Fix: sticky
+   header keeps logo + language only (solid bg, no blur); region bar
+   and setup panel are normal flow below it and scroll with the page. */
+.region-wrap{background:#fff;border-bottom:1px solid var(--line)}
+.site-setup{border-top:1px solid #eef0f4}
