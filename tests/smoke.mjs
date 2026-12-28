@@ -79,3 +79,20 @@ console.assert(shell.includes('zone-select'), 'zone selector missing in shell');
 const pricesApi = readFileSync('api/prices.js', 'utf8');
 console.assert(pricesApi.includes('req.query.zone'), 'prices api zone param missing');
 console.log('zone checks ok');
+
+// Batch 2026-12-27 night: aligned selectors, site setup, load types, intl regions
+const site = readFileSync('public/js/site.js','utf8');
+for (const id of ['btc','altcoin','ai','industrial','cold','ev'])
+  console.assert(site.includes("id:'"+id+"'"), 'load type missing ' + id);
+console.assert(site.includes('biteel-site') && site.includes('capacityMW:12') && site.includes('units:3000'), 'site defaults missing');
+console.assert(core.includes('BT_SITE') && core.includes('btValueCents'), 'core not reading site profile');
+console.assert(!core.includes('MACHINES=3000'), 'core still hard-codes 3000');
+for (const id of ['nyiso','isone','ieso','aeso','bchydro','entsoe-de','nordpool','neso','nem','jepx'])
+  console.assert(regions.includes("id:'"+id+"'"), 'intl region missing ' + id);
+console.assert(shell.includes('optgroup') && shell.includes('site-setup-btn') && shell.includes('site-type-select'), 'shell selectors missing');
+console.assert(css.includes('.sel-group') && css.includes('.setup-grid'), 'selector alignment css missing');
+for (const p of pages) {
+  const html = readFileSync(`public/${p}.html`,'utf8');
+  console.assert(html.includes('/js/site.js'), p + ' missing site.js');
+}
+console.log('site setup + load types + intl regions ok');

@@ -4,7 +4,7 @@ function render(){
  var res=STRATS.map(calc);
  var best=res.reduce(function(a,b){return b.net>a.net?b:a});
  var a=res[0];
- var revPerKwh=TH*state.hashprice/(KW*24)*100; // cents
+ var revPerKwh=btValueCents(); // cents
  var curtCost=best.hours*LOAD*(state.depth/100)*Math.max(0,revPerKwh-state.energy)/100;
  var verdict=document.getElementById('verdict');
  if(verdict)verdict.innerHTML=
@@ -53,7 +53,7 @@ function renderToday(){
  var p=(day.probBeatMtd===null?0:day.probBeatMtd);
  var depth=state.depth/100;
  var miss=state.tcrf*LOAD*depth; // one month of transmission share at stake
- var revPerKwh=TH*state.hashprice/(KW*24)*100;
+ var revPerKwh=btValueCents();
  var winH=Math.max(1,(day.windowHoursEnding||[]).length||4);
  var falseCost=LOAD*depth*winH*Math.max(0,revPerKwh-state.energy)/100;
  var q=state.success/100; var thresh=falseCost/Math.max(1e-9,q*miss); // p > K/(qB)
@@ -68,8 +68,8 @@ function renderToday(){
     [BT.t('误报降载成本','False-alarm curtailment cost'),fmt$(falseCost)]]
    .map(function(x){return '<div class="kpi"><div class="v">'+x[1]+'</div><div class="k">'+x[0]+'</div></div>'}).join('')
   +'</div><p class="card-note">'
-  +BT.t('当前区域 '+btRegionLabel(BT_REGION)+'；候选日 '+day.date+'，校正预测峰值约 '+day.correctedPeakGw.toFixed(1)+' GW，候选窗口 '+(win||'—')+'。行动条件 p &gt; K/(qB)：K 是每次降载成本，B 是可避免输电费（按实际负荷 11,370 kW 计），q 是执行成功率；「约 '+Math.round(miss/Math.max(1,falseCost))+':1」只是忽略 q 的简化量级。概率是「超本月至今峰值」的近似，结算看最终峰值窗口。参数在下方调整，本卡随之更新。执行确认走「执行」页。',
-        'Current region '+btRegionLabel(BT_REGION)+'; candidate day '+day.date+', corrected forecast peak about '+day.correctedPeakGw.toFixed(1)+' GW, candidate window '+(win||'—')+'. Act when p &gt; K/(qB): K is the cost per curtailment, B the avoidable transmission charge (on actual load, 11,370 kW), q the execution success rate; “about '+Math.round(miss/Math.max(1,falseCost))+':1” is only the simplified ratio ignoring q. The probability approximates beating the month-to-date peak; settlement depends on the final peak window. Adjust parameters below and this card updates. Confirm execution on the Ops page.')
+  +BT.t('当前区域 '+btRegionLabel(BT_REGION)+'；候选日 '+day.date+'，校正预测峰值约 '+day.correctedPeakGw.toFixed(1)+' GW，候选窗口 '+(win||'—')+'。行动条件 p &gt; K/(qB)：K 是每次降载成本，B 是可避免输电费（按实际负荷 '+Math.round(LOAD).toLocaleString('en-US')+' kW 计），q 是执行成功率；「约 '+Math.round(miss/Math.max(1,falseCost))+':1」只是忽略 q 的简化量级。概率是「超本月至今峰值」的近似，结算看最终峰值窗口。参数在下方调整，本卡随之更新。执行确认走「执行」页。',
+        'Current region '+btRegionLabel(BT_REGION)+'; candidate day '+day.date+', corrected forecast peak about '+day.correctedPeakGw.toFixed(1)+' GW, candidate window '+(win||'—')+'. Act when p &gt; K/(qB): K is the cost per curtailment, B the avoidable transmission charge (on actual load, '+Math.round(LOAD).toLocaleString('en-US')+' kW), q the execution success rate; “about '+Math.round(miss/Math.max(1,falseCost))+':1” is only the simplified ratio ignoring q. The probability approximates beating the month-to-date peak; settlement depends on the final peak window. Adjust parameters below and this card updates. Confirm execution on the Ops page.')
   +'</p>';
 }
 

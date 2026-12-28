@@ -20,7 +20,7 @@
  function economics(){
   var depth=state.depth/100;
   var miss=state.tcrf*LOAD*depth; // one month CP at full load vs curtailed
-  var marginC=Math.max(0,TH*state.hashprice/(KW*24)*100-state.energy);
+  var marginC=Math.max(0,btValueCents()-state.energy);
   var falseCost=4*LOAD*depth*marginC/100; // 4h curtailment lost margin
   var q=state.success/100; // execution success probability
   // Action rule p > K/(qB): K = curtailment cost paid hit or miss,
@@ -32,8 +32,8 @@
   if(!$('threshold-note'))return;
   var ratio=Math.round(e.miss/Math.max(1,e.falseCost));
   $('threshold-note').innerHTML=BT.t(
-   '<b>阈值策略（宁可多报，不可漏报）</b>：行动条件是 p &gt; K/(qB)——K 是每次降载都要付的成本（命中误报都付，4 小时毛利损失约 <b>'+fmt$(e.falseCost)+'</b>），B 是躲对可避免的输电费（费率 × 实际负荷 11,370 kW × 降载深度，约 <b>'+fmt$(e.miss)+'</b>），q 是执行成功率（当前参数 '+Math.round(e.q*100)+'%）。代入得阈值约 <b>'+pct(e.breakeven)+'</b>，报警阈值据此设在 1%，不是 50%。旧说法「漏躲与误报比约 '+ratio+' : 1」是忽略 q 与命中也要付 K 的简化口径，只作量级参考。这里的 p 是「超过本月至今峰值」的近似概率；结算真正看的是最终峰值落在哪个窗口，两者关系见关于页方法一节。',
-   '<b>Threshold policy (better to over-alert than to miss)</b>: act when p &gt; K/(qB) — K is the curtailment cost paid hit or miss (4 hours of lost margin, about <b>'+fmt$(e.falseCost)+'</b>), B is the transmission charge a clean dodge avoids (rate × actual load 11,370 kW × curtailment depth, about <b>'+fmt$(e.miss)+'</b>), and q is the execution success rate (currently '+Math.round(e.q*100)+'%). That gives a threshold of about <b>'+pct(e.breakeven)+'</b>, so the alert threshold sits at 1%, not 50%. The older “missed peak vs false alarm ≈ '+ratio+' : 1” line is a simplification that ignores q and the fact that K is paid even on a hit — use it only as an order of magnitude. Here p approximates the chance of beating the month-to-date peak; settlement actually depends on which window the final peak lands in — see the method section on the About page.');
+   '<b>阈值策略（宁可多报，不可漏报）</b>：行动条件是 p &gt; K/(qB)——K 是每次降载都要付的成本（命中误报都付，4 小时毛利损失约 <b>'+fmt$(e.falseCost)+'</b>），B 是躲对可避免的输电费（费率 × 实际负荷 '+Math.round(LOAD).toLocaleString('en-US')+' kW × 降载深度，约 <b>'+fmt$(e.miss)+'</b>），q 是执行成功率（当前参数 '+Math.round(e.q*100)+'%）。代入得阈值约 <b>'+pct(e.breakeven)+'</b>，报警阈值据此设在 1%，不是 50%。旧说法「漏躲与误报比约 '+ratio+' : 1」是忽略 q 与命中也要付 K 的简化口径，只作量级参考。这里的 p 是「超过本月至今峰值」的近似概率；结算真正看的是最终峰值落在哪个窗口，两者关系见关于页方法一节。',
+   '<b>Threshold policy (better to over-alert than to miss)</b>: act when p &gt; K/(qB) — K is the curtailment cost paid hit or miss (4 hours of lost margin, about <b>'+fmt$(e.falseCost)+'</b>), B is the transmission charge a clean dodge avoids (rate × actual load '+Math.round(LOAD).toLocaleString('en-US')+' kW × curtailment depth, about <b>'+fmt$(e.miss)+'</b>), and q is the execution success rate (currently '+Math.round(e.q*100)+'%). That gives a threshold of about <b>'+pct(e.breakeven)+'</b>, so the alert threshold sits at 1%, not 50%. The older “missed peak vs false alarm ≈ '+ratio+' : 1” line is a simplification that ignores q and the fact that K is paid even on a hit — use it only as an order of magnitude. Here p approximates the chance of beating the month-to-date peak; settlement actually depends on which window the final peak lands in — see the method section on the About page.');
  }
  function curveSvg(days,mtd){
   var pts=[];days.forEach(function(d){d.hourly.forEach(function(h){pts.push({x:pts.length,y:h.gw,lo:h.gw+0.85-1.65*d.sigmaGw,hi:h.gw+0.85+1.65*d.sigmaGw})})});

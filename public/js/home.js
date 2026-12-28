@@ -39,7 +39,7 @@
  }).then(function(){fcDone=true;maybeJudge()});
 
  fetch(btApi('/api/prices')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  var be=TH*state.hashprice/(KW*24)*1000; // $/MWh
+  var be=btValueCents()*10; // $/MWh
   var zone=(d.zone&&d.rtLatest&&d.rtLatest.points[d.zone])?d.zone:BT_ZONE.id;
   var rt=d.rtLatest&&d.rtLatest.points&&d.rtLatest.points[zone];
   if(rt){

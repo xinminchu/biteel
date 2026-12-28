@@ -30,27 +30,39 @@
   +'<button type="button" data-lang="en"'+(BT.lang==='en'?' class="on" aria-current="true"':'')+'>EN</button></div></div>'
   // Region bar: current selection is explicit; planned regions are
   // listed but disabled — data not connected, never faked as available.
-  +'<div class="region-bar"><label for="region-select">'+BT.t('当前选择','Current region')+'</label>'
+  +'<div class="region-bar">'
+  +'<span class="sel-group"><label for="region-select">'+BT.t('区域','Region')+'</label>'
   +'<select id="region-select" aria-label="'+BT.t('选择电网区域','Select grid region')+'">'
-  +BT_REGIONS.map(function(r){
-     var live=r.status==='live';
-     return '<option value="'+r.id+'"'+(r.id===BT_REGION.id?' selected':'')+(live?'':' disabled')+'>'
-       +btRegionLabel(r)+(live?BT.t('（已接数据）',' (live data)'):BT.t('（规划中 · 数据未接）',' (planned · no data yet)'))
-       +'</option>';
+  +BT_REGION_GROUPS.map(function(g){
+     return '<optgroup label="'+(BT.lang==='en'?g.en:g.zh)+'">'
+      +BT_REGIONS.filter(function(r){return r.group===g.id}).map(function(r){
+         var live=r.status==='live';
+         return '<option value="'+r.id+'"'+(r.id===BT_REGION.id?' selected':'')+(live?'':' disabled')+'>'
+           +btRegionLabel(r)+(live?BT.t('（已接数据）',' (live data)'):BT.t('（规划中）',' (planned)'))
+           +'</option>';
+       }).join('')+'</optgroup>';
    }).join('')
-  +'</select>'
+  +'</select></span>'
   +(BT_REGION.id==='ercot'
-    ?'<label for="zone-select">'+BT.t('结算点','Settlement zone')+'</label>'
+    ?'<span class="sel-group"><label for="zone-select">'+BT.t('结算点','Zone')+'</label>'
      +'<select id="zone-select" aria-label="'+BT.t('选择结算点负荷区','Select settlement load zone')+'">'
      +BT_ZONES.map(function(z){
         return '<option value="'+z.id+'"'+(z.id===BT_ZONE.id?' selected':'')+'>'+btZoneLabel(z)+'</option>';
       }).join('')
-     +'</select>'
+     +'</select></span>'
     :'')
+  +'<span class="sel-group"><label for="site-type-select">'+BT.t('负荷类型','Load type')+'</label>'
+  +'<select id="site-type-select" aria-label="'+BT.t('选择负荷类型','Select load type')+'">'
+  +BT_LOAD_TYPES.map(function(t){
+     return '<option value="'+t.id+'"'+(t.id===BT_SITE.type?' selected':'')+'>'+(BT.lang==='en'?t.en:t.zh)+'</option>';
+   }).join('')
+  +'</select></span>'
+  +'<button type="button" id="site-setup-btn" class="setup-btn" aria-expanded="false">'+BT.t('场地设置','Site setup')+'</button>'
   +'<span class="region-note">'+BT.t('峰值机制：','Peak mechanism: ')
   +(BT.lang==='en'?BT_REGION.peakMechanismEn:BT_REGION.peakMechanismZh)
-  +BT.t('。其他区域在规划中，接入后在此切换。',' Other regions are planned; switch here once connected.')
-  +'</span></div>';
+  +BT.t('。规划中区域数据未接，不出数。',' Planned regions have no data connected and show no numbers.')
+  +'</span></div>'
+  +'<div id="site-setup" class="site-setup" hidden></div>';
  document.body.insertBefore(header,document.body.firstChild);
 
  var footer=document.createElement('footer');
@@ -87,4 +99,67 @@
  };
  var langBtns=document.querySelectorAll('.lang-toggle button');
  for(var i=0;i<langBtns.length;i++){langBtns[i].onclick=function(){BT.setLang(this.getAttribute('data-lang'))}}
+
+ // Site setup panel: every initialization parameter in one place.
+ // Defaults are the current example site; edits persist and reload so
+ // every page recomputes from the same profile.
+ var setupBtn=document.getElementById('site-setup-btn');
+ var setupBox=document.getElementById('site-setup');
+ function siteFields(){
+  var t=btLoadType(BT_SITE.type);
+  var F=[
+   ['capacityMW',BT.t('铭牌容量 MW','Nameplate capacity (MW)'),'0.1'],
+   ['units',BT.lang==='en'?t.unitEn:t.unitZh,'1'],
+   ['unitKw',BT.t('单机/单柜功率 kW','Power per unit (kW)'),'0.01'],
+   ['thru',BT.lang==='en'?t.thruEn:t.thruZh,'1']
+  ];
+  if(t.mining)F.push(['hashprice',BT.t('算力收入 $/TH/天（估计）','Hashrate revenue $/TH/day (estimate)'),'0.001']);
+  else F.push(['value',BT.t('运行价值 分/kWh（估计）','Value of running ¢/kWh (estimate)'),'1']);
+  F=F.concat([
+   ['energy',BT.t('能量电价 分/kWh','Energy price ¢/kWh'),'0.1'],
+   ['tcrf',BT.t('输电费率 $/kW·月','Transmission rate $/kW·month'),'0.1'],
+   ['share',BT.t('场地方分成 %','Site host share %'),'1'],
+   ['depth',BT.t('降载深度 %','Curtailment depth %'),'1'],
+   ['success',BT.t('躲峰成功率 %','Peak-avoidance success %'),'1'],
+   ['hours',BT.t('系统性躲峰限电 小时/年','Systematic curtailment hours/year'),'10'],
+   ['dr',BT.t('需求响应补贴 $/kW·年','Demand response $/kW·year'),'1']
+  ]);
+  return F;
+ }
+ function renderSetup(){
+  var t=btLoadType(BT_SITE.type);
+  setupBox.innerHTML='<div class="setup-in"><p class="setup-focus"><b>'
+   +(BT.lang==='en'?t.en:t.zh)+'</b> — '+(BT.lang==='en'?t.focusEn:t.focusZh)+'</p>'
+   +'<div class="setup-grid">'
+   +siteFields().map(function(f){
+      return '<label>'+f[1]+'<input type="number" inputmode="decimal" step="'+f[2]+'" min="0" data-site="'+f[0]+'" value="'+BT_SITE[f[0]]+'"></label>';
+    }).join('')
+   +'</div><p class="setup-note">'+btSiteSummary()+'</p>'
+   +'<div class="setup-actions"><button type="button" id="site-save" class="setup-save">'+BT.t('保存并全站生效','Save for the whole site')+'</button>'
+   +'<button type="button" id="site-reset" class="setup-reset">'+BT.t('恢复默认（12MW / 3000 台）','Reset to defaults (12 MW / 3,000 miners)')+'</button></div></div>';
+  document.getElementById('site-save').onclick=function(){
+   var site={type:BT_SITE.type};
+   setupBox.querySelectorAll('[data-site]').forEach(function(inp){
+     var v=parseFloat(inp.value); if(isFinite(v)&&v>=0)site[inp.getAttribute('data-site')]=v;
+   });
+   btSiteSave(site); location.reload();
+  };
+  document.getElementById('site-reset').onclick=function(){
+   try{localStorage.removeItem('biteel-site')}catch(e){}
+   location.reload();
+  };
+ }
+ if(setupBtn&&setupBox){
+  setupBtn.onclick=function(){
+   var open=setupBox.hidden;
+   if(open)renderSetup();
+   setupBox.hidden=!open;
+   setupBtn.setAttribute('aria-expanded',open?'true':'false');
+  };
+ }
+ var typeSel=document.getElementById('site-type-select');
+ if(typeSel)typeSel.onchange=function(){
+   btSiteSave({type:this.value}); location.reload();
+ };
+ document.querySelectorAll('[data-site-summary]').forEach(function(el){el.textContent=btSiteSummary()});
 })();

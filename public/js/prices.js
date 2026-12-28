@@ -1,7 +1,7 @@
 // ---- Electricity price module (ERCOT public data) ----
 window.addEventListener('DOMContentLoaded',function(){
  var el=document.getElementById('price');
- function breakeven(){return TH*state.hashprice/(KW*24)*1000;} // $/MWh
+ function breakeven(){return btValueCents()*10;} // $/MWh
  function fmtD(s){var p=s.split('/');return p[0]+'/'+p[1];}
  function bars(day,label,be){
   var mx=Math.max(be*1.2,Math.max.apply(null,day.map(function(x){return x.price})));

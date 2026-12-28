@@ -33,7 +33,7 @@
 </head>
 <body data-page="simulator" data-title-en="Decision Simulator · Biteel">
 <div class="wrap">
-<div class="page-head"><h1 data-en="Decision Simulator">决策模拟</h1><p class="sub" data-en="Example parameters assume a 12MW site with 3,000 miners — drag them to match your site. Every estimate states its basis; replace it when real numbers arrive.">示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p></div><p style="margin:10px 0"><a class="ops-btn" style="display:inline-flex;align-items:center" href="/roles" data-en="Roles &amp; viewpoints: see the same ledger as miner owner, site owner, investor, or ops →">角色视角：同一本账，矿机主 / 场地方 / 投资者 / 运维各看一栏 →</a></p>
+<div class="page-head"><h1 data-en="Decision Simulator">决策模拟</h1><p class="sub" data-en="Example parameters assume a 12MW site with 3,000 miners — drag them to match your site. Every estimate states its basis; replace it when real numbers arrive.">示例参数为一座 12MW / 3000 台矿机的估计值，拖动换成你的场地。所有估计标注口径，拿到真数就替换。</p><p class="sub" data-site-summary></p></div><p style="margin:10px 0"><a class="ops-btn" style="display:inline-flex;align-items:center" href="/roles" data-en="Roles &amp; viewpoints: see the same ledger as miner owner, site owner, investor, or ops →">角色视角：同一本账，矿机主 / 场地方 / 投资者 / 运维各看一栏 →</a></p>
 <div class="layer-head"><span class="layer-tag" data-en="Layer 1 · Daily">第一层 · 每天</span><h2 data-en="Today's choice">今天怎么选</h2><p data-en="The owner's real action is one call per day: curtail today or not, and how deep. This card uses the current region's live peak probability and your parameters below.">老板的真实动作是每天判断一次：今天降不降、降多少。本卡用当前区域的实时峰值概率和下方参数算这一笔。</p></div>
 <div class="card" id="today-card"><div id="today-choice"><p class="card-note" data-en="Pulling today's peak probability…">正在拉取今日峰值概率…</p></div></div>
 <div class="layer-head"><span class="layer-tag" data-en="Layer 2 · Long-run policy">第二层 · 长期政策</span><h2 data-en="Long-run policy simulation">长期政策模拟</h2><p data-en="The four options below are <b>policies</b> — a rule followed all year — not a daily pick-one menu. They answer: if we run this rule for a year, what does the ledger look like?">下面四个是<b>政策</b>——一条规则执行一整年——不是每天四选一。它们回答：如果长期按这个规则做，一年账面怎样？</p></div>
@@ -79,6 +79,7 @@
 </details>
 </div>
 <script src="/js/regions.js"></script>
+<script src="/js/site.js"></script>
 <script src="/js/shell.js"></script>
 <script src="/js/core.js"></script>
 <script src="/js/simulator.js"></script>
