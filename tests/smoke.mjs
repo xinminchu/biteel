@@ -115,3 +115,10 @@ const home = readFileSync('public/js/home.js','utf8');
 const fopsTime = readFileSync('public/js/forecast-ops.js','utf8');
 console.assert(home.includes('!btWindowPassed(x)') && fopsTime.includes('!btWindowPassed(d)'), 'candidate selection not time-aware');
 console.log('time-aware recommendation ok');
+
+// Founder + footer contact 2026-12-29
+console.assert(aboutHtml.includes('id="founder"') && aboutHtml.includes('Xinmin Chu'), 'founder section missing');
+console.assert(aboutHtml.includes('mailto:chuxinmin2015@gmail.com'), 'founder mailto missing');
+console.assert(shell.includes('footer-contact') && shell.includes('mailto:chuxinmin2015@gmail.com'), 'footer contact missing');
+console.assert(shell.includes('合作意向请联系') && shell.includes('For partnership inquiries, contact'), 'footer contact bilingual missing');
+console.log('founder + footer contact ok');

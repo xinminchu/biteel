@@ -153,7 +153,7 @@ input[type=range]{accent-color:var(--brand)}
 .prose p,.prose li{font-size:14.5px;line-height:1.75;color:#2b2f36}
 .prose ul{padding-left:20px;margin:8px 0}
 .prose li{margin:5px 0}
-.prose a{color:var(--brand);text-decoration:none}
+.prose a{color:var(--brand);text-decoration:none;overflow-wrap:anywhere}
 .prose a:hover{text-decoration:underline}
 .prose h2{font-size:17px;margin:28px 0 10px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:96px}
 .prose h2:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -183,6 +183,8 @@ input[type=range]{accent-color:var(--brand)}
 .footer-in{max-width:1020px;padding:20px 16px 28px;line-height:1.65}
 .footer-in nav{gap:4px 16px}
 .footer-in nav a{color:var(--brand)}
+.footer-contact{margin:10px 0 0}
+.footer-contact a{color:var(--brand);overflow-wrap:anywhere}
 @media(max-width:1079px) and (min-width:760px){
  .header-in{grid-template-columns:auto auto;grid-template-areas:"brand lang" "nav nav";row-gap:6px;padding-bottom:8px}
  .brand{grid-area:brand}

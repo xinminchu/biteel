@@ -79,6 +79,8 @@
  footer.className='site-footer';
  footer.innerHTML='<div class="footer-in">'
   +'<p><b>Biteel</b> '+BT.t('是公开工具与方法论演示：所有参数为示例估计，不含任何具体场地合同信息。决策估算不是财务或法律意见。','is a public tool and methodology demo: all parameters are sample estimates, with no site-specific contract information. Decision estimates are not financial or legal advice.')+'</p>'
+  +'<p class="footer-contact">'+BT.t('合作意向请联系','For partnership inquiries, contact')
+  +' <a href="mailto:chuxinmin2015@gmail.com">chuxinmin2015@gmail.com</a></p>'
   +'<nav aria-label="'+BT.t('页脚导航','Footer navigation')+'">'
   +PAGES.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')
   +'</nav><p class="footer-note">'+BT.t('数据：'+BT_REGION.grid+' 公开报告 · Open-Meteo 天气 · 聚合复盘。biteel.com','Data: '+BT_REGION.grid+' public reports · Open-Meteo weather · aggregate reviews. biteel.com')+'</p></div>';
