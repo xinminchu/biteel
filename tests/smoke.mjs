@@ -122,3 +122,18 @@ console.assert(aboutHtml.includes('mailto:chuxinmin2015@gmail.com'), 'founder ma
 console.assert(shell.includes('footer-contact') && shell.includes('mailto:chuxinmin2015@gmail.com'), 'footer contact missing');
 console.assert(shell.includes('合作意向请联系') && shell.includes('For partnership inquiries, contact'), 'footer contact bilingual missing');
 console.log('founder + footer contact ok');
+
+// Roles differentiated + service map 2026-12-29
+const rolesJs = readFileSync('public/js/roles.js','utf8');
+for (const k of ['scene','pays','fears','daily','decides','ledger','ask'])
+  console.assert((rolesJs.match(new RegExp(k+':', 'g'))||[]).length >= 6, 'role field missing x6: '+k);
+const rolesHtml = readFileSync('public/roles.html','utf8');
+console.assert(rolesHtml.includes('id="role-detail"') && rolesHtml.includes('/services'), 'roles detail/services link missing');
+console.assert(existsSync('public/services.html'), 'services page missing');
+const svcHtml = readFileSync('public/services.html','utf8');
+for (const t of ['5CP','1CP','Global Adjustment','八层服务','Eight service layers','棘轮','ratchet'])
+  console.assert(svcHtml.includes(t), 'services missing '+t);
+console.assert(shell.includes("href:'/services'"), 'nav missing services');
+for (const t of ['5CP','1CP','GA Class A','按电量收'])
+  console.assert(regions.includes(t), 'region mechanism missing '+t);
+console.log('roles + services ok');

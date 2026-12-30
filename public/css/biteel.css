@@ -303,3 +303,20 @@ html,body{overflow-x:clip}
    and setup panel are normal flow below it and scroll with the page. */
 .region-wrap{background:#fff;border-bottom:1px solid var(--line)}
 .site-setup{border-top:1px solid #eef0f4}
+
+/* ---- Role portraits + service map 2026-12-29 ---- */
+.role-scene{font-size:16px;font-weight:600;line-height:1.6;margin:2px 0 12px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.role-row{background:#f7f8fb;border:1px solid #e7eaf2;border-radius:10px;padding:10px 12px;min-width:0}
+.role-row dt{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.02em;margin:0 0 4px}
+.role-row dd{margin:0;font-size:14px;line-height:1.65;overflow-wrap:break-word}
+@media(max-width:640px){.role-grid{grid-template-columns:1fr}}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-item{background:#f7f8fb;border:1px solid #e7eaf2;border-radius:10px;padding:12px 14px;min-width:0}
+.svc-item h3{margin:0 0 6px;font-size:15px}
+.svc-item p{margin:0;font-size:14px;line-height:1.65}
+.svc-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.svc-live{background:#e3f2e8;color:#14663c}
+.svc-plan{background:#eef0f4;color:#555}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr}}
+.mech-table td,.mech-table th{vertical-align:top;line-height:1.55}

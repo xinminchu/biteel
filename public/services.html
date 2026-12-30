@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biteel">
+<meta name="description" content="Biteel 服务地图：从 12CP 躲峰到整本电力账——各电网峰值机制对比与八层服务。">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="服务地图 · Biteel">
+<meta property="og:description" content="Biteel 服务地图：从 12CP 躲峰到整本电力账——各电网峰值机制对比与八层服务。">
+<meta property="og:url" content="https://biteel.com/services">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every watt under control">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="服务地图 · Biteel">
+<meta name="twitter:description" content="Biteel 服务地图：从 12CP 躲峰到整本电力账——各电网峰值机制对比与八层服务。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
+<title>服务地图 · Biteel</title>
+<link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
+</head>
+<body data-page="services" data-title-en="Service Map · Biteel">
+<div class="wrap">
+<div class="page-head"><h1 data-en="Service Map">服务地图</h1><p class="sub" data-en="Starting at 12CP, covering the whole power ledger. 12CP is ERCOT's own name; billing by coincident peak is a nationwide family.">从 12CP 出发，覆盖整本电力账。12CP 是 ERCOT 独有的名字；按同时峰值定账，是全美大家族。</p></div>
+<nav class="toc" aria-label="本页目录"><a href="#mechanisms" data-en="Mechanisms across grids">各电网机制</a><a href="#shapes" data-en="Four billing shapes">四种定账形状</a><a href="#services" data-en="Eight service layers">八层服务</a><a href="#order" data-en="Build order">推进顺序</a></nav>
+
+<div class="verdict" data-en="One-line verdict: your fixed power costs are set by a few peak intervals, a meter reading that ratchets, or every megawatt-hour — know which shape you are in before you decide anything.">一句话结论：你的固定电力成本，要么由几个峰值时段定账，要么被棘轮记住，要么按每一度电收——先认清自己在哪种形状里，再谈决策。</div>
+
+<div class="card prose">
+<h2 id="mechanisms" data-en="Is 4CP/12CP nationwide? No — but its cousins are everywhere">4CP/12CP 是全美的吗？不是——但它的亲戚遍地都是</h2>
+<p data-en="4CP to 12CP is a Texas rule inside ERCOT: transmission charges allocated by your usage in each month's system-peak interval (four summer months before, all twelve months now). The other six US grid operators — PJM, MISO, SPP, CAISO, NYISO, ISO-NE — each run their own version, and the Southeast and most of the West have no ISO at all: vertically integrated utilities bill by their own tariffs. ERCOT is also the odd one out in market design: its own interconnection, mostly outside federal jurisdiction, and an energy-only market with no capacity auction — so its peak bill lands on transmission alone. In PJM and its peers the same peak hours also set capacity charges, which makes bypassing them worth more, not less.">4CP→12CP 是德州在 ERCOT 内的规则：输电费按你在每月系统峰值时段的用电量分摊（旧制四个夏季月，新制全年十二个月）。美国另外六个电网运营商——PJM、MISO、SPP、CAISO、NYISO、ISO-NE——各有各的版本；东南部与大部分西部根本没有 ISO，是垂直一体化公用事业按自家费率收费。ERCOT 的市场设计也最特殊：独立互联、基本不受联邦管辖、纯电量市场无容量拍卖——所以它的峰值账只落在输电费上。PJM 等地同样的峰值小时还决定容量费，躲峰的价值只会更大。</p>
+<table class="mech-table">
+<thead><tr><th data-en="Grid">电网</th><th data-en="Peak mechanism">峰值机制</th><th data-en="What it sets">决定什么账</th></tr></thead>
+<tbody>
+<tr><td><b>ERCOT</b>（德克萨斯）</td><td data-en="4CP → 12CP: each month's system-peak 30 minutes, averaged over twelve months">4CP→12CP：每月系统峰值 30 分钟，十二个月平均</td><td data-en="Transmission allocation">输电费分摊</td></tr>
+<tr><td><b>PJM</b>（中大西洋/中西部）</td><td data-en="5CP: average load in the five highest summer peak hours (PLC tag); plus zonal annual peak (NSPL)">5CP：夏季最高五小时平均负荷（PLC 标签）；另有分区年峰（NSPL）</td><td data-en="Capacity charges; transmission">容量费；输电费</td></tr>
+<tr><td><b>NYISO</b>（纽约）</td><td data-en="1CP: load in the single summer peak hour (ICAP tag); transmission billed per MWh">1CP：夏季单一峰值小时负荷（ICAP 标签）；输电按电量收</td><td data-en="Capacity charges">容量费</td></tr>
+<tr><td><b>ISO-NE</b>（新英格兰）</td><td data-en="1CP capacity tag, moving toward seasonal peaks; transmission on monthly regional peak">1CP 容量标签，向季节峰值改革中；输电按月度区域峰</td><td data-en="Capacity and transmission">容量费与输电费</td></tr>
+<tr><td><b>MISO / SPP</b>（中西部/中部平原）</td><td data-en="Monthly zonal coincident peaks for transmission; capacity constructs on top">月度分区同时峰定输电；其上另有容量机制</td><td data-en="Transmission, then capacity">输电费，其次容量</td></tr>
+<tr><td><b>CAISO</b>（加利福尼亚）</td><td data-en="Transmission access charge per MWh — no peak to bypass; value sits in energy prices and utility demand charges">输电接入费按电量收——没有峰可躲；价值在电价与公用事业需量费</td><td data-en="Energy and demand charges">电量与需量费</td></tr>
+<tr><td data-en="<b>No ISO</b> (Southeast / much of the West)"><b>无 ISO</b>（东南部/西部多地）</td><td data-en="Utility tariffs: your own monthly maximum demand, often with a ratchet that remembers a high reading for up to eleven months">公用事业费率：你自己本月最高需量，常带棘轮——一次高读数记账多达十一个月</td><td data-en="Demand charges">需量费</td></tr>
+<tr><td><b>IESO</b>（安大略，加拿大）</td><td data-en="Global Adjustment Class A: share of the province's top five peak hours of the year">Global Adjustment Class A：全年最高五小时的份额</td><td data-en="Generation fixed-cost allocation">发电固定成本分摊</td></tr>
+</tbody>
+</table>
+<p class="note" data-en="Wholesale allocation is only half the story: how it reaches an end-use bill is set state by state and utility by utility. Before entering any region we verify the retail pass-through basis — ERCOT's basis never transfers by assumption.">批发分摊只是半本账：怎么传导到终端账单，由各州与各公用事业决定。进任何新区域前先核零售传导口径——ERCOT 的口径不许假设平移。</p>
+</div>
+
+<div class="card prose">
+<h2 id="shapes" data-en="Four billing shapes — the decision differs by shape">四种定账形状——形状不同，决策不同</h2>
+<ul>
+<li data-en="<b>Coincident peak</b> (ERCOT, PJM, NYISO, ISO-NE, MISO, SPP, Ontario): a few system-peak intervals set a year of fixed charges. Spot the candidate day, bring load down, reconcile after. This is Biteel's home ground."><b>同时峰值</b>（ERCOT、PJM、NYISO、ISO-NE、MISO、SPP、安大略）：几个系统峰值时段定一年的固定费用。认出候选日、把负荷降下去、事后对账——这是 Biteel 的主场。</li>
+<li data-en="<b>Volumetric</b> (CAISO transmission, NYISO transmission): billed per megawatt-hour. No peak to bypass; the levers are using less and shifting across price hours."><b>按电量</b>（CAISO 输电、NYISO 输电）：按度收费，没有峰可躲；杠杆是少用电、跨电价时段挪用电。</li>
+<li data-en="<b>Your own peak plus ratchet</b> (non-ISO utilities, distribution demand charges everywhere): your highest 15/30 minutes this month, remembered for months. You dodge your own peak, not the system's — one slip bills for most of a year."><b>自身峰值加棘轮</b>（无 ISO 公用事业、各地配电需量费）：你本月最高的 15/30 分钟，被记住数月。躲的是自己的峰，不是系统的峰——一次失手，记账大半年。</li>
+<li data-en="<b>Capacity tag</b> (PJM, NYISO, ISO-NE, MISO): last year's peak hours set next year's capacity obligation. Same bypass skill, often a bigger bill than transmission."><b>容量标签</b>（PJM、NYISO、ISO-NE、MISO）：上一年峰值小时定下一年容量义务。同样的躲峰本事，账常比输电费更大。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2 id="services" data-en="Eight service layers, from curtailment to the whole ledger">八层服务：从限电到整本账</h2>
+<div class="svc-grid">
+<div class="svc-item"><h3 data-en="1 · Read the bill<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">1 · 看懂账单<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Bill decomposition — energy, transmission, capacity, demand, riders — plus peak-tag audit: is your 12CP/PLC/ICAP determinant right, and can it be corrected? The lowest-data entry product.">账单拆解（能量/输电/容量/需量/附加费各占多少）加峰值标签审计：你的 12CP/PLC/ICAP 定账量对不对、能不能更正。数据门槛最低的入口产品。</p></div>
+<div class="svc-item"><h3 data-en="2 · Decide daily<span class=&quot;svc-tag svc-live&quot;>Live</span>">2 · 每日决策<span class="svc-tag svc-live">已上线</span></h3><p data-en="Peak probability and candidate windows, prices against break-even, ops confirmation and next-day reconciliation. <a href=&quot;/forecast&quot;>Peak</a> · <a href=&quot;/prices&quot;>Prices</a> · <a href=&quot;/ops&quot;>Ops</a>">峰值概率与候选窗口、电价与盈亏线、执行确认与次日对账。<a href="/forecast">峰值</a> · <a href="/prices">电价</a> · <a href="/ops">执行</a></p></div>
+<div class="svc-item"><h3 data-en="3 · Price the contract<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">3 · 合同评估<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Power, hosting, and joint-mining contracts quantified clause by clause: does the fixed price include transmission and capacity, change-in-law pass-through, uptime exemptions, gross-vs-net split base, who controls curtailment.">购电、托管、联合挖矿合同逐条量化：固定价含不含输电与容量、规则变化转嫁、uptime 豁免、分成基数毛/净、限电执行权在谁手。</p></div>
+<div class="svc-item"><h3 data-en="4 · Sell flexibility<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">4 · 灵活性变现<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Demand response and ancillary services (ERCOT ERS, responsive reserve), storage stacking. Net value first — and never double-count peak-avoidance savings against DR revenue where add-back rules apply.">需求响应与辅助服务（ERCOT 的 ERS、响应备用）、储能叠加收益。先算净值；有 add-back 规则的地方，躲峰收益与 DR 收入不许重复计算。</p></div>
+<div class="svc-item"><h3 data-en="5 · Hedge the risk<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">5 · 风险与对冲<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Day-ahead vs real-time spread, congestion and basis between settlement points, scarcity-price tails, fixed-vs-floating expected cost and downside.">日前/实时价差、结算点之间的阻塞与基差、稀缺价尾部、固定价与浮动价的期望和下行。</p></div>
+<div class="svc-item"><h3 data-en="6 · Site and interconnect<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">6 · 选址与并网<span class="svc-tag svc-plan">规划中</span></h3><p data-en="The same load priced across grids, zones, and settlement points; interconnection queues and large-load rules such as minimum billing demand.">同一负荷放在不同电网、分区、结算点的年账对比；并网排队与大负荷新规（如最低计费需量）。</p></div>
+<div class="svc-item"><h3 data-en="7 · Report and comply<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">7 · 合规与报告<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Usage and emissions reporting, renewable-certificate basis, and a one-page ledger with an audit trail for boards and lenders.">用电与排放报告、绿电凭证口径、给董事会与贷款方的一页账与审计留痕。</p></div>
+<div class="svc-item"><h3 data-en="8 · Run the portfolio<span class=&quot;svc-tag svc-plan&quot;>Planned</span>">8 · 多场地组合<span class="svc-tag svc-plan">规划中</span></h3><p data-en="Many sites, one ledger: staggered peak calendars, portfolio-level flexibility, and a single budget view across cooperation models. <a href=&quot;/roles&quot;>Role views</a> are the seed.">多站同一本账：峰值日历错峰、组合层灵活性调度、跨合作模式的统一预算视角。<a href="/roles">多角色视角</a>是它的种子。</p></div>
+</div>
+<p class="note" data-en="The boundary does not move: Biteel does not sell power, run machines, execute curtailment, or take a cut. All eight layers are judgment and ledger.">边界不变：Biteel 不卖电、不管机器、不执行限电、不抽分成。八层全是判断与账本。</p>
+</div>
+
+<div class="card prose">
+<h2 id="order" data-en="Build order">推进顺序</h2>
+<p data-en="Layer 1 brings customers in, layer 2 keeps them daily, layer 3 carries the ticket size, layers 4–5 add revenue on top of the same ledger, and layers 6–8 are expansion. Each new grid reuses the judgment layer and swaps the mechanism parameters and data source — the region selector at the top of every page already lists what is live and what is planned, and planned regions show no numbers until their data is connected.">第 1 层获客，第 2 层留存，第 3 层撑客单价，第 4–5 层在同一本账上加收入，第 6–8 层是扩张。每个新电网复用判断层，换机制参数与数据源——每页顶部的区域选择器已标明谁已接数据、谁在规划中，规划中区域数据未接就不出数。</p>
+<p data-en="For partnership inquiries, contact <a href=&quot;mailto:chuxinmin2015@gmail.com&quot;>chuxinmin2015@gmail.com</a>.">合作意向请联系 <a href="mailto:chuxinmin2015@gmail.com">chuxinmin2015@gmail.com</a>。</p>
+</div>
+</div>
+<script src="/js/regions.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/shell.js"></script>
+</body>
+</html>
