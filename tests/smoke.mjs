@@ -137,3 +137,27 @@ console.assert(shell.includes("href:'/services'"), 'nav missing services');
 for (const t of ['5CP','1CP','GA Class A','按电量收'])
   console.assert(regions.includes(t), 'region mechanism missing '+t);
 console.log('roles + services ok');
+
+// Layout protocol v1 2026-12-29: shared framework, no page-by-page patches
+console.assert(css.includes('LAYOUT PROTOCOL v1'), 'layout protocol section missing');
+for (const rule of ['table-layout:fixed','overflow-wrap:anywhere','minmax(0,1fr)',
+                    '.mech-table th,.mech-table td','white-space:normal;text-align:left'])
+  console.assert(css.includes(rule), 'layout protocol rule missing: ' + rule);
+console.assert(existsSync('docs/LAYOUT-PROTOCOL.md'), 'layout protocol doc missing');
+console.assert(existsSync('tests/layout-audit.mjs'), 'layout audit script missing');
+// No horizontal scroll strips anywhere: css, pages, or page scripts.
+const allPages = [...pages, 'services'];
+for (const f of ['public/css/biteel.css', ...allPages.map(p=>`public/${p}.html`),
+                 ...readdirSync('public/js').map(f=>'public/js/'+f)]) {
+  const t = readFileSync(f, 'utf8');
+  console.assert(!/overflow-x\s*:\s*(auto|scroll)/.test(t), f + ' has horizontal scroll strip');
+  console.assert(!/overflow-x-auto/.test(t), f + ' has overflow-x-auto');
+}
+// Every page ships viewport + shared stylesheet (protocol inheritance).
+for (const p of allPages) {
+  const html = readFileSync(`public/${p}.html`, 'utf8');
+  console.assert(html.includes('/css/biteel.css'), p + ' missing shared stylesheet');
+  console.assert(html.includes('width=device-width'), p + ' missing viewport');
+  console.assert(!/<style[\s>]/.test(html), p + ' has page-local style block (protocol violation)');
+}
+console.log('layout protocol ok');
