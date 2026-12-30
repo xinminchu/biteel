@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biteel">
+<meta name="description" content="Biteel 服务工具：账单拆解、合同评估、灵活性变现、风险尾部、选址对比、合规报告、多场地组合——公开方法加你的输入，纯前端计算。">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/icon-blue.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/icon-blue-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/icon-blue-16.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/icon-blue-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biteel">
+<meta property="og:title" content="服务工具 · Biteel">
+<meta property="og:description" content="Biteel 服务工具：账单拆解、合同评估、灵活性变现、风险尾部、选址对比、合规报告、多场地组合——公开方法加你的输入，纯前端计算。">
+<meta property="og:url" content="https://biteel.com/tools">
+<meta property="og:image" content="https://biteel.com/assets/logo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biteel — Every watt under control">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="服务工具 · Biteel">
+<meta name="twitter:description" content="Biteel 服务工具：账单拆解、合同评估、灵活性变现、风险尾部、选址对比、合规报告、多场地组合——公开方法加你的输入，纯前端计算。">
+<meta name="twitter:image" content="https://biteel.com/assets/logo/og-image.png">
+<title>服务工具 · Biteel</title>
+<link rel="stylesheet" href="/css/biteel.css">
+<script src="/js/i18n.js"></script>
+</head>
+<body data-page="tools" data-title-en="Service Tools · Biteel">
+<div class="wrap">
+<div class="page-head"><h1 data-en="Service Tools">服务工具</h1><p class="sub" data-en="Seven calculators for layers 1 and 3–8 of the service map (layer 2, daily decisions, is already live). Public methods plus your inputs: everything computes in your browser, nothing is uploaded, and no real account, bill, or contract system is connected. Biteel does not sell power, execute curtailment, or take a cut — these tools are judgment and ledger.">八层服务里第 1 层与第 3–8 层的七个计算器（第 2 层每日决策已上线）。公开方法加你的输入：全部在你的浏览器里算，不上传，不接真实账户、账单或合同系统。Biteel 不卖电、不执行限电、不抽分成——工具只做判断与账本。</p></div>
+<nav class="toc" aria-label="本页目录"><a href="#tool-1" data-en="1 · Bill">1 · 账单拆解</a><a href="#tool-3" data-en="3 · Contract">3 · 合同评估</a><a href="#tool-4" data-en="4 · Flexibility">4 · 灵活性变现</a><a href="#tool-5" data-en="5 · Risk tail">5 · 风险尾部</a><a href="#tool-6" data-en="6 · Siting">6 · 选址对比</a><a href="#tool-7" data-en="7 · Report">7 · 合规报告</a><a href="#tool-8" data-en="8 · Portfolio">8 · 多场地组合</a><a href="/services" data-en="Service map">服务地图</a></nav>
+
+<div class="verdict" data-en="How to read the numbers: prefilled values are sample inputs so you can see the math work — replace them with yours. Anything marked estimate needs a quote or an official source before it goes into a decision.">怎么读这些数：预填的是示例输入，让你先看清算法——换成你自己的数。标「估算」的参数，进决策前要拿到报价或官方口径。</div>
+
+<div class="card" id="tool-1">
+<h2 data-en="1 · Bill decomposition and peak-tag audit">1 · 账单拆解与峰值标签审计</h2>
+<p class="card-note" data-en="Enter one month from your bill. The split shows what is driven by peak or demand readings (transmission, capacity, demand) versus what follows energy use — the first group is where peak management pays. Riders are grouped with energy here; some riders are fixed, so check your tariff.">填一个月账单。拆分看清哪部分由峰值/需量读数定账（输电、容量、需量），哪部分随电量走——前一组是峰值管理的钱所在。附加费这里归到随电量一组；有些附加费是固定的，以你的费率表为准。</p>
+<div class="tool-form">
+<label><span data-en="Monthly energy (MWh)">月电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="b-mwh" value="5000"></label>
+<label><span data-en="Energy charge ($)">能量费 $</span><input type="number" inputmode="decimal" min="0" step="any" id="b-energy" value="175000"></label>
+<label><span data-en="Transmission charge ($)">输电费 $</span><input type="number" inputmode="decimal" min="0" step="any" id="b-trans" value="45000"></label>
+<label><span data-en="Capacity charge ($)">容量费 $</span><input type="number" inputmode="decimal" min="0" step="any" id="b-cap" value="30000"></label>
+<label><span data-en="Demand charge ($)">需量费 $</span><input type="number" inputmode="decimal" min="0" step="any" id="b-demand" value="20000"></label>
+<label><span data-en="Riders and other ($)">附加费及其他 $</span><input type="number" inputmode="decimal" min="0" step="any" id="b-riders" value="10000"></label>
+</div>
+<div id="b-out"></div>
+<h3 class="tool-h3" data-en="Peak-tag audit: what one determinant costs per year">峰值标签审计：一个定账量一年值多少钱</h3>
+<div class="tool-form">
+<label><span data-en="Billing determinant (kW)">定账量 kW</span><input type="number" inputmode="decimal" min="0" step="any" id="b-det" value="8000"></label>
+<label><span data-en="Rate ($/kW·month)">费率 $/kW·月</span><input type="number" inputmode="decimal" min="0" step="any" id="b-rate" value="5"></label>
+<label><span data-en="Corrected determinant if audit succeeds (kW)">审计更正后定账量 kW</span><input type="number" inputmode="decimal" min="0" step="any" id="b-det2" value="6500"></label>
+</div>
+<div id="b-audit-out"></div>
+<p class="note" data-en="Audit prompts: does the determinant match your metered load in the published peak intervals? Was a curtailment recorded but not credited? Is the tag from a year when the site ran larger? Corrections usually have deadlines and need interval data — a real audit needs your bill and interval data, which only you can provide.">审计提示：定账量和已公布峰值时段里你的计量负荷对得上吗？限过电却没被记账吗？标签是不是来自场地规模更大那一年？更正通常有时限、要区间数据——真实审计需要你提供账单与区间数据，这一步工具替不了。</p>
+</div>
+
+<div class="card" id="tool-3">
+<h2 data-en="3 · Contract checklist and clause pricing">3 · 合同评估：清单加条款定价</h2>
+<p class="card-note" data-en="Answer for the contract in front of you. Anything answered No or Not sure is a clause to price or renegotiate before signing — the two calculators below put dollars on the two most common ones.">按你手上的合同逐条答。答「否」或「不清楚」的，就是签前要定价或重谈的条款——下面两个计算器给最常见的两条标上价钱。</p>
+<div id="c-check"></div>
+<h3 class="tool-h3" data-en="Price a pass-through clause">给转嫁条款定价</h3>
+<div class="tool-form">
+<label><span data-en="Pass-through (¢/kWh)">转嫁幅度 分/kWh</span><input type="number" inputmode="decimal" min="0" step="any" id="c-pass" value="0.5"></label>
+<label><span data-en="Annual energy (MWh)">年电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="c-mwh" value="60000"></label>
+</div>
+<div id="c-pass-out"></div>
+<h3 class="tool-h3" data-en="Gross split vs net split">分成基数：毛对净</h3>
+<div class="tool-form">
+<label><span data-en="Gross revenue ($/year)">年毛收入 $</span><input type="number" inputmode="decimal" min="0" step="any" id="c-gross" value="4000000"></label>
+<label><span data-en="Split on gross (%)">按毛分成 %</span><input type="number" inputmode="decimal" min="0" step="any" id="c-gross-pct" value="20"></label>
+<label><span data-en="Net base after costs ($/year)">扣成本后净基数 $/年</span><input type="number" inputmode="decimal" min="0" step="any" id="c-net" value="1500000"></label>
+<label><span data-en="Split on net (%)">按净分成 %</span><input type="number" inputmode="decimal" min="0" step="any" id="c-net-pct" value="20"></label>
+</div>
+<div id="c-split-out"></div>
+<p class="note" data-en="This prices clauses you type in; it does not read your contract. A clause-by-clause review of the actual text needs the document itself and, for signing decisions, your own counsel.">这里给的是你填进来的条款定价，不读你的合同。逐条审原文需要合同文本本身；签字决策请走你自己的律师。</p>
+</div>
+
+<div class="card" id="tool-4">
+<h2 data-en="4 · Flexibility revenue estimate">4 · 灵活性变现估算</h2>
+<div class="tool-warn" data-en="Add-back warning: in programs with add-back rules (ERCOT ERS is the classic case), load curtailed for demand response can be added back into your peak determinant — the same megawatt cannot earn DR revenue and peak-avoidance savings twice. Check the program rules before stacking.">add-back 警告：带 add-back 规则的项目（ERCOT 的 ERS 是典型）会把需求响应限掉的负荷加回你的峰值定账量——同一兆瓦不能既赚 DR 收入、又算躲峰收益。叠加前先核项目规则。</div>
+<div class="tool-form">
+<label><span data-en="Curtailable load (MW)">可降负荷 MW</span><input type="number" inputmode="decimal" min="0" step="any" id="f-mw" value="5"></label>
+<label><span data-en="DR price ($/kW·year, estimate)">DR 单价 $/kW·年（估算）</span><input type="number" inputmode="decimal" min="0" step="any" id="f-price" value="40"></label>
+<label><span data-en="Events per year">年响应次数</span><input type="number" inputmode="decimal" min="0" step="any" id="f-events" value="10"></label>
+<label><span data-en="Hours per event">每次小时数</span><input type="number" inputmode="decimal" min="0" step="any" id="f-hours" value="3"></label>
+<label><span data-en="Value of running (¢/kWh, estimate)">运行价值 分/kWh（估算）</span><input type="number" inputmode="decimal" min="0" step="any" id="f-value" value="6"></label>
+</div>
+<div id="f-out"></div>
+<p class="note" data-en="DR prices are program- and season-specific estimates here; a bankable number needs a quote from the program or an aggregator, plus the add-back and baseline rules in writing.">这里的 DR 单价是随项目与季节变的估算；能进预算的数要向项目方或聚合商询价，并把 add-back 与基线规则拿到书面。</p>
+</div>
+
+<div class="card" id="tool-5">
+<h2 data-en="5 · Fixed vs floating: expected cost and the tail">5 · 风险尾部：固定价对浮动价</h2>
+<p class="card-note" data-en="Floating prices win on average and lose in spike hours. This compares a fixed price against a floating average, then adds a bad-year tail: spike hours at a spike price on your running load. Spike inputs are your estimates — in ERCOT, real-time scarcity prices can reach thousands of dollars per MWh, but how many such hours hit your load is a forecast, not a fact.">浮动价平均占便宜，尖峰小时吃亏。这里比固定价与浮动均价，再加一个坏年份尾部：尖峰小时数乘尖峰价乘你的运行负荷。尖峰参数是你的估算——ERCOT 实时稀缺价能到每兆瓦时数千美元量级，但有多少小时打在你的负荷上，是预测不是事实。</p>
+<div class="tool-form">
+<label><span data-en="Annual energy (MWh)">年电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="r-mwh" value="60000"></label>
+<label><span data-en="Fixed price (¢/kWh)">固定价 分/kWh</span><input type="number" inputmode="decimal" min="0" step="any" id="r-fixed" value="5.5"></label>
+<label><span data-en="Floating average (¢/kWh)">浮动均价 分/kWh</span><input type="number" inputmode="decimal" min="0" step="any" id="r-float" value="4.2"></label>
+<label><span data-en="Spike hours per year (estimate)">年尖峰小时数（估算）</span><input type="number" inputmode="decimal" min="0" step="any" id="r-spike-h" value="20"></label>
+<label><span data-en="Spike price ($/MWh, estimate)">尖峰价 $/MWh（估算）</span><input type="number" inputmode="decimal" min="0" step="any" id="r-spike-p" value="1000"></label>
+<label><span data-en="Load during spikes (MW; blank = annual average)">尖峰时负荷 MW（留空=年均）</span><input type="number" inputmode="decimal" min="0" step="any" id="r-load" value=""></label>
+</div>
+<div id="r-out"></div>
+<p class="note" data-en="The tail is shown as extra cost above the floating average, so the three numbers read: fixed, floating expected, floating in a bad year. Whether to hedge, and with what instrument, is a decision this page frames but does not make.">尾部按「高出浮动均价的额外成本」呈现，三个数读作：固定价、浮动期望、浮动坏年份。 对冲不对冲、用什么工具，这页只搭框架不替你决定。</p>
+</div>
+
+<div class="card" id="tool-6">
+<h2 data-en="6 · Same load, four billing shapes">6 · 选址对比：同一负荷、四种定账形状</h2>
+<p class="card-note" data-en="Price one load under each billing shape from the service map. Rates are your inputs — retail pass-through differs by state and utility, so verify each region's basis before comparing; totals are rounded to avoid false precision.">把同一负荷放进服务地图的四种定账形状各算一遍。费率是你的输入——零售传导口径各州各公用事业不同，对比前逐区核实；总额做了取整，不装精确。</p>
+<div class="tool-form">
+<label><span data-en="Annual energy (MWh)">年电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="s-mwh" value="60000"></label>
+<label><span data-en="Energy price, all shapes (¢/kWh)">能量电价（四种形状共用）分/kWh</span><input type="number" inputmode="decimal" min="0" step="any" id="s-energy" value="4"></label>
+<label><span data-en="Coincident peak: determinant (kW)">同时峰值：定账量 kW</span><input type="number" inputmode="decimal" min="0" step="any" id="s-cp-kw" value="4000"></label>
+<label><span data-en="Coincident peak: rate ($/kW·month)">同时峰值：费率 $/kW·月</span><input type="number" inputmode="decimal" min="0" step="any" id="s-cp-rate" value="5"></label>
+<label><span data-en="Volumetric: adder ($/MWh)">按电量：附加 $/MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="s-vol" value="8"></label>
+<label><span data-en="Own peak + ratchet: peak (kW)">自身峰+棘轮：峰值 kW</span><input type="number" inputmode="decimal" min="0" step="any" id="s-own-kw" value="8000"></label>
+<label><span data-en="Own peak + ratchet: rate ($/kW·month)">自身峰+棘轮：费率 $/kW·月</span><input type="number" inputmode="decimal" min="0" step="any" id="s-own-rate" value="6"></label>
+<label><span data-en="Ratchet: billed share of peak (%)">棘轮：计费占峰值 %</span><input type="number" inputmode="decimal" min="0" step="any" id="s-ratchet" value="85"></label>
+<label><span data-en="Capacity tag: tag (kW)">容量标签：标签 kW</span><input type="number" inputmode="decimal" min="0" step="any" id="s-tag-kw" value="5000"></label>
+<label><span data-en="Capacity tag: price ($/kW·year)">容量标签：价格 $/kW·年</span><input type="number" inputmode="decimal" min="0" step="any" id="s-tag-rate" value="60"></label>
+</div>
+<div id="s-out"></div>
+<p class="note" data-en="Shape mechanics: coincident peak bills the determinant twelve months; volumetric bills every MWh; own peak bills the ratcheted share of your highest reading; capacity tag bills last year's tag for a year. Interconnection queues and large-load rules sit on top of these numbers and are not modeled here.">形状算法：同时峰值按定账量收十二个月；按电量每度都收；自身峰按棘轮折算后的最高读数收；容量标签按上一年标签收一年。并网排队与大负荷新规在这组数之外，这里不建模。</p>
+</div>
+
+<div class="card" id="tool-7">
+<h2 data-en="7 · One-page ledger report generator">7 · 合规报告：一页账生成器</h2>
+<p class="card-note" data-en="Fill in the site facts and copy or print the generated page for a board, lender, or compliance file. The emission factor must come from the official source for your region and year (for example EPA eGRID in the US) — this page does not supply one.">填场地事实，生成的一页账可复制或打印，给董事会、贷款方或合规档案。排放因子必须用你所在区域与年份的官方因子（美国如 EPA eGRID）——这页不提供因子。</p>
+<div class="tool-form">
+<label><span data-en="Site name">场地名</span><input type="text" id="g-site" value="" data-en-placeholder="e.g. North site" placeholder="如：北区场地"></label>
+<label><span data-en="Reporting period">报告期</span><input type="text" id="g-period" value="" data-en-placeholder="e.g. 2026" placeholder="如：2026 年"></label>
+<label><span data-en="Energy use (MWh)">用电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="g-mwh" value="60000"></label>
+<label><span data-en="Peak demand (MW)">峰值需量 MW</span><input type="number" inputmode="decimal" min="0" step="any" id="g-peak" value="8"></label>
+<label><span data-en="Emission factor (kg CO2e/kWh, official source)">排放因子 kg CO2e/kWh（官方口径）</span><input type="number" inputmode="decimal" min="0" step="any" id="g-factor" value=""></label>
+<label><span data-en="Renewable share (%)">绿电占比 %</span><input type="number" inputmode="decimal" min="0" step="any" id="g-renew" value="0"></label>
+</div>
+<textarea id="g-out" class="tool-report" rows="12" readonly aria-label="Report text"></textarea>
+<div class="tool-actions">
+<button type="button" class="ops-btn" id="g-copy" data-en="Copy report text">复制报告文本</button>
+<button type="button" class="ops-btn" id="g-print" data-en="Print this page">打印本页</button>
+<span id="g-copy-note" class="note"></span>
+</div>
+</div>
+
+<div class="card" id="tool-8">
+<h2 data-en="8 · Multi-site portfolio">8 · 多场地组合</h2>
+<p class="card-note" data-en="List your sites with size and peak month. The portfolio view shows total megawatts and whether peak months stack or stagger. Rows save in this browser only.">列出各场地规模与峰值月。组合视角看总兆瓦数，以及峰值月是叠在一起还是错开。行数据只保存在本机浏览器。</p>
+<div id="p-rows"></div>
+<div class="tool-actions">
+<button type="button" class="ops-btn" id="p-add" data-en="Add a site">加一个场地</button>
+</div>
+<div id="p-out"></div>
+</div>
+
+<div class="card prose">
+<h2 data-en="What still needs your decision or your data">哪些还需你决定或你提供</h2>
+<ul>
+<li data-en="<b>Real bill audit</b> (layer 1): needs your bill and interval data; corrections follow the utility's process and deadlines."><b>真实账单审计</b>（第 1 层）：需要你的账单与区间数据；更正走公用事业的流程与时限。</li>
+<li data-en="<b>Contract text review</b> (layer 3): needs the actual contract; signing decisions stay with your counsel."><b>合同原文评估</b>（第 3 层）：需要合同文本；签字决策归你的律师。</li>
+<li data-en="<b>DR quotes</b> (layer 4): program or aggregator pricing, baseline and add-back rules in writing."><b>DR 报价</b>（第 4 层）：项目方或聚合商报价，基线与 add-back 规则要书面。</li>
+<li data-en="<b>Hedging choice</b> (layer 5): whether and how to hedge is your call; no instrument is sold here."><b>对冲选择</b>（第 5 层）：对冲不对冲、用什么工具由你定；这里不卖任何工具。</li>
+<li data-en="<b>Regional retail basis</b> (layer 6): each region's pass-through basis verified before any siting comparison is bankable."><b>各区零售口径</b>（第 6 层）：选址对比能进预算前，逐区核实传导口径。</li>
+<li data-en="<b>Emission factor</b> (layer 7): official factor for your region and year; certificate basis stated on the report."><b>排放因子</b>（第 7 层）：用所在区域与年份的官方因子；绿电凭证口径写进报告。</li>
+<li data-en="<b>Pricing</b>: whether these tools stay free, and what a reviewed engagement costs, is a business decision not yet made — nothing on this page charges you."><b>收费定价</b>：工具是否长期免费、人工复核服务怎么收费，是还没做的经营决定——本页不收任何费用。</li>
+</ul>
+<p data-en="Back to the <a href=&quot;/services&quot;>service map</a>. For partnership inquiries, contact <a href=&quot;mailto:chuxinmin2015@gmail.com&quot;>chuxinmin2015@gmail.com</a>.">回到<a href="/services">服务地图</a>。合作意向请联系 <a href="mailto:chuxinmin2015@gmail.com">chuxinmin2015@gmail.com</a>。</p>
+</div>
+</div>
+<script src="/js/regions.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/tools.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'fs';
 const s = JSON.parse(readFileSync('public/data/dam-summary.json', 'utf8'));
 console.assert(s.days > 0 && s.months.length > 0, 'summary empty');
 console.assert(s.threshold_usd_mwh === 140, 'threshold');
-const pages = ['index','forecast','prices','simulator','schedule','ops','roles','about'];
+const pages = ['index','forecast','prices','simulator','schedule','ops','roles','services','tools','about'];
 for (const p of pages) {
   const f = `public/${p}.html`;
   console.assert(existsSync(f), 'missing ' + f);
@@ -15,7 +15,7 @@ for (const f of ['public/css/biteel.css','public/js/core.js','public/js/shell.js
                  'public/js/schedule.js','api/prices.js','api/forecast.js'])
   console.assert(existsSync(f), 'missing ' + f);
 const shell = readFileSync('public/js/shell.js', 'utf8');
-for (const href of ['/forecast','/prices','/simulator','/schedule','/ops','/roles','/about'])
+for (const href of ['/forecast','/prices','/simulator','/schedule','/ops','/roles','/services','/tools','/about'])
   console.assert(shell.includes(href), 'nav missing ' + href);
 console.log('smoke ok', s.days, 'days', s.months.length, 'months', pages.length, 'pages');
 
@@ -146,7 +146,7 @@ for (const rule of ['table-layout:fixed','overflow-wrap:anywhere','minmax(0,1fr)
 console.assert(existsSync('docs/LAYOUT-PROTOCOL.md'), 'layout protocol doc missing');
 console.assert(existsSync('tests/layout-audit.mjs'), 'layout audit script missing');
 // No horizontal scroll strips anywhere: css, pages, or page scripts.
-const allPages = [...pages, 'services'];
+const allPages = pages;
 for (const f of ['public/css/biteel.css', ...allPages.map(p=>`public/${p}.html`),
                  ...readdirSync('public/js').map(f=>'public/js/'+f)]) {
   const t = readFileSync(f, 'utf8');
@@ -161,3 +161,24 @@ for (const p of allPages) {
   console.assert(!/<style[\s>]/.test(html), p + ' has page-local style block (protocol violation)');
 }
 console.log('layout protocol ok');
+
+// Service tools (layers 1, 3-8) 2026-12-29: seven calculators live,
+// services tags updated, mobile bottom nav stays 5.
+const toolsHtml = readFileSync('public/tools.html','utf8');
+const toolsJs = readFileSync('public/js/tools.js','utf8');
+for (const id of ['tool-1','tool-3','tool-4','tool-5','tool-6','tool-7','tool-8'])
+  console.assert(toolsHtml.includes('id="'+id+'"'), 'tools missing section ' + id);
+for (const t of ['add-back','排放因子','官方','需报价','需你决定','不卖电','不抽分成'])
+  console.assert(toolsHtml.includes(t) || toolsJs.includes(t), 'tools missing boundary text ' + t);
+console.assert(toolsJs.includes('biteel-tools-portfolio'), 'portfolio localStorage missing');
+console.assert(toolsHtml.includes('/js/tools.js'), 'tools page missing tools.js');
+console.assert((svcHtml.match(/工具已上线·需你的输入/g)||[]).length === 7, 'services tool tags != 7');
+console.assert((svcHtml.match(/Tool live/g)||[]).length === 7, 'services en tool tags != 7');
+for (const id of ['tool-1','tool-3','tool-4','tool-5','tool-6','tool-7','tool-8'])
+  console.assert(svcHtml.includes('/tools#'+id), 'services missing link ' + id);
+console.assert(shell.includes("href:'/tools'"), 'nav missing tools');
+console.assert(shell.includes("var MOBILE=['forecast','prices','schedule','ops','simulator']"),
+  'mobile bottom nav must stay the 5 core pages');
+console.assert(!/dodge/i.test(toolsHtml+toolsJs), 'tools still says dodge');
+console.assert(!/12 ?MW|3,000|11,370|A2 Pro/.test(toolsHtml+toolsJs), 'tools hard-codes demo site');
+console.log('service tools ok');

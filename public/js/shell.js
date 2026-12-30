@@ -1,4 +1,4 @@
-// Biteel shared shell: header nav (desktop, 9 pages), one-row bottom nav
+// Biteel shared shell: header nav (desktop, 10 pages), one-row bottom nav
 // (mobile, 5 core pages), footer. One source for all pages; page identity via
 // <body data-page="forecast">. Nav labels are short so nothing scrolls.
 (function(){
@@ -11,6 +11,7 @@
   {id:'ops',      href:'/ops',       label:BT.t('执行确认','Ops Confirmation'), short:BT.t('执行','Ops')},
   {id:'roles',    href:'/roles',     label:BT.t('角色','Roles'), short:BT.t('角色','Roles')},
   {id:'services', href:'/services', label:BT.t('服务','Services'), short:BT.t('服务','Services')},
+  {id:'tools',    href:'/tools',    label:BT.t('工具','Tools'),    short:BT.t('工具','Tools')},
   {id:'about',    href:'/about',     label:BT.t('关于','About'),     short:BT.t('关于','About')}
  ];
  var cur=document.body.getAttribute('data-page')||'home';

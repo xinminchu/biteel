@@ -5,7 +5,7 @@
 // BASE env overrides the origin. Exits 1 on any failure.
 import { chromium } from 'playwright';
 const BASE = process.env.BASE || 'http://127.0.0.1:8919';
-const pages = ['index','forecast','prices','simulator','schedule','ops','roles','services','about'];
+const pages = ['index','forecast','prices','simulator','schedule','ops','roles','services','tools','about'];
 const views = [{n:'390',w:390,h:844},{n:'844land',w:844,h:390},{n:'1280',w:1280,h:900}];
 const browser = await chromium.launch();
 let fails = 0, total = 0;
