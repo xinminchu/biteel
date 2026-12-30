@@ -15,6 +15,16 @@
   {id:'about',    href:'/about',     label:BT.t('关于','About'),     short:BT.t('关于','About')}
  ];
  var cur=document.body.getAttribute('data-page')||'home';
+ // IA v2 (2026-12-29, Sam): peers side by side, levels by logic.
+ // Level 1 groups; level 2 pages inside each group (subnav row).
+ var GROUPS=[
+  {id:'home',href:'/',label:BT.t('首页','Home'),pages:['home']},
+  {id:'daily',href:'/forecast',label:BT.t('每日决策','Daily Decisions'),pages:['forecast','prices','schedule','ops','simulator']},
+  {id:'service',href:'/services',label:BT.t('服务与工具','Services & Tools'),pages:['services','tools']},
+  {id:'roles',href:'/roles',label:BT.t('角色','Roles'),pages:['roles']},
+  {id:'about',href:'/about',label:BT.t('关于','About'),pages:['about']}
+ ];
+ var curGroup=GROUPS.filter(function(g){return g.pages.indexOf(cur)>=0})[0]||GROUPS[0];
 
  var header=document.createElement('header');
  header.className='site-header';
@@ -23,8 +33,8 @@
   +'<img class="brand-mark" src="/assets/logo/icon-blue.svg" alt="" width="42" height="42">'
   +'<span class="brand-text">Biteel<small>'+BT.t('每一度电都可控','Every watt under control')+'</small></span></a>'
   +'<nav class="top-nav" aria-label="'+BT.t('主导航','Main navigation')+'">'
-  +PAGES.map(function(p){
-     return '<a href="'+p.href+'"'+(p.id===cur?' class="on" aria-current="page"':'')+'>'+p.label+'</a>';
+  +GROUPS.map(function(g){
+     return '<a href="'+g.href+'"'+(g.id===curGroup.id?' class="on" aria-current="page"':'')+'>'+g.label+'</a>';
    }).join('')
   +'</nav>'
   +'<div class="lang-toggle" role="group" aria-label="Language / 语言">'
@@ -75,7 +85,18 @@
   +'</span></div>'
   +'<div id="site-setup" class="site-setup" hidden></div>';
  document.body.insertBefore(header,document.body.firstChild);
- document.body.insertBefore(regionWrap,header.nextSibling);
+ if(curGroup.pages.length>1){
+  var sub=document.createElement('nav'); sub.className='sub-nav';
+  sub.setAttribute('aria-label',BT.t('本组页面','Pages in this group'));
+  sub.innerHTML='<div class="sub-nav-in"><span class="sub-nav-group">'+curGroup.label+'</span>'
+   +curGroup.pages.map(function(id){var p=PAGES.filter(function(x){return x.id===id})[0];
+      return '<a href="'+p.href+'"'+(p.id===cur?' class="on" aria-current="page"':'')+'>'+p.label+'</a>'}).join('')
+   +'</div>';
+  document.body.insertBefore(sub,header.nextSibling);
+  document.body.insertBefore(regionWrap,sub.nextSibling);
+ }else{
+  document.body.insertBefore(regionWrap,header.nextSibling);
+ }
 
  var footer=document.createElement('footer');
  footer.className='site-footer';
@@ -84,7 +105,9 @@
   +'<p class="footer-contact">'+BT.t('合作意向请联系','For partnership inquiries, contact')
   +' <a href="mailto:chuxinmin2015@gmail.com">chuxinmin2015@gmail.com</a></p>'
   +'<nav aria-label="'+BT.t('页脚导航','Footer navigation')+'">'
-  +PAGES.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')
+  +GROUPS.map(function(g){return '<span class="footer-group"><b>'+g.label+'</b>'
+     +g.pages.map(function(id){var p=PAGES.filter(function(x){return x.id===id})[0];
+        return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span>'}).join('')
   +'</nav><p class="footer-note">'+BT.t('数据：'+BT_REGION.grid+' 公开报告 · Open-Meteo 天气 · 聚合复盘。biteel.com','Data: '+BT_REGION.grid+' public reports · Open-Meteo weather · aggregate reviews. biteel.com')+'</p></div>';
  document.body.appendChild(footer);
 

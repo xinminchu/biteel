@@ -182,3 +182,14 @@ console.assert(shell.includes("var MOBILE=['forecast','prices','schedule','ops',
 console.assert(!/dodge/i.test(toolsHtml+toolsJs), 'tools still says dodge');
 console.assert(!/12 ?MW|3,000|11,370|A2 Pro/.test(toolsHtml+toolsJs), 'tools hard-codes demo site');
 console.log('service tools ok');
+
+// IA v2 2026-12-29: grouped nav, tools 1-8 continuous, visual calculators, grid map
+console.assert(shell.includes('GROUPS') && shell.includes('sub-nav') && shell.includes('每日决策') && shell.includes('服务与工具'), 'grouped nav missing');
+const toolsHtml2 = readFileSync('public/tools.html','utf8');
+for (let i=1;i<=8;i++) console.assert(toolsHtml2.includes('id="tool-'+i+'"'), 'tool layer missing '+i);
+console.assert(toolsHtml2.indexOf('id="tool-1"') < toolsHtml2.indexOf('id="tool-2"') && toolsHtml2.indexOf('id="tool-2"') < toolsHtml2.indexOf('id="tool-3"'), 'tool numbering not continuous order');
+const toolsJs2 = readFileSync('public/js/tools.js','utf8');
+for (const n of ['addSliders','viz-stack','viz-bars','gridMap','tx-grid.json']) console.assert(toolsJs2.includes(n), 'visual layer missing '+n);
+console.assert(toolsHtml2.includes('grid-map') && toolsHtml2.includes('电压不等于容量'), 'grid map honesty note missing');
+console.assert(existsSync('public/data/tx-grid.json'), 'tx grid data missing');
+console.log('ia v2 ok');

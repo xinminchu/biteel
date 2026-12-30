@@ -33,8 +33,8 @@
 </head>
 <body data-page="tools" data-title-en="Service Tools · Biteel">
 <div class="wrap">
-<div class="page-head"><h1 data-en="Service Tools">服务工具</h1><p class="sub" data-en="Seven calculators for layers 1 and 3–8 of the service map (layer 2, daily decisions, is already live). Public methods plus your inputs: everything computes in your browser, nothing is uploaded, and no real account, bill, or contract system is connected. Biteel does not sell power, execute curtailment, or take a cut — these tools are judgment and ledger.">八层服务里第 1 层与第 3–8 层的七个计算器（第 2 层每日决策已上线）。公开方法加你的输入：全部在你的浏览器里算，不上传，不接真实账户、账单或合同系统。Biteel 不卖电、不执行限电、不抽分成——工具只做判断与账本。</p></div>
-<nav class="toc" aria-label="本页目录"><a href="#tool-1" data-en="1 · Bill">1 · 账单拆解</a><a href="#tool-3" data-en="3 · Contract">3 · 合同评估</a><a href="#tool-4" data-en="4 · Flexibility">4 · 灵活性变现</a><a href="#tool-5" data-en="5 · Risk tail">5 · 风险尾部</a><a href="#tool-6" data-en="6 · Siting">6 · 选址对比</a><a href="#tool-7" data-en="7 · Report">7 · 合规报告</a><a href="#tool-8" data-en="8 · Portfolio">8 · 多场地组合</a><a href="/services" data-en="Service map">服务地图</a></nav>
+<div class="page-head"><h1 data-en="Eight Service Layers · Tools">八层服务 · 工具</h1><p class="sub" data-en="One tool per service layer, numbered 1–8 in order: layer 2 is the five daily-decision pages, the other seven are visual calculators. Public methods plus your inputs: everything computes in your browser, nothing is uploaded, and no real account, bill, or contract system is connected. Biteel does not sell power, execute curtailment, or take a cut — these tools are judgment and ledger.">八层服务一层一个工具，1–8 顺排：第 2 层是每日决策五页，其余七层是可视化计算器。公开方法加你的输入：全部在你的浏览器里算，不上传，不接真实账户、账单或合同系统。Biteel 不卖电、不执行限电、不抽分成——工具只做判断与账本。</p></div>
+<nav class="toc" aria-label="本页目录"><a href="#tool-1" data-en="1 · Bill">1 · 账单拆解</a><a href="#tool-2" data-en="2 · Daily">2 · 每日决策</a><a href="#tool-3" data-en="3 · Contract">3 · 合同评估</a><a href="#tool-4" data-en="4 · Flexibility">4 · 灵活性变现</a><a href="#tool-5" data-en="5 · Risk tail">5 · 风险尾部</a><a href="#tool-6" data-en="6 · Siting">6 · 选址对比</a><a href="#tool-7" data-en="7 · Report">7 · 合规报告</a><a href="#tool-8" data-en="8 · Portfolio">8 · 多场地组合</a><a href="/services" data-en="Service map">服务地图</a></nav>
 
 <div class="verdict" data-en="How to read the numbers: prefilled values are sample inputs so you can see the math work — replace them with yours. Anything marked estimate needs a quote or an official source before it goes into a decision.">怎么读这些数：预填的是示例输入，让你先看清算法——换成你自己的数。标「估算」的参数，进决策前要拿到报价或官方口径。</div>
 
@@ -58,6 +58,18 @@
 </div>
 <div id="b-audit-out"></div>
 <p class="note" data-en="Audit prompts: does the determinant match your metered load in the published peak intervals? Was a curtailment recorded but not credited? Is the tag from a year when the site ran larger? Corrections usually have deadlines and need interval data — a real audit needs your bill and interval data, which only you can provide.">审计提示：定账量和已公布峰值时段里你的计量负荷对得上吗？限过电却没被记账吗？标签是不是来自场地规模更大那一年？更正通常有时限、要区间数据——真实审计需要你提供账单与区间数据，这一步工具替不了。</p>
+</div>
+
+<div class="card" id="tool-2">
+<h2 data-en="2 · Daily decisions — five pages, one loop">2 · 每日决策：五页一个闭环</h2>
+<p class="card-note" data-en="Layer 2 is not a calculator; it is the daily loop. Read the peak probability, check prices against break-even, see the schedule, confirm execution, and simulate policy — in that order.">第 2 层不是计算器，是每天的闭环：先看峰值概率，再看电价与盈亏线，再看日程，确认执行，最后模拟政策——按这个顺序走。</p>
+<div class="loop-grid">
+<a class="loop-step" href="/forecast" data-en="<b>① Peak</b><span>Probability and candidate windows</span>"><b>① 峰值预测</b><span>概率与候选窗口</span></a>
+<a class="loop-step" href="/prices" data-en="<b>② Prices</b><span>Break-even and curtailment hours</span>"><b>② 电价</b><span>盈亏线与降载时段</span></a>
+<a class="loop-step" href="/schedule" data-en="<b>③ Schedule</b><span>Curtailment history and review</span>"><b>③ 限电日程</b><span>历史复盘与对账</span></a>
+<a class="loop-step" href="/ops" data-en="<b>④ Ops</b><span>Confirm, escalate, record</span>"><b>④ 执行确认</b><span>确认、升级、留痕</span></a>
+<a class="loop-step" href="/simulator" data-en="<b>⑤ Simulator</b><span>Today's call and long-run policy</span>"><b>⑤ 决策模拟</b><span>今日动作与长期政策</span></a>
+</div>
 </div>
 
 <div class="card" id="tool-3">
@@ -113,6 +125,9 @@
 <div class="card" id="tool-6">
 <h2 data-en="6 · Same load, four billing shapes">6 · 选址对比：同一负荷、四种定账形状</h2>
 <p class="card-note" data-en="Price one load under each billing shape from the service map. Rates are your inputs — retail pass-through differs by state and utility, so verify each region's basis before comparing; totals are rounded to avoid false precision.">把同一负荷放进服务地图的四种定账形状各算一遍。费率是你的输入——零售传导口径各州各公用事业不同，对比前逐区核实；总额做了取整，不装精确。</p>
+<div class="grid-map-wrap"><div id="grid-map" role="img" aria-label="Texas transmission map"></div>
+<div class="map-legend"><span><i class="lg345"></i>345 kV</span><span><i class="lg230"></i>230 kV</span><span><i class="lg138"></i>138 kV</span><span data-en="Dots: line endpoints (node proxy, not a substation registry)">圆点：线路端点（节点代理，非变电站名录）</span></div>
+<p class="note" data-en="Public-data screening map: Transmission lines at 138 kV and above in Texas and surroundings from the HIFLD archive (data through 2024-09-30, simplified geometry; HIFLD Open retired in 2025). It shows where lines run and their voltage — not remaining capacity, interconnection queue position, or upgrade cost. Voltage is not capacity, and the nearest line is not an interconnection path; whether and how much you can connect is decided by the local utility/TSP interconnection study. Substation capacity (MVA) and large-load queue detail are not in public data.">公开数据初筛图：德州及周边 138 kV 及以上输电线，来自 HIFLD 存档（数据截至 2024-09-30，几何已简化；HIFLD Open 已于 2025 年下线）。它显示线路走向与电压等级——不显示剩余容量、并网排队位次或升级费用。电压不等于容量，最近的线不等于接入路径；能否接入、接多少，由当地 utility/TSP 的 interconnection study 决定。变电站容量（MVA）与大负荷队列明细不在公开数据里。</p></div>
 <div class="tool-form">
 <label><span data-en="Annual energy (MWh)">年电量 MWh</span><input type="number" inputmode="decimal" min="0" step="any" id="s-mwh" value="60000"></label>
 <label><span data-en="Energy price, all shapes (¢/kWh)">能量电价（四种形状共用）分/kWh</span><input type="number" inputmode="decimal" min="0" step="any" id="s-energy" value="4"></label>
